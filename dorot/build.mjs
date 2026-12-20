@@ -123,6 +123,9 @@ for (const [i, raw] of src.split("\n").entries()) {
       laneField ||
       (/נשיא/.test(role) && !/נשיא המרד/.test(role) ? "nasi" : /ריש גלותא/.test(role) ? "rg" : region === "BV" ? "bavel" : "ey");
     if (!LANES.some((l) => l[0] === lane)) errors.push(`line ${i + 1}: unknown lane ${lane}`);
+    // kings, high priests and exilarchs who are not sages mark the period; they are not part of the sages' tree
+    const SAGE_EXILARCHS = new Set(["mar_ukva", "yalta", "rabba_avuha", "mar_zutra", "huna_natan"]);
+    const ctx = lane === "malchut" || (lane === "rg" && !SAGE_EXILARCHS.has(id));
     people.push({
       id,
       name,
@@ -131,6 +134,7 @@ for (const [i, raw] of src.split("\n").entries()) {
       role,
       place,
       lane,
+      ctx,
       years: bidi(years),
       note: bidi(note),
       aliases: aliases ? aliases.split(",").map((s) => s.trim()).filter(Boolean) : [],
@@ -183,6 +187,7 @@ for (const l of links) {
   deduped.push(l);
 }
 
+const stories = readStories();
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -190,6 +195,33 @@ if (errors.length) {
 
 const linked = new Set(deduped.flatMap((l) => [l.from, l.to]));
 const isolated = people.filter((p) => !linked.has(p.id)).map((p) => p.name);
+
+// Stories: data/stories.txt holds the simple retellings, data/sources.json (from tools/sources.py) the originals.
+function readStories() {
+  const sources = JSON.parse(readFileSync(join(here, "data", "sources.json"), "utf8"));
+  const ids = new Set(people.map((p) => p.id));
+  const out = {};
+  let cur = null, pid = null;
+  for (const raw of readFileSync(join(here, "data", "stories.txt"), "utf8").split("\n")) {
+    const line = raw.trimEnd();
+    if (line.startsWith("#!")) continue;
+    if (line.startsWith("## ")) {
+      pid = line.slice(3).trim();
+      if (!ids.has(pid)) errors.push(`stories: unknown person ${pid}`);
+      cur = null;
+    } else if (line.startsWith("### ")) {
+      const title = line.slice(4).trim();
+      cur = { title, text: [], src: sources[`${pid}::${title}`] || [] };
+      if (!cur.src.length) errors.push(`stories: no source found for ${pid}::${title} (run tools/sources.py)`);
+      (out[pid] ||= []).push(cur);
+    } else if (line.startsWith("מקור:")) {
+      continue;
+    } else if (cur && line.trim()) {
+      cur.text.push(line.trim());
+    }
+  }
+  return out;
+}
 
 const data = {
   gens: GENS.map(([id, row, period, label, years, note]) => ({ id, row, period, label, years: bidi(years), note })),
@@ -203,6 +235,7 @@ const data = {
       const [row, leaders, rulers, events] = l.split("|");
       return { row: +row, leaders, rulers: bidi(rulers), events: events.split(";").map((e) => bidi(e.trim())) };
     }),
+  stories,
   people,
   links: deduped.map(({ uncertain, label, ...l }) => ({ ...l, ...(label ? { label } : {}), ...(uncertain ? { uncertain: true } : {}) })),
 };

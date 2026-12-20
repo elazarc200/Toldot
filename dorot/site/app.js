@@ -8,10 +8,10 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   // ── constants ──
-  const ROW_H = 118;
+  const ROW_H = 160; // tall rows leave room for the links between generations
   const NODE_H = 46;
   const NODE_H1 = 34;
-  const GAP = 14;
+  const GAP = 16;
   const SPLIT_ROW = 13; // from this row on, Eretz Israel and Babylonia are separate columns
   const MID_GAP = 120;
 
@@ -34,18 +34,30 @@
 
   // ── model ──
   const gens = new Map(D.gens.map((g) => [g.id, g]));
-  const people = D.people.map((p, i) => {
+  const ALL = D.people.map((p, i) => {
     const g = gens.get(p.gen);
     return { ...p, idx: i, row: g.row, period: g.period, genLabel: g.label, genYears: g.years, links: [] };
   });
-  const byId = new Map(people.map((p) => [p.id, p]));
-  const links = D.links.map((l, i) => ({ ...l, i, a: byId.get(l.from), b: byId.get(l.to) }));
-  for (const l of links) {
+  const byId = new Map(ALL.map((p) => [p.id, p]));
+  const ALL_LINKS = D.links.map((l, i) => ({ ...l, i, a: byId.get(l.from), b: byId.get(l.to) }));
+  for (const l of ALL_LINKS) {
     l.a.links.push(l);
     l.b.links.push(l);
   }
-  const FEMALE = new Set(["shlomtzion", "bruria", "yalta", "bat_chisda"]);
-  const maxRow = Math.max(...people.map((p) => p.row));
+  // two trees: the sages, and (separately) kings, high priests and exilarchs, who mark the period
+  const SETS = {
+    main: { people: ALL.filter((p) => !p.ctx) },
+    royal: { people: ALL.filter((p) => p.ctx) },
+  };
+  for (const k in SETS) {
+    const ids = new Set(SETS[k].people.map((p) => p.id));
+    SETS[k].links = ALL_LINKS.filter((l) => ids.has(l.a.id) && ids.has(l.b.id));
+  }
+  let SET = "main";
+  let people = SETS.main.people;
+  let links = SETS.main.links;
+  const FEMALE = new Set(["shlomtzion", "bruria", "yalta", "bat_chisda", "alexandra", "miriam_h", "shlomit", "rachel", "meyasha"]);
+  const maxRow = Math.max(...ALL.map((p) => p.row));
 
   const isNasi = (p) => /נשיא/.test(p.role) && !/ראש/.test(p.role.replace("נשיא", ""));
   const isRG = (p) => /ריש גלותא/.test(p.role);
@@ -96,6 +108,7 @@
       for (const l of p.links) {
         if (l.type === "peer" || l.type === "spouse") continue;
         const o = l.a === p ? l.b : l.a;
+        if (!!o.ctx !== !!p.ctx) continue;
         if (o.row === p.row) continue;
         if (dir < 0 && o.row > p.row) continue;
         if (dir > 0 && o.row < p.row) continue;
@@ -204,16 +217,20 @@
   };
 
   function draw() {
+    for (const p of ALL) p.el = null;
+    for (const l of ALL_LINKS) l.el = null;
+    svg.classList.toggle("royal", SET === "royal");
     gBands.textContent = "";
     gEdges.textContent = "";
     gNodes.textContent = "";
 
     // row bands with labels on both sides
+    bandEls.length = 0;
     for (const r of D.rows) {
       const y = r.row * ROW_H;
-      el("rect", { class: "band" + (r.row % 2 ? " alt" : ""), x: bounds.x, y, width: bounds.w, height: ROW_H }, gBands);
+      bandEls[r.row] = el("rect", { class: "band" + (r.row % 2 ? " alt" : ""), x: bounds.x - 4000, y, width: bounds.w + 8000, height: ROW_H }, gBands);
       // the svg is right-to-left: "start" is the right edge of the text
-      for (const [side, anchor] of [[bounds.x + 16, "end"], [bounds.x + bounds.w - 16, "start"]]) {
+      for (const [side, anchor] of [[bounds.x + 16, "end"]]) {
         const t = el("text", { class: "band-label", x: side, y: y + ROW_H / 2 - 2, "text-anchor": anchor }, gBands);
         t.textContent = r.label;
         const t2 = el("text", { class: "band-years", x: side, y: y + ROW_H / 2 + 15, "text-anchor": anchor }, gBands);
@@ -280,15 +297,26 @@
         else if (isRG(p)) el("circle", { class: "rg-mark", cx: mx, cy: my, r: 4.2 }, g);
         else el("rect", { class: "head-mark", x: mx - 3.6, y: my - 3.6, width: 7.2, height: 7.2, transform: `rotate(45 ${mx} ${my})` }, g);
       }
+      const ns = (D.stories[p.id] || []).length;
+      if (ns) {
+        const bx = -p.w / 2 + 3, by = -p.h / 2 + 3;
+        const b = el("g", { class: "story-badge" }, g);
+        el("circle", { cx: bx, cy: by, r: 8 }, b);
+        el("text", { x: bx, y: by + 3.6, "text-anchor": "middle" }, b).textContent = ns;
+        g.setAttribute("aria-label", `${p.name}, ${p.genLabel}, ${ns} סיפורים`);
+      }
       p.el = g;
     }
   }
+
+  const bandEls = [];
 
   // ── pan & zoom ──
   const view = { x: 0, y: 0, k: 1 };
   const K_MIN = 0.12, K_MAX = 2.4;
   const apply = () => {
     vp.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
+    syncEras();
     scheduleRail();
   };
   const svgSize = () => svg.getBoundingClientRect();
@@ -320,12 +348,17 @@
   };
   const isPhone = () => matchMedia("(max-width: 720px)").matches;
   const panelOpen = () => !$("#panel").hidden;
+  // the period column covers the right edge of the chart
+  // the reading line: the current generation is the row under it (higher when the phone sheet is open)
+  const readLine = () => (isPhone() && panelOpen() ? 0.22 : 0.4);
+  const colW = () => $("#eras-col").offsetWidth || 0;
   const visibleCentre = () => {
     const r = svgSize();
-    let cx = r.width / 2, cy = r.height / 2;
+    const cw = colW();
+    let cx = (r.width - cw) / 2, cy = r.height / 2;
     if (panelOpen()) {
       if (isPhone()) cy = (r.height - $("#panel").getBoundingClientRect().height) / 2;
-      else cx = (r.width + $("#panel").getBoundingClientRect().width) / 2; // panel covers the left side
+      else cx = (r.width - cw + $("#panel").getBoundingClientRect().width) / 2; // panel covers the left side
     }
     return { cx, cy };
   };
@@ -335,8 +368,9 @@
   };
   const fitAll = () => {
     const r = svgSize();
-    const k = Math.max(K_MIN, Math.min(r.width / bounds.w, r.height / bounds.h));
-    animateTo({ k, x: (r.width - bounds.w * k) / 2 - bounds.x * k, y: (r.height - bounds.h * k) / 2 - bounds.y * k });
+    const W = r.width - colW();
+    const k = Math.max(K_MIN, Math.min(W / bounds.w, r.height / bounds.h));
+    animateTo({ k, x: (W - bounds.w * k) / 2 - bounds.x * k, y: (r.height - bounds.h * k) / 2 - bounds.y * k });
   };
   const goRow = (row) => {
     const r = svgSize();
@@ -348,13 +382,44 @@
     let x = view.x * (k / view.k);
     const sx1 = minX * k + x, sx2 = maxX * k + x;
     if (sx2 < 40 || sx1 > r.width - 40) x = r.width / 2 - ((minX + maxX) / 2) * k;
-    animateTo({ k, x, y: 70 - row * ROW_H * k });
+    // put the row on the reading line (40% down), where the current row is taken from
+    animateTo({ k, x, y: r.height * readLine() - (row + 0.5) * ROW_H * k });
   };
 
   let drag = null;
   const pointers = new Map();
   let moved = false;
+  // momentum: a flick keeps the chart gliding, like a scrolled list
+  let samples = [], glide = 0;
+  const stopGlide = () => {
+    cancelAnimationFrame(glide);
+    glide = 0;
+  };
+  const startGlide = () => {
+    const now = performance.now();
+    const recent = samples.filter((s) => now - s.t < 100);
+    if (recent.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const a = recent[0], b = recent[recent.length - 1];
+    const dt = Math.max(16, b.t - a.t);
+    let vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt; // px per ms
+    if (Math.hypot(vx, vy) < 0.15) return;
+    let last = now;
+    const step = (t) => {
+      const ms = Math.min(40, t - last);
+      last = t;
+      view.x += vx * ms;
+      view.y += vy * ms;
+      const decay = Math.pow(0.996, ms);
+      vx *= decay;
+      vy *= decay;
+      apply();
+      glide = Math.hypot(vx, vy) > 0.02 ? requestAnimationFrame(step) : 0;
+    };
+    glide = requestAnimationFrame(step);
+  };
   svg.addEventListener("pointerdown", (e) => {
+    stopGlide();
+    samples = [];
     if (e.button !== 0 && e.pointerType === "mouse") return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     svg.setPointerCapture(e.pointerId);
@@ -382,12 +447,16 @@
       svg.classList.add("dragging");
       view.x = drag.vx + dx;
       view.y = drag.vy + dy;
+      samples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      if (samples.length > 8) samples.shift();
       apply();
     }
   });
   const endPointer = (e) => {
+    const wasSingleDrag = pointers.size === 1 && drag && !drag.pinch && moved;
     pointers.delete(e.pointerId);
     svg.classList.remove("dragging");
+    if (wasSingleDrag && e.type === "pointerup") startGlide();
     if (pointers.size === 1) {
       const [p] = [...pointers.values()];
       drag = { x: p.x, y: p.y, vx: view.x, vy: view.y };
@@ -399,6 +468,7 @@
     "wheel",
     (e) => {
       e.preventDefault();
+      stopGlide();
       const r = svgSize();
       if (e.ctrlKey || e.metaKey) {
         zoomAt(view.k * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
@@ -517,17 +587,17 @@
     $$(".hl", gNodes).forEach((n) => n.classList.remove("hl"));
     $$(".hl, .chain", gEdges).forEach((n) => n.classList.remove("hl", "chain"));
     if (!p) return;
-    p.el.classList.add("hl");
+    p.el?.classList.add("hl");
     if (extra) {
-      for (const q of extra.nodes) q.el.classList.add("hl");
-      for (const l of extra.links) l.el.classList.add("hl", ...(extra.chain ? ["chain"] : []));
+      for (const q of extra.nodes) q.el?.classList.add("hl");
+      for (const l of extra.links) l.el?.classList.add("hl", ...(extra.chain ? ["chain"] : []));
       return;
     }
     for (const l of p.links) {
-      if (!edgeOn.get(l.type)) continue;
+      if (!edgeOn.get(l.type) || !l.el) continue;
       l.el.classList.add("hl");
-      l.a.el.classList.add("hl");
-      l.b.el.classList.add("hl");
+      l.a.el?.classList.add("hl");
+      l.b.el?.classList.add("hl");
     }
   }
 
@@ -583,7 +653,7 @@
 
   function select(id, { centre = true, push = true } = {}) {
     const p = id ? byId.get(id) : null;
-    if (selected) selected.el.classList.remove("sel");
+    if (selected) selected.el?.classList.remove("sel");
     $$(".card[aria-current]").forEach((c) => c.removeAttribute("aria-current"));
     selected = p;
     mode = null;
@@ -594,6 +664,8 @@
       if (push) history.replaceState(null, "", location.pathname + location.search);
       return;
     }
+    if (!!p.ctx !== (SET === "royal")) useSet(p.ctx ? "royal" : "main");
+    if (currentView === "list" && p.ctx) setView("chart");
     p.el.classList.add("sel");
     highlight(p);
     renderPanel(p);
@@ -651,6 +723,80 @@
     }
     return R;
   }
+  // ── stories: a simple retelling, or the original text, with its source ──
+  let storyMode = localStorage.getItem("dorot-story-mode") === "src" ? "src" : "easy";
+  function renderStories(p, body) {
+    const list = D.stories[p.id];
+    if (!list || !list.length) return;
+    const s = document.createElement("section");
+    s.className = "stories";
+    const head = document.createElement("div");
+    head.className = "stories-head";
+    const h = document.createElement("h3");
+    h.textContent = list.length === 1 ? "סיפור" : `${list.length} סיפורים`;
+    const sw = document.createElement("div");
+    sw.className = "seg";
+    sw.setAttribute("role", "group");
+    sw.setAttribute("aria-label", "שפת הסיפורים");
+    const opts = [["easy", "בשפה פשוטה"], ["src", "לשון המקור"]];
+    const btns = opts.map(([m, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.dataset.mode = m;
+      b.setAttribute("aria-pressed", String(storyMode === m));
+      b.addEventListener("click", () => {
+        storyMode = m;
+        localStorage.setItem("dorot-story-mode", m);
+        btns.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mode === m)));
+        s.classList.toggle("src", m === "src");
+      });
+      sw.appendChild(b);
+      return b;
+    });
+    head.append(h, sw);
+    s.appendChild(head);
+    s.classList.toggle("src", storyMode === "src");
+    list.forEach((st, i) => {
+      const d = document.createElement("details");
+      d.className = "story";
+      if (i === 0) d.open = true;
+      const sum = document.createElement("summary");
+      sum.textContent = st.title;
+      const easy = document.createElement("div");
+      easy.className = "story-easy";
+      for (const line of st.text) {
+        const para = document.createElement("p");
+        para.textContent = line;
+        easy.appendChild(para);
+      }
+      const orig = document.createElement("div");
+      orig.className = "story-src";
+      orig.lang = "he";
+      for (const src of st.src) {
+        const q = document.createElement("blockquote");
+        q.textContent = src.text;
+        orig.appendChild(q);
+      }
+      const foot = document.createElement("p");
+      foot.className = "story-ref";
+      foot.append("מקור: ");
+      st.src.forEach((src, k) => {
+        if (k) foot.append(" · ");
+        const a = document.createElement("a");
+        a.href = src.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = src.he;
+        a.title = "פתיחת המקור בספריא";
+        foot.appendChild(a);
+      });
+      d.append(sum, easy, orig, foot);
+      s.appendChild(d);
+    });
+    body.appendChild(s);
+  }
+
   function renderPanel(p) {
     const [c, t] = colorOf(p);
     panel.style.setProperty("--c", c);
@@ -684,6 +830,8 @@
       n.textContent = p.note;
       body.appendChild(n);
     }
+
+    renderStories(p, body);
 
     const R = relations(p);
     const sec = (title, arr) => {
@@ -820,7 +968,7 @@
   // ── search ──
   const qInput = $("#q");
   const qList = $("#q-results");
-  const index = people.map((p) => ({ p, keys: [p.name, ...p.aliases].map(norm) }));
+  const index = ALL.map((p) => ({ p, keys: [p.name, ...p.aliases].map(norm) }));
   let qSel = 0, qItems = [];
   function search(text) {
     const t = norm(text);
@@ -925,25 +1073,96 @@
 
   // ── eras: leaders, rulers and events of each generation ──
   const eraByRow = new Map((D.eras || []).map((e) => [e.row, e]));
-  const eraBar = $("#era-now");
-  function showEraBar(row) {
-    const e = eraByRow.get(row);
-    if (!e) return;
-    eraBar.querySelector(".en-gen").textContent = D.rows[row].label;
-    eraBar.querySelector(".en-lead").textContent = e.leaders;
-    eraBar.querySelector(".en-rule").textContent = e.rulers;
-    const ul = eraBar.querySelector("ul");
-    ul.textContent = "";
-    for (const ev of e.events) {
-      const li = document.createElement("li");
-      li.textContent = ev;
-      ul.appendChild(li);
+  const periodOfRow = (r) => {
+    const g = D.gens.filter((x) => x.row === r);
+    return g.length > 1 ? "amoraim" : g[0].period;
+  };
+  // the period column: sticks to the side of the chart and follows its rows
+  const erasCol = $("#eras-col");
+  const eraBlocks = [];
+  function buildEras() {
+    erasCol.textContent = "";
+    for (const r of D.rows) {
+      const e = eraByRow.get(r.row);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "era-b";
+      const per = periodOfRow(r.row);
+      b.style.setProperty("--c", per === "amoraim" ? "var(--ink-2)" : PERIOD_COLOR[per][0]);
+      b.innerHTML = `<span class="eb-gen"></span><span class="eb-years"></span><span class="eb-lead"></span><span class="eb-rule"></span><span class="eb-ev"></span>`;
+      b.querySelector(".eb-gen").textContent = r.label;
+      b.querySelector(".eb-years").textContent = r.years;
+      if (e) {
+        b.querySelector(".eb-lead").textContent = e.leaders;
+        b.querySelector(".eb-rule").textContent = e.rulers;
+        b.querySelector(".eb-ev").textContent = e.events.join(" · ");
+      }
+      b.setAttribute("aria-label", `${r.label}, ${r.years}: מה קרה בדור`);
+      b.addEventListener("click", () => openEra(r.row));
+      erasCol.appendChild(b);
+      eraBlocks[r.row] = b;
     }
   }
-  eraBar.querySelector(".en-more").addEventListener("click", (ev) => {
-    const open = eraBar.classList.toggle("open");
-    ev.currentTarget.setAttribute("aria-expanded", String(open));
-    ev.currentTarget.textContent = open ? "פחות" : "מה קרה בדור";
+  function syncEras() {
+    if (!eraBlocks.length) return;
+    const H = ROW_H * view.k;
+    for (let r = 0; r <= maxRow; r++) {
+      const b = eraBlocks[r];
+      const top = r * H + view.y;
+      b.style.transform = `translateY(${top}px)`;
+      b.style.height = H + "px";
+      b.classList.toggle("tiny", H < 70);
+      b.classList.toggle("small", H < 120);
+    }
+  }
+  // the full story of a generation, with the rulers and high priests of the royal tree
+  const eraDlg = $("#era-dlg");
+  function openEra(row) {
+    const r = D.rows[row];
+    const e = eraByRow.get(row);
+    $("#era-title").textContent = `${r.label} · ${r.years}`;
+    const body = $("#era-body");
+    body.textContent = "";
+    if (e) {
+      const add = (k, v) => {
+        const p = document.createElement("p");
+        const b = document.createElement("b");
+        b.textContent = k + ": ";
+        p.append(b, v);
+        body.appendChild(p);
+      };
+      add("גדולי הדור", e.leaders);
+      add("השלטון", e.rulers);
+      const h = document.createElement("h3");
+      h.textContent = "מה קרה";
+      const ul = document.createElement("ul");
+      for (const ev of e.events) {
+        const li = document.createElement("li");
+        li.textContent = ev;
+        ul.appendChild(li);
+      }
+      body.append(h, ul);
+    }
+    const royals = SETS.royal.people.filter((p) => p.row === row);
+    if (royals.length) {
+      const h = document.createElement("h3");
+      h.textContent = "מלכים, כהנים גדולים וראשי הגולה בדור";
+      const chips = document.createElement("div");
+      chips.className = "chips";
+      for (const p of royals) {
+        const c = chip(p, shortRole(p));
+        chips.appendChild(c);
+      }
+      body.append(h, chips);
+    }
+    eraDlg.showModal();
+  }
+  eraDlg.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]");
+    if (b) {
+      eraDlg.close();
+      select(b.dataset.go, { centre: true });
+    } else if (e.target === eraDlg) eraDlg.close();
   });
 
   // ── rail ──
@@ -1006,7 +1225,8 @@
     if (row === railRow) return;
     railRow = row;
     railItems.forEach((b, i) => b.setAttribute("aria-current", String(i === row)));
-    showEraBar(row);
+    bandEls.forEach((el, i) => el.classList.toggle("current", i === row));
+    eraBlocks.forEach((el, i) => el.classList.toggle("current", i === row));
     const b = railItems[row];
     if (b && !matchMedia("(max-width: 1100px)").matches) {
       const rail = b.closest(".rail");
@@ -1023,7 +1243,10 @@
       railTick = 0;
       if (currentView !== "chart") return;
       const r = svgSize();
-      const yWorld = (r.height * 0.33 - view.y) / view.k;
+      // the rows on screen are marked in the rail; the one at the reading line is the current one
+      const first = Math.floor(-view.y / view.k / ROW_H), last = Math.floor((r.height - view.y) / view.k / ROW_H);
+      railItems.forEach((b, i) => b.classList.toggle("in-view", i >= first && i <= last));
+      const yWorld = (r.height * readLine() - view.y) / view.k;
       setRailCurrent(Math.max(0, Math.min(maxRow, Math.floor(yWorld / ROW_H))));
     });
   }
@@ -1050,6 +1273,13 @@
       const n = document.createElement("span");
       n.className = "c-name";
       n.textContent = p.name;
+      const ns = (D.stories[p.id] || []).length;
+      if (ns) {
+        const sb = document.createElement("span");
+        sb.className = "c-stories";
+        sb.textContent = ns === 1 ? "סיפור" : `${ns} סיפורים`;
+        n.append(" ", sb);
+      }
       b.appendChild(n);
       const meta = [p.role, p.place, p.years].filter(Boolean).join(" · ");
       if (meta) {
@@ -1154,19 +1384,54 @@
 
   // ── views ──
   let currentView = "chart";
+  // switch between the sages' tree and the royal tree; both share the generation rows
+  function useSet(name) {
+    if (SET === name) return;
+    const r = svgSize();
+    const midRowY = (r.height * 0.4 - view.y) / view.k;
+    if (selected) {
+      selected = null;
+      closePanel();
+    }
+    SET = name;
+    people = SETS[name].people;
+    links = SETS[name].links;
+    if (!SETS[name].bounds) {
+      layout();
+      SETS[name].bounds = bounds;
+    } else bounds = SETS[name].bounds;
+    draw();
+    applyEdgeFilter();
+    highlight(null);
+    // keep the same generation in view, centre the new tree horizontally
+    const k = view.k;
+    const cx = bounds.x + bounds.w / 2;
+    Object.assign(view, { x: (r.width - colW()) / 2 - cx * k, y: r.height * 0.4 - midRowY * k });
+    apply();
+    markTabs();
+  }
+  function markTabs() {
+    const cur = currentView === "list" ? "list" : SET === "royal" ? "royal" : "chart";
+    $$("[data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === cur)));
+  }
   function setView(v) {
-    currentView = v;
-    $$("[data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
-    $("#chart-view").hidden = v !== "chart";
-    $("#list-view").hidden = v !== "list";
+    if (v === "royal" || v === "chart") {
+      currentView = "chart";
+      useSet(v === "royal" ? "royal" : "main");
+    } else currentView = v;
+    markTabs();
+    $("#chart-view").hidden = currentView !== "chart";
+    $("#list-view").hidden = currentView !== "list";
     if (v === "list" && selected) $(`.card[data-id="${selected.id}"]`)?.scrollIntoView({ block: "center" });
-    if (v === "chart") scheduleRail();
+    if (currentView === "chart") scheduleRail();
   }
   $$("[data-view]").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
   $$("[data-view-link]").forEach((a) => a.addEventListener("click", () => setView(a.dataset.viewLink)));
   $("[role=tablist]").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const next = currentView === "chart" ? "list" : "chart";
+    const order = ["chart", "royal", "list"];
+    const cur = currentView === "list" ? "list" : SET === "royal" ? "royal" : "chart";
+    const next = order[(order.indexOf(cur) + (e.key === "ArrowLeft" ? 1 : 2)) % 3];
     setView(next);
     $(`[data-view="${next}"]`).focus();
   });
@@ -1194,13 +1459,14 @@
     buildLegend();
     applyEdgeFilter();
     buildRail();
+    buildEras();
     buildList();
     // open at the top of the chain, at a readable size
     const r = svgSize();
     const k = isPhone() ? 0.72 : 0.9;
     const root = byId.get(ROOT);
     view.k = k;
-    view.x = r.width / 2 - root.x * k;
+    view.x = (r.width - colW()) / 2 - root.x * k;
     view.y = 40 - 0 * k;
     apply();
     if (location.hash.length > 1) fromHash();

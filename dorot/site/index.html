@@ -29,7 +29,8 @@
   </div>
 
   <div class="views" role="tablist" aria-label="תצוגה">
-    <button role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-view" data-view="chart">תרשים</button>
+    <button role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-view" data-view="chart">חכמים</button>
+    <button role="tab" id="tab-royal" aria-selected="false" aria-controls="chart-view" data-view="royal"><span class="t-full">מלכות וכהונה</span><span class="t-short">מלכות</span></button>
     <button role="tab" id="tab-list" aria-selected="false" aria-controls="list-view" data-view="list">רשימה</button>
   </div>
 
@@ -75,11 +76,7 @@
       </div>
     </details>
 
-    <section class="era-now" id="era-now" aria-live="polite" aria-label="הדור שעל המסך">
-      <p class="en-line"><b class="en-gen"></b> · גדולי הדור: <span class="en-lead"></span></p>
-      <div class="en-body"><p><b>השלטון:</b> <span class="en-rule"></span></p><ul></ul></div>
-      <button type="button" class="en-more" aria-expanded="false">מה קרה בדור</button>
-    </section>
+    <div class="eras-col" id="eras-col" aria-label="התקופה של כל דור"></div>
     <p class="hint" id="hint">לחצו על חכם כדי לראות את רבותיו, תלמידיו ומשפחתו</p>
   </section>
 
@@ -98,6 +95,13 @@
   </div>
   <div class="panel-body" id="p-body"></div>
 </aside>
+
+<dialog id="era-dlg" class="era-dlg" aria-labelledby="era-title">
+  <form method="dialog">
+    <div class="era-dlg-head"><h2 id="era-title"></h2><button class="close" value="close" aria-label="סגירה">✕</button></div>
+    <div id="era-body"></div>
+  </form>
+</dialog>
 
 <dialog id="about" aria-labelledby="about-title">
   <form method="dialog" class="about">

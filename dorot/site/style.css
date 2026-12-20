@@ -27,8 +27,8 @@
   --bavel-t: #f5e1da;
 
   --bar-h: 64px;
-  --rail-w: 300px;
-  --panel-w: 380px;
+  --rail-w: 196px;
+  --panel-w: 420px;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(31, 28, 23, .06), 0 8px 24px rgba(31, 28, 23, .08);
   color-scheme: light;
@@ -417,4 +417,105 @@ dialog::backdrop { background: rgba(31, 28, 23, .35); }
 }
 @media (max-width: 1100px) {
   .rail .r-era, .rail li:has(> button[aria-current="true"]) .r-era, .rail .r-lead { display: none; }
+}
+
+/* ── period column (sticks to the right edge of the chart, follows its rows) ── */
+.rail .r-lead, .rail .r-era, .rail li:has(> button[aria-current="true"]) .r-era { display: none; }
+.rail button.in-view { background: rgba(255, 255, 255, .55); }
+.rail button[aria-current="true"] { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.band.current { fill: rgba(214, 170, 60, .16); }
+.eras-col {
+  position: absolute; top: 0; bottom: 0; inset-inline-start: 0; width: 256px; z-index: 3; overflow: hidden;
+  background: rgba(250, 247, 240, .94); border-inline-end: 1px solid var(--line); pointer-events: none;
+}
+.era-b {
+  position: absolute; top: 0; left: 0; right: 0; display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+  padding: 10px 14px 8px 12px; border: 0; border-bottom: 1px solid var(--line); border-inline-start: 4px solid transparent;
+  background: transparent; text-align: start; font: inherit; color: var(--ink-2); cursor: pointer; pointer-events: auto;
+}
+.era-b:hover { background: rgba(255, 255, 255, .6); }
+.era-b.current { background: #fff; border-inline-start-color: var(--c); }
+.era-b > span { display: block; }
+.eb-gen { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.eb-years { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.eb-lead { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.eb-rule { font-size: 12.5px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.eb-rule:not(:empty)::before { content: "שלטון: "; font-weight: 600; color: var(--ink-3); }
+.eb-ev { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+.era-b.small .eb-ev { display: none; }
+.era-b.tiny .eb-lead, .era-b.tiny .eb-rule { display: none; }
+.chart .zoom { inset-inline-start: auto; inset-inline-end: 16px; }
+body.panel-on .chart .zoom { inset-inline-end: calc(var(--panel-w) + 16px); }
+
+.era-dlg { max-width: 560px; }
+.era-dlg form { padding: 22px 26px 24px; font-size: 15.5px; line-height: 1.65; }
+.era-dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.era-dlg h2 { margin: 0; font-size: 22px; }
+.era-dlg h3 { margin: 14px 0 6px; font-size: 14px; color: var(--ink-3); }
+.era-dlg p { margin: 0 0 6px; }
+.era-dlg ul { margin: 0; padding-inline-start: 20px; }
+.era-dlg .close { border: 0; background: var(--ground); width: 36px; height: 36px; border-radius: 50%; font-size: 15px; }
+
+@media (max-width: 720px) {
+  .eras-col { width: 116px; }
+  .era-b { padding: 8px 9px 6px 8px; }
+  .eb-gen { font-size: 14px; }
+  .eb-years { font-size: 11.5px; }
+  .eb-lead { font-size: 12px; -webkit-line-clamp: 4; }
+  .eb-rule, .eb-ev { display: none !important; }
+  .chart .zoom { top: auto; bottom: 74px; inset-inline-end: 10px; }
+}
+
+.t-short { display: none; }
+@media (max-width: 720px) {
+  .t-full { display: none; }
+  .t-short { display: inline; }
+  .views button { padding: 6px 11px; font-size: 14px; }
+}
+
+/* ── stories ── */
+.story-badge circle { fill: var(--nasi); stroke: var(--paper); stroke-width: 2; }
+.story-badge text { fill: #fff; font-size: 10px; font-weight: 700; pointer-events: none; }
+.stories { margin: 4px 0 22px; }
+.stories-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.stories-head h3 { margin: 0; }
+.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--ground); border: 1px solid var(--line); }
+.seg button {
+  font: inherit; font-size: 13px; font-weight: 500; color: var(--ink-2);
+  border: 0; background: none; padding: 6px 12px; min-height: 32px; border-radius: 999px; cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 28, 23, .15); }
+.seg button:focus-visible { outline: 2px solid var(--c, var(--tannaim)); outline-offset: 1px; }
+.story {
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper);
+  margin-bottom: 8px; overflow: hidden;
+}
+.story[open] { border-color: var(--line-2); }
+.story summary {
+  list-style: none; cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 15.5px;
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+}
+.story summary::-webkit-details-marker { display: none; }
+.story summary::before {
+  content: ""; flex: none; width: 7px; height: 7px; border-left: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+  transform: rotate(45deg); transition: transform .15s;
+}
+.story[open] summary::before { transform: rotate(-45deg) translate(1px, -2px); }
+.story summary:hover { background: var(--ground); }
+.story-easy, .story-src, .story-ref { padding: 0 14px; }
+.story-easy p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.7; }
+.story-src { display: none; }
+.story-src blockquote {
+  margin: 0 0 8px; padding: 2px 12px; border-inline-start: 3px solid var(--c, var(--nasi));
+  font-family: "Frank Ruhl Libre", "David", "Times New Roman", serif; font-size: 16.5px; line-height: 1.75; color: var(--ink);
+}
+.stories.src .story-easy { display: none; }
+.stories.src .story-src { display: block; }
+.story-ref { margin: 4px 0 12px; font-size: 13px; color: var(--ink-3); }
+.story-ref a { color: var(--ink-2); font-weight: 500; text-underline-offset: 3px; }
+.story-ref a::after { content: " ↗"; font-size: 11px; }
+.card .c-stories {
+  display: inline-block; vertical-align: 2px; margin-inline-start: 4px; padding: 1px 8px; border-radius: 999px;
+  background: #f6ecd2; color: #7a5a12; font-size: 11.5px; font-weight: 600;
 }

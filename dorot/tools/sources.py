@@ -1,0 +1,211 @@
+"""Find story sources in the Sefaria export and copy the original text.
+
+Reads data/stories.txt, finds each story's source by a key phrase in the book it names, and writes
+data/sources.json: for every story, the exact reference, a Sefaria link and the original text.
+
+The texts come from the public Sefaria export (https://storage.googleapis.com/sefaria-export/...),
+downloaded into a local folder given as the first argument, laid out as:
+  bavli/<Tractate>.json   (William Davidson Edition - Aramaic)
+  yer/<Jerusalem Talmud Tractate>.json   (merged)
+  mid/<Book>.json   (merged)
+
+  python3 tools/sources.py /path/to/sefaria-folder
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SEF = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+
+HE = {
+    # Bavli
+    "Berakhot": "ברכות", "Shabbat": "שבת", "Eruvin": "עירובין", "Pesachim": "פסחים", "Yoma": "יומא",
+    "Sukkah": "סוכה", "Beitzah": "ביצה", "Rosh Hashanah": "ראש השנה", "Taanit": "תענית", "Megillah": "מגילה",
+    "Moed Katan": "מועד קטן", "Chagigah": "חגיגה", "Yevamot": "יבמות", "Ketubot": "כתובות", "Nedarim": "נדרים",
+    "Nazir": "נזיר", "Sotah": "סוטה", "Gittin": "גיטין", "Kiddushin": "קידושין", "Bava Kamma": "בבא קמא",
+    "Bava Metzia": "בבא מציעא", "Bava Batra": "בבא בתרא", "Sanhedrin": "סנהדרין", "Makkot": "מכות",
+    "Shevuot": "שבועות", "Avodah Zarah": "עבודה זרה", "Horayot": "הוריות", "Zevachim": "זבחים",
+    "Menachot": "מנחות", "Chullin": "חולין", "Bekhorot": "בכורות", "Arakhin": "ערכין", "Temurah": "תמורה",
+    "Keritot": "כריתות", "Meilah": "מעילה", "Tamid": "תמיד", "Niddah": "נדה",
+    # Midrash
+    "Avot DeRabbi Natan": "אבות דרבי נתן", "Bereshit Rabbah": "בראשית רבה", "Vayikra Rabbah": "ויקרא רבה",
+    "Eikhah Rabbah": "איכה רבה", "Kohelet Rabbah": "קהלת רבה", "Midrash Mishlei": "מדרש משלי",
+    "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "משנה אבות", "Ruth Rabbah": "רות רבה",
+    "Esther Rabbah": "אסתר רבה", "Midrash Tanchuma": "מדרש תנחומא", "Shemot Rabbah": "שמות רבה",
+    "Devarim Rabbah": "דברים רבה", "Bamidbar Rabbah": "במדבר רבה",
+}
+
+
+def clean(t):
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"\s+", " ", t)
+    return t.strip()
+
+
+def norm(t):
+    t = clean(t)
+    t = re.sub(r"[\u0591-\u05C7]", "", t)  # nikud and cantillation
+    t = re.sub(r"[^\u05D0-\u05EA ]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def flatten(node, path=()):
+    """Yield (path, text) for every segment of a nested Sefaria text."""
+    if isinstance(node, str):
+        if node.strip():
+            yield path, node
+    elif isinstance(node, list):
+        for i, x in enumerate(node):
+            yield from flatten(x, path + (i,))
+    elif isinstance(node, dict):
+        for k, x in node.items():
+            yield from flatten(x, path + (k,))
+
+
+_cache = {}
+
+
+def segments(kind, title):
+    key = (kind, title)
+    if key not in _cache:
+        folder = {"Bavli": "bavli", "Yerushalmi": "yer", "Midrash": "mid"}[kind]
+        fname = ("Jerusalem Talmud " + title) if kind == "Yerushalmi" else title
+        data = json.load(open(SEF / folder / f"{fname}.json"))["text"]
+        _cache[key] = list(flatten(data))
+    return _cache[key]
+
+
+def amud(i):
+    return f"{i // 2 + 1}{'ab'[i % 2]}"
+
+
+def address(kind, path):
+    """Human (Hebrew) and Sefaria forms of a segment path."""
+    if kind == "Bavli":
+        a, s = path[0], path[1] + 1
+        return amud(a), s
+    nums = [p + 1 for p in path if isinstance(p, int)]
+    return ".".join(map(str, nums[:-1])) or "1", nums[-1]
+
+
+HEB_NUM = "אבגדהוזחטיכלמנסעפצקר"
+
+
+def gem(n):
+    """A number in Hebrew letters (1–499), for chapter and page numbers."""
+    out = ""
+    for v, ch in ((400, "ת"), (300, "ש"), (200, "ר"), (100, "ק")):
+        while n >= v:
+            out += ch
+            n -= v
+    if n == 15:
+        return out + "טו"
+    if n == 16:
+        return out + "טז"
+    tens = "יכלמנסעפצ"
+    if n >= 10:
+        out += tens[n // 10 - 1]
+        n %= 10
+    if n:
+        out += "אבגדהוזחט"[n - 1]
+    return out
+
+
+MAX = 2400
+
+
+def window(body, want):
+    """Very long passages (a whole midrash chapter) are cut to the part around the key phrase."""
+    if len(body) <= MAX:
+        return body
+    # Map positions in the normalized text back to the original.
+    plain, idx = [], []
+    for i, ch in enumerate(body):
+        if "\u0591" <= ch <= "\u05C7":
+            continue
+        plain.append(ch if "\u05D0" <= ch <= "\u05EA" else " ")
+        idx.append(i)
+    pat = " +".join(re.escape(w) for w in want.split(" "))
+    m = re.search(pat, "".join(plain))
+    start = idx[m.start()] if m else 0
+    if start:
+        # Back up to the start of the sentence the phrase is in.
+        cut = max(body.rfind(c, max(0, start - 300), start) for c in (". ", ": ", ", מעשה", "״ "))
+        start = cut + 2 if cut > 0 else start
+    end = start + MAX
+    if end < len(body):
+        end = body.rfind(" ", start, end)
+    return ("… " if start else "") + body[start:end].strip() + (" …" if end < len(body) else "")
+
+
+def locate(kind, title, phrase, count):
+    segs = segments(kind, title)
+    want = norm(phrase)
+    for i, (path, text) in enumerate(segs):
+        if want in norm(text):
+            chunk = segs[i : i + count]
+            body = window(" ".join(clean(t) for _, t in chunk), want)
+            first, last = chunk[0][0], chunk[-1][0]
+            p1, s1 = address(kind, first)
+            p2, s2 = address(kind, last)
+            if kind == "Bavli":
+                he_page = f"{gem(int(p1[:-1]))}{'.' if p1[-1] == 'a' else ':'}"
+                he = f"{HE[title]} {he_page}"
+                sef = f"{title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else (f"-{p2}.{s2}" if p1 != p2 else ""))
+            elif kind == "Yerushalmi":
+                ch = p1.split(".")
+                he = f"ירושלמי {HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch)
+                sef = f"Jerusalem Talmud {title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else "")
+            else:
+                ch = p1.split(".")
+                he = f"{HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch + [str(s1)])
+                sef = f"{title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else "")
+            return {"he": he, "url": "https://www.sefaria.org.il/" + sef.replace(" ", "_"), "text": body}
+    return None
+
+
+def parse_stories(path):
+    """## person_id / ### title / מקור: Kind Title | phrase | count / body lines."""
+    stories, cur, pid = [], None, None
+    for raw in open(path, encoding="utf8"):
+        line = raw.rstrip("\n")
+        if line.startswith("#!") or (not line.strip() and cur is None):
+            continue
+        if line.startswith("## "):
+            pid = line[3:].strip()
+            cur = None
+        elif line.startswith("### "):
+            cur = {"person": pid, "title": line[4:].strip(), "src": [], "body": []}
+            stories.append(cur)
+        elif line.startswith("מקור:"):
+            parts = [x.strip() for x in line[5:].split("|")]
+            kind, _, title = parts[0].partition(" ")
+            cur["src"].append((kind, title, parts[1], int(parts[2]) if len(parts) > 2 else 1))
+        elif cur is not None:
+            cur["body"].append(line)
+    return stories
+
+
+def main():
+    stories = parse_stories(ROOT / "data" / "stories.txt")
+    out, missing = {}, []
+    for st in stories:
+        key = f"{st['person']}::{st['title']}"
+        found = []
+        for kind, title, phrase, count in st["src"]:
+            r = locate(kind, title, phrase, count)
+            if r:
+                found.append(r)
+            else:
+                missing.append(f"{key}: {kind} {title} | {phrase}")
+        out[key] = found
+    json.dump(out, open(ROOT / "data" / "sources.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    print(f"stories: {len(stories)}, sources found: {sum(len(v) for v in out.values())}")
+    for m in missing:
+        print("NOT FOUND:", m)
+
+
+if __name__ == "__main__":
+    main()
