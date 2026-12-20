@@ -196,6 +196,13 @@ const data = {
   rows: ROWS.map(([row, label, years]) => ({ row, label, years: bidi(years) })),
   lanes: LANES.map(([id, label, region]) => ({ id, label, region })),
   periods: PERIODS.map(([id, label, note]) => ({ id, label, note })),
+  eras: readFileSync(join(here, "data", "eras.txt"), "utf8")
+    .split("\n")
+    .filter((l) => l.trim() && !l.startsWith("#"))
+    .map((l) => {
+      const [row, leaders, rulers, events] = l.split("|");
+      return { row: +row, leaders, rulers: bidi(rulers), events: events.split(";").map((e) => bidi(e.trim())) };
+    }),
   people,
   links: deduped.map(({ uncertain, label, ...l }) => ({ ...l, ...(label ? { label } : {}), ...(uncertain ? { uncertain: true } : {}) })),
 };
