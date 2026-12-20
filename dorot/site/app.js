@@ -703,8 +703,10 @@
   }
   // on phones the card is a bottom sheet: drag its top to resize it, or tap the handle
   const SNAP = [0.34, 0.55, 0.92];
+  // the sheet stops under the header, so the search never covers it
+  const sheetMax = () => innerHeight - $(".bar").getBoundingClientRect().bottom - 6;
   function sheetTo(frac) {
-    panel.style.height = Math.round(frac * innerHeight) + "px";
+    panel.style.height = Math.round(Math.min(frac * innerHeight, sheetMax())) + "px";
     const ex = frac > 0.7;
     panel.classList.toggle("expanded", ex);
     $("#sheet-toggle").setAttribute("aria-expanded", String(ex));
@@ -724,17 +726,21 @@
     sheetDrag.t = e.timeStamp;
     sheetDrag.v = 0;
     panel.classList.add("dragging");
-    e.currentTarget.setPointerCapture(e.pointerId);
   });
   $(".panel-head").addEventListener("pointermove", (e) => {
     if (!sheetDrag.on) return;
     const dy = e.clientY - sheetDrag.y;
-    if (Math.abs(dy) > 4) sheetDrag.moved = true;
+    // capture only once it is a real drag, so a tap on the handle still clicks it
+    if (Math.abs(dy) > 4 && !sheetDrag.moved) {
+      sheetDrag.moved = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    if (!sheetDrag.moved) return;
     const dt = e.timeStamp - sheetDrag.t || 1;
     sheetDrag.v = (e.clientY - (sheetDrag.lastY ?? sheetDrag.y)) / dt;
     sheetDrag.lastY = e.clientY;
     sheetDrag.t = e.timeStamp;
-    panel.style.height = Math.max(80, Math.min(innerHeight * 0.95, sheetDrag.h - dy)) + "px";
+    panel.style.height = Math.max(80, Math.min(sheetMax(), sheetDrag.h - dy)) + "px";
   });
   const endDrag = () => {
     if (!sheetDrag.on) return;
@@ -1348,22 +1354,37 @@
       eraBlocks[r.row] = b;
     }
   }
-  // the period column can be full, compact (generation names only) or hidden
+  // the period column: the side button opens and closes it; the zoom-group button makes it narrow or wide
   const ERA_MODES = ["full", "compact", "off"];
-  const ERA_LABEL = { full: "מלאה", compact: "מצומצמת", off: "מוסתרת" };
+  const ERA_LABEL = { full: "רחבה", compact: "צרה" };
   let eraMode = ERA_MODES.includes(localStorage.getItem("dorot-eras")) ? localStorage.getItem("dorot-eras") : "full";
+  let eraWidth = localStorage.getItem("dorot-eras-w") === "compact" ? "compact" : "full";
+  if (eraMode !== "off") eraWidth = eraMode;
   function applyEraMode() {
-    document.body.classList.toggle("eras-compact", eraMode === "compact");
-    document.body.classList.toggle("eras-off", eraMode === "off");
+    const open = eraMode !== "off";
+    document.body.classList.toggle("eras-compact", eraWidth === "compact");
+    document.body.classList.toggle("eras-off", !open);
     const t = $("#eras-toggle");
-    t.setAttribute("aria-label", "עמודת התקופות: " + ERA_LABEL[eraMode] + ". לחצו לשינוי");
-    t.dataset.mode = eraMode;
+    t.setAttribute("aria-label", "עמודת התקופות " + ERA_LABEL[eraWidth] + ". לחצו כדי להפוך אותה ל" + (eraWidth === "full" ? "צרה" : "רחבה"));
+    t.dataset.mode = open ? eraWidth : "off";
+    const tab = $("#eras-tab");
+    const label = open ? "סגירת סרגל התקופות" : "פתיחת סרגל התקופות";
+    tab.setAttribute("aria-expanded", String(open));
+    tab.setAttribute("aria-label", label);
+    tab.title = label;
+    $("#eras-col").inert = !open;
   }
-  $("#eras-toggle").addEventListener("click", () => {
-    eraMode = ERA_MODES[(ERA_MODES.indexOf(eraMode) + 1) % ERA_MODES.length];
-    localStorage.setItem("dorot-eras", eraMode);
+  function setEraMode(m) {
+    eraMode = m;
+    if (m !== "off") {
+      eraWidth = m;
+      localStorage.setItem("dorot-eras-w", m);
+    }
+    localStorage.setItem("dorot-eras", m);
     applyEraMode();
-  });
+  }
+  $("#eras-tab").addEventListener("click", () => setEraMode(eraMode === "off" ? eraWidth : "off"));
+  $("#eras-toggle").addEventListener("click", () => setEraMode(eraMode === "off" ? eraWidth : eraWidth === "full" ? "compact" : "full"));
   function syncEras() {
     if (!eraBlocks.length) return;
     const H = ROW_H * view.k;
