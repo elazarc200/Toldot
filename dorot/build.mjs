@@ -188,6 +188,13 @@ for (const l of links) {
 }
 
 const stories = readStories();
+const bios = readBios();
+const eraStories = new Map(
+  readFileSync(join(here, "data", "era-stories.txt"), "utf8")
+    .split("\n")
+    .filter((l) => l.trim() && !l.startsWith("#"))
+    .map((l) => [+l.slice(0, l.indexOf("|")), l.slice(l.indexOf("|") + 1).trim()]),
+);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -223,7 +230,61 @@ function readStories() {
   return out;
 }
 
+// Life stories for the full page: data/bios.txt, "## id" then paragraphs split by blank lines.
+function readBios() {
+  const ids = new Set(people.map((p) => p.id));
+  const out = {};
+  let pid = null;
+  for (const block of readFileSync(join(here, "data", "bios.txt"), "utf8").split(/\n\s*\n/)) {
+    for (const raw of block.split("\n")) {
+      const line = raw.trim();
+      if (!line || line.startsWith("#!")) continue;
+      if (line.startsWith("## ")) {
+        pid = line.slice(3).trim();
+        if (!ids.has(pid)) errors.push(`bios: unknown person ${pid}`);
+        out[pid] = [];
+      } else if (pid) {
+        const arr = out[pid];
+        if (arr.length && !block.trimStart().startsWith(line) ) arr[arr.length - 1] += " " + line;
+        else arr.push(line);
+      }
+    }
+  }
+  for (const k in out) out[k] = out[k].map(bidi);
+  return out;
+}
+
+// Places for the map, and the cities each sage lived in.
+const PLACES = readFileSync(join(here, "data", "places.txt"), "utf8")
+  .split("\n")
+  .filter((l) => l.trim() && !l.startsWith("#"))
+  .map((l) => {
+    const [name, lat, lon, region, note] = l.split("|");
+    return { name, lat: +lat, lon: +lon, region, ...(note ? { note } : {}) };
+  });
+const placeNames = new Set(PLACES.map((p) => p.name));
+const extraPlace = new Map(
+  readFileSync(join(here, "data", "place-assign.txt"), "utf8")
+    .split("\n")
+    .filter((l) => l.trim() && !l.startsWith("#"))
+    .map((l) => l.split("|").map((s) => s.trim())),
+);
+for (const p of people) {
+  const raw = (p.place || "").trim() || extraPlace.get(p.id) || "";
+  p.cities = raw
+    .split(",")
+    .map((s) => s.replace(/\(.*?\)/g, "").trim())
+    .filter((s) => placeNames.has(s));
+  if (!p.place && extraPlace.has(p.id)) p.place = extraPlace.get(p.id);
+  if (raw && !p.cities.length && !["דרום הארץ", "בבל", "מצרים"].includes(raw)) errors.push(`place without coordinates: ${p.id} ${raw}`);
+}
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exit(1);
+}
+
 const data = {
+  places: PLACES,
   gens: GENS.map(([id, row, period, label, years, note]) => ({ id, row, period, label, years: bidi(years), note })),
   rows: ROWS.map(([row, label, years]) => ({ row, label, years: bidi(years) })),
   lanes: LANES.map(([id, label, region]) => ({ id, label, region })),
@@ -233,9 +294,10 @@ const data = {
     .filter((l) => l.trim() && !l.startsWith("#"))
     .map((l) => {
       const [row, leaders, rulers, events] = l.split("|");
-      return { row: +row, leaders, rulers: bidi(rulers), events: events.split(";").map((e) => bidi(e.trim())) };
+      return { row: +row, leaders, rulers: bidi(rulers), events: events.split(";").map((e) => bidi(e.trim())), story: bidi(eraStories.get(+row) || "") };
     }),
   stories,
+  bios,
   people,
   links: deduped.map(({ uncertain, label, ...l }) => ({ ...l, ...(label ? { label } : {}), ...(uncertain ? { uncertain: true } : {}) })),
 };

@@ -106,14 +106,19 @@
     const neighbours = (p, dir) => {
       const out = [];
       for (const l of p.links) {
-        if (l.type === "peer" || l.type === "spouse") continue;
+        if (l.type === "spouse") continue;
         const o = l.a === p ? l.b : l.a;
         if (!!o.ctx !== !!p.ctx) continue;
+        // a partner in the same generation (Choni and Shimon ben Shetach) pulls a node next to them
+        if (l.type === "peer") {
+          if (o.row === p.row && o.region === p.region) out.push([o, 1.5, true]);
+          continue;
+        }
         if (o.row === p.row) continue;
         if (dir < 0 && o.row > p.row) continue;
         if (dir > 0 && o.row < p.row) continue;
         // keep the long nesiim succession chain from dragging everything sideways
-        const wgt = l.type === "parent" ? 2 : l.type === "succession" ? 0.6 : 1;
+        const wgt = l.type === "parent" ? 2 : l.type === "succession" ? 0.6 : l.type === "kin" ? 0.5 : 1;
         out.push([o, wgt]);
       }
       return out;
@@ -175,9 +180,9 @@
           continue;
         }
         let s = 0, w = 0;
-        for (const [o, k] of nb) {
-          const dist = Math.abs(o.row - p.row);
-          const kk = k / dist;
+        for (const [o, k, same] of nb) {
+          const dist = same ? 1 : Math.abs(o.row - p.row);
+          const kk = k / (dist * dist);
           s += o.x * kk;
           w += kk;
         }
@@ -239,11 +244,24 @@
     }
     // the divider between Eretz Israel and Babylonia
     const yS = SPLIT_ROW * ROW_H;
-    el("line", { class: "divider", x1: 0, x2: 0, y1: yS - 34, y2: (maxRow + 1) * ROW_H }, gBands);
-    const t1 = el("text", { class: "region-title", x: MID_GAP / 2 + 6, y: yS - 12, "text-anchor": "end", fill: "var(--ey)" }, gBands);
-    t1.textContent = "ארץ ישראל";
-    const t2 = el("text", { class: "region-title", x: -MID_GAP / 2 - 6, y: yS - 12, "text-anchor": "start", fill: "var(--bavel)" }, gBands);
-    t2.textContent = "בבל";
+    const yE = (maxRow + 1) * ROW_H;
+    // tint each side, so it is always clear which half is Eretz Israel and which Babylonia
+    el("rect", { class: "region-tint ey", x: 0, y: yS - 56, width: bounds.x + bounds.w + 4000, height: yE - yS + 56 }, gBands);
+    el("rect", { class: "region-tint bv", x: bounds.x - 4000, y: yS - 56, width: -bounds.x + 4000, height: yE - yS + 56 }, gBands);
+    el("line", { class: "divider", x1: 0, x2: 0, y1: yS - 56, y2: yE }, gBands);
+    const pill = (x, anchor, text, cls, y, big) => {
+      const w = measure(text, 700, big ? 20 : 13) + (big ? 32 : 20);
+      const h = big ? 36 : 24;
+      const g = el("g", { class: "region-pill " + cls + (big ? " big" : "") }, gBands);
+      el("rect", { x: anchor === "start" ? x - w : x, y: y - h / 2, width: w, height: h, rx: h / 2 }, g);
+      el("text", { x: anchor === "start" ? x - w / 2 : x + w / 2, y: y + (big ? 7 : 4.5), "text-anchor": "middle" }, g).textContent = text;
+    };
+    pill(14, "end", "ארץ ישראל", "ey", yS - 28, true);
+    pill(-14, "start", "בבל", "bv", yS - 28, true);
+    for (let r = SPLIT_ROW + 1; r <= maxRow; r++) {
+      pill(10, "end", "ארץ ישראל", "ey", r * ROW_H + 16, false);
+      pill(-10, "start", "בבל", "bv", r * ROW_H + 16, false);
+    }
 
     // edges
     for (const l of links) {
@@ -680,13 +698,61 @@
   function closePanel() {
     panel.hidden = true;
     panel.classList.remove("expanded");
+    panel.style.height = "";
     document.body.classList.remove("panel-on");
   }
-  $("#sheet-toggle").addEventListener("click", () => {
-    const ex = panel.classList.toggle("expanded");
+  // on phones the card is a bottom sheet: drag its top to resize it, or tap the handle
+  const SNAP = [0.34, 0.55, 0.92];
+  function sheetTo(frac) {
+    panel.style.height = Math.round(frac * innerHeight) + "px";
+    const ex = frac > 0.7;
+    panel.classList.toggle("expanded", ex);
     $("#sheet-toggle").setAttribute("aria-expanded", String(ex));
     $("#sheet-toggle").setAttribute("aria-label", ex ? "הקטנת הכרטיס" : "הגדלת הכרטיס");
+  }
+  $("#sheet-toggle").addEventListener("click", () => {
+    if (sheetDrag.moved) return;
+    sheetTo(panel.classList.contains("expanded") ? SNAP[1] : SNAP[2]);
   });
+  const sheetDrag = { y: 0, h: 0, on: false, moved: false, t: 0, v: 0 };
+  $(".panel-head").addEventListener("pointerdown", (e) => {
+    if (!isPhone() || e.target.closest("button:not(.sheet-toggle), a")) return;
+    sheetDrag.on = true;
+    sheetDrag.moved = false;
+    sheetDrag.y = e.clientY;
+    sheetDrag.h = panel.getBoundingClientRect().height;
+    sheetDrag.t = e.timeStamp;
+    sheetDrag.v = 0;
+    panel.classList.add("dragging");
+    e.currentTarget.setPointerCapture(e.pointerId);
+  });
+  $(".panel-head").addEventListener("pointermove", (e) => {
+    if (!sheetDrag.on) return;
+    const dy = e.clientY - sheetDrag.y;
+    if (Math.abs(dy) > 4) sheetDrag.moved = true;
+    const dt = e.timeStamp - sheetDrag.t || 1;
+    sheetDrag.v = (e.clientY - (sheetDrag.lastY ?? sheetDrag.y)) / dt;
+    sheetDrag.lastY = e.clientY;
+    sheetDrag.t = e.timeStamp;
+    panel.style.height = Math.max(80, Math.min(innerHeight * 0.95, sheetDrag.h - dy)) + "px";
+  });
+  const endDrag = () => {
+    if (!sheetDrag.on) return;
+    sheetDrag.on = false;
+    sheetDrag.lastY = null;
+    panel.classList.remove("dragging");
+    if (!sheetDrag.moved) return;
+    const frac = panel.getBoundingClientRect().height / innerHeight;
+    // a quick flick goes one step in its direction
+    if (frac < 0.22 || (sheetDrag.v > 1.2 && frac < SNAP[0] + 0.05)) return select(null);
+    let target = SNAP.reduce((a, b) => (Math.abs(b - frac) < Math.abs(a - frac) ? b : a));
+    if (sheetDrag.v < -0.8) target = SNAP.find((s) => s > frac) ?? SNAP[2];
+    if (sheetDrag.v > 0.8) target = [...SNAP].reverse().find((s) => s < frac) ?? SNAP[0];
+    sheetTo(target);
+    setTimeout(() => (sheetDrag.moved = false), 50);
+  };
+  $(".panel-head").addEventListener("pointerup", endDrag);
+  $(".panel-head").addEventListener("pointercancel", endDrag);
   function chip(p, note, unsure) {
     const b = document.createElement("button");
     b.type = "button";
@@ -725,7 +791,7 @@
   }
   // ── stories: a simple retelling, or the original text, with its source ──
   let storyMode = localStorage.getItem("dorot-story-mode") === "src" ? "src" : "easy";
-  function renderStories(p, body) {
+  function renderStories(p, body, page = false) {
     const list = D.stories[p.id];
     if (!list || !list.length) return;
     const s = document.createElement("section");
@@ -758,10 +824,10 @@
     s.appendChild(head);
     s.classList.toggle("src", storyMode === "src");
     list.forEach((st, i) => {
-      const d = document.createElement("details");
+      const d = document.createElement(page ? "article" : "details");
       d.className = "story";
-      if (i === 0) d.open = true;
-      const sum = document.createElement("summary");
+      if (i === 0 && !page) d.open = true;
+      const sum = document.createElement(page ? "h3" : "summary");
       sum.textContent = st.title;
       const easy = document.createElement("div");
       easy.className = "story-easy";
@@ -796,6 +862,185 @@
     });
     body.appendChild(s);
   }
+
+  // ── the full page of a sage ──
+  const page = $("#sage-page");
+  let pageOf = null;
+  function openPage(p, push = true) {
+    pageOf = p;
+    const [c, tint] = colorOf(p);
+    page.style.setProperty("--c", c);
+    page.style.setProperty("--t", tint);
+    const inner = $("#sp-inner");
+    inner.textContent = "";
+    const mk = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    // hero
+    const hero = mk("header", "sp-hero");
+    const row = D.rows[p.row];
+    hero.append(mk("p", "sp-gen", `${p.genLabel} · ${p.genYears}`));
+    const h1 = mk("h1", null, p.name);
+    h1.id = "sp-name";
+    hero.appendChild(h1);
+    if (p.aliases.length) hero.appendChild(mk("p", "sp-alias", "נקרא גם: " + p.aliases.join(", ")));
+    const facts = mk("dl", "sp-facts");
+    for (const [k, v] of [["שנים", p.years], ["מקום", p.place], ["ארץ", p.region === "BV" ? "בבל" : "ארץ ישראל"], ["תפקיד", p.role]]) {
+      if (!v) continue;
+      const d = mk("div");
+      d.append(mk("dt", null, k), mk("dd", null, v));
+      facts.appendChild(d);
+    }
+    hero.appendChild(facts);
+    if (p.note) hero.appendChild(mk("p", "sp-lede", p.note));
+    const acts = mk("div", "sp-actions");
+    const bTree = mk("button", "btn primary", "הצגה בעץ");
+    bTree.type = "button";
+    bTree.addEventListener("click", () => {
+      closePage();
+      setView(p.ctx ? "royal" : "chart");
+      select(p.id, { centre: true });
+    });
+    acts.appendChild(bTree);
+    if (typeof openMapAt === "function" && p.place) {
+      const bMap = mk("button", "btn", "במפה");
+      bMap.type = "button";
+      bMap.addEventListener("click", () => { closePage(); openMapAt(p); });
+      acts.appendChild(bMap);
+    }
+    const q = encodeURIComponent(plainName(p.name));
+    for (const [label, href] of [
+      ["ויקיפדיה", `https://he.wikipedia.org/w/index.php?search=${q}&title=%D7%9E%D7%99%D7%95%D7%97%D7%93:%D7%97%D7%99%D7%A4%D7%95%D7%A9&go=%D7%9C%D7%A2%D7%A8%D7%9A`],
+      ["חיפוש בספריא", `https://www.sefaria.org.il/search?q=${q}&tab=text`],
+    ]) {
+      const a = mk("a", "btn ghost-link", label);
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      acts.appendChild(a);
+    }
+    hero.appendChild(acts);
+    inner.appendChild(hero);
+
+    const grid = mk("div", "sp-grid");
+    const main = mk("div", "sp-main");
+    const side = mk("aside", "sp-side");
+    const bio = (D.bios || {})[p.id];
+    if (bio) {
+      const sb = mk("section", "sp-bio");
+      sb.setAttribute("aria-labelledby", "sp-bio-h");
+      const h = mk("h2", null, ["bruria", "yalta", "rachel"].includes(p.id) ? "סיפור חייה" : "סיפור חייו");
+      h.id = "sp-bio-h";
+      sb.appendChild(h);
+      for (const para of bio) sb.appendChild(mk("p", null, para));
+      main.appendChild(sb);
+    }
+    if ((D.stories[p.id] || []).length) renderStories(p, main, true);
+    else main.appendChild(mk("p", "sp-empty", "עדיין לא נאספו כאן סיפורים על חכם זה."));
+
+    // the generation and what happened in it
+    const e = eraByRow.get(p.row);
+    const era = mk("section", "sp-era");
+    era.append(mk("h2", null, "התקופה"), mk("p", "sp-era-title", `${row.label} · ${row.years}`));
+    if (e) {
+      if (e.story) era.appendChild(mk("p", "sp-era-story", e.story));
+      const dl = mk("dl", "sp-era-dl");
+      for (const [k, v] of [["גדולי הדור", e.leaders], ["השלטון", e.rulers]]) {
+        if (!v) continue;
+        dl.append(mk("dt", null, k), mk("dd", null, v));
+      }
+      era.appendChild(dl);
+      const ul = mk("ul");
+      for (const ev of e.events) ul.appendChild(mk("li", null, ev));
+      era.appendChild(ul);
+    }
+    const bEra = mk("button", "linkish", "כל פרטי הדור");
+    bEra.type = "button";
+    bEra.addEventListener("click", () => openEra(p.row));
+    era.appendChild(bEra);
+    side.appendChild(era);
+
+    const R = relations(p);
+    const sec = (title, arr) => {
+      if (!arr.length) return;
+      const s = mk("section", "rel");
+      const ul = mk("div", "chips");
+      arr.sort((x, y) => x[0].row - y[0].row);
+      for (const [o, note, u] of arr) ul.appendChild(chip(o, note, u));
+      s.append(mk("h3", null, title), ul);
+      side.appendChild(s);
+    };
+    sec("רבותיו", R.teachers);
+    sec("תלמידיו", R.students);
+    sec("אביו", R.parents);
+    sec("ילדיו", R.children);
+    sec("משפחה", R.family);
+    sec("בני דורו וחבריו", R.peers);
+    sec("קודמו בתפקיד", R.before);
+    sec("ממשיכו בתפקיד", R.after);
+
+    const chain = chainUp(p);
+    if (chain && chain.length > 1) {
+      const s = mk("section", "sp-chain");
+      s.appendChild(mk("h3", null, "שרשרת הקבלה משמעון הצדיק"));
+      const ol = mk("ol");
+      for (const { p: x } of chain) {
+        const li = mk("li");
+        const b = mk("button", x === p ? "here" : "", x.name);
+        b.type = "button";
+        b.dataset.go = x.id;
+        b.style.setProperty("--c", colorOf(x)[0]);
+        li.appendChild(b);
+        ol.appendChild(li);
+      }
+      s.appendChild(ol);
+      side.appendChild(s);
+    }
+    grid.append(main, side);
+    inner.appendChild(grid);
+
+    // neighbours in the same generation, in the order of the tree
+    const same = (p.ctx ? SETS.royal : SETS.main).people.filter((x) => x.row === p.row);
+    same.sort((a, b) => (b.x ?? 0) - (a.x ?? 0));
+    const i = same.indexOf(p);
+    const nav = (btn, x, arrow) => {
+      btn.hidden = !x;
+      if (!x) return;
+      btn.textContent = "";
+      btn.append(arrow === "→" ? arrow + " " : "", x.name, arrow === "←" ? " " + arrow : "");
+      btn.onclick = () => openPage(x);
+    };
+    nav($("#sp-prev"), same[i - 1], "→");
+    nav($("#sp-next"), same[i + 1], "←");
+
+    page.hidden = false;
+    document.body.classList.add("page-on");
+    page.scrollTop = 0;
+    page.focus({ preventScroll: true });
+    if (push) history.replaceState(null, "", "#page/" + p.id.replace(/_/g, "-"));
+  }
+  function closePage() {
+    if (page.hidden) return;
+    page.hidden = true;
+    document.body.classList.remove("page-on");
+    if (pageOf) history.replaceState(null, "", "#" + pageOf.id.replace(/_/g, "-"));
+  }
+  $("[data-close-page]").addEventListener("click", () => {
+    const p = pageOf;
+    closePage();
+    if (p && selected !== p) select(p.id, { centre: true });
+  });
+  page.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]");
+    if (b) openPage(byId.get(b.dataset.go));
+  });
+  page.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") $("[data-close-page]").click();
+  });
+  $("#open-page").addEventListener("click", () => selected && openPage(selected));
 
   function renderPanel(p) {
     const [c, t] = colorOf(p);
@@ -1055,7 +1300,7 @@
   qInput.addEventListener("focus", () => { if (qInput.value.trim()) renderResults(); });
 
   document.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea, dialog[open]")) return;
+    if (e.target.closest("input, textarea, dialog[open]") || document.body.classList.contains("page-on")) return;
     if (e.key === "/") {
       e.preventDefault();
       qInput.focus();
@@ -1103,6 +1348,22 @@
       eraBlocks[r.row] = b;
     }
   }
+  // the period column can be full, compact (generation names only) or hidden
+  const ERA_MODES = ["full", "compact", "off"];
+  const ERA_LABEL = { full: "מלאה", compact: "מצומצמת", off: "מוסתרת" };
+  let eraMode = ERA_MODES.includes(localStorage.getItem("dorot-eras")) ? localStorage.getItem("dorot-eras") : "full";
+  function applyEraMode() {
+    document.body.classList.toggle("eras-compact", eraMode === "compact");
+    document.body.classList.toggle("eras-off", eraMode === "off");
+    const t = $("#eras-toggle");
+    t.setAttribute("aria-label", "עמודת התקופות: " + ERA_LABEL[eraMode] + ". לחצו לשינוי");
+    t.dataset.mode = eraMode;
+  }
+  $("#eras-toggle").addEventListener("click", () => {
+    eraMode = ERA_MODES[(ERA_MODES.indexOf(eraMode) + 1) % ERA_MODES.length];
+    localStorage.setItem("dorot-eras", eraMode);
+    applyEraMode();
+  });
   function syncEras() {
     if (!eraBlocks.length) return;
     const H = ROW_H * view.k;
@@ -1124,6 +1385,12 @@
     const body = $("#era-body");
     body.textContent = "";
     if (e) {
+      if (e.story) {
+        const s = document.createElement("p");
+        s.className = "era-story";
+        s.textContent = e.story;
+        body.appendChild(s);
+      }
       const add = (k, v) => {
         const p = document.createElement("p");
         const b = document.createElement("b");
@@ -1197,6 +1464,7 @@
       if (e) b.querySelector(".r-lead").textContent = e.leaders;
       b.addEventListener("click", () => {
         if (currentView === "chart") goRow(r.row);
+        else if (currentView === "map") return setMapRow(r.row);
         else document.getElementById("gen-" + r.row)?.scrollIntoView({ block: "start" });
         setRailCurrent(r.row);
       });
@@ -1234,7 +1502,12 @@
       const top = li.offsetTop, bottom = top + li.offsetHeight;
       if (top < rail.scrollTop + 10 || bottom > rail.scrollTop + rail.clientHeight - 10) rail.scrollTo({ top: Math.max(0, top - 60) });
     }
-    if (b && matchMedia("(max-width: 1100px)").matches) b.scrollIntoView({ inline: "center", block: "nearest" });
+    if (b && matchMedia("(max-width: 1100px)").matches) {
+      // centre the current generation in the strip (scrollIntoView would also scroll the page)
+      const rail = b.closest(".rail");
+      const br = b.getBoundingClientRect(), rr = rail.getBoundingClientRect();
+      rail.scrollBy({ left: br.left + br.width / 2 - (rr.left + rr.width / 2), behavior: "smooth" });
+    }
   }
   let railTick = 0;
   function scheduleRail() {
@@ -1411,7 +1684,7 @@
     markTabs();
   }
   function markTabs() {
-    const cur = currentView === "list" ? "list" : SET === "royal" ? "royal" : "chart";
+    const cur = currentView === "list" || currentView === "map" ? currentView : SET === "royal" ? "royal" : "chart";
     $$("[data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === cur)));
   }
   function setView(v) {
@@ -1422,6 +1695,13 @@
     markTabs();
     $("#chart-view").hidden = currentView !== "chart";
     $("#list-view").hidden = currentView !== "list";
+    $("#map-view").hidden = currentView !== "map";
+    document.body.dataset.view = currentView;
+    if (currentView === "map") {
+      if (mapRow >= 0 || railRow < 0) drawMap();
+      else setMapRow(railRow);
+      if (location.hash !== "#map" && !selected) history.replaceState(null, "", "#map");
+    }
     if (v === "list" && selected) $(`.card[data-id="${selected.id}"]`)?.scrollIntoView({ block: "center" });
     if (currentView === "chart") scheduleRail();
   }
@@ -1429,12 +1709,302 @@
   $$("[data-view-link]").forEach((a) => a.addEventListener("click", () => setView(a.dataset.viewLink)));
   $("[role=tablist]").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const order = ["chart", "royal", "list"];
-    const cur = currentView === "list" ? "list" : SET === "royal" ? "royal" : "chart";
-    const next = order[(order.indexOf(cur) + (e.key === "ArrowLeft" ? 1 : 2)) % 3];
+    const order = ["chart", "royal", "map", "list"];
+    const cur = currentView === "list" || currentView === "map" ? currentView : SET === "royal" ? "royal" : "chart";
+    const next = order[(order.indexOf(cur) + (e.key === "ArrowLeft" ? 1 : 3)) % 4];
     setView(next);
     $(`[data-view="${next}"]`).focus();
   });
+
+  // ── map: where the sages lived, generation by generation ──
+  const G = window.MAPGEO;
+  const PLACE = new Map((D.places || []).map((p) => [p.name, p]));
+  let mapRow = -1; // -1: all generations
+  let mapBuilt = false;
+  let burstCity = null;
+  const frames = {};
+  const proj = (f, p) => [(p.lon - f.lon0) * f.kx * f.s, (f.lat1 - p.lat) * f.s];
+  function sagesAt(row) {
+    return SETS.main.people.filter((p) => row < 0 || p.row === row);
+  }
+  function cityGroups(row) {
+    const m = new Map();
+    for (const p of sagesAt(row)) for (const c of p.cities || []) {
+      if (!m.has(c)) m.set(c, []);
+      m.get(c).push(p);
+    }
+    for (const arr of m.values()) arr.sort((a, b) => a.row - b.row || a.idx - b.idx);
+    return m;
+  }
+  function buildMap() {
+    if (mapBuilt) return;
+    mapBuilt = true;
+    for (const key of ["ey", "bv"]) {
+      const f = G[key];
+      const fig = $("#frame-" + key);
+      const s = document.createElementNS(NS, "svg");
+      s.setAttribute("viewBox", `0 0 ${f.w} ${f.h}`);
+      s.setAttribute("role", "group");
+      s.setAttribute("aria-label", key === "ey" ? "מפת ארץ ישראל" : "מפת בבל");
+      s.innerHTML = `<rect class="sea" width="${f.w}" height="${f.h}"/><path class="land" d="${f.land}"/><path class="lake" d="${f.lakes}"/><path class="river" d="${f.rivers}"/><path class="border" d="${f.borders}"/><g class="m-labels"></g><g class="m-modern"></g><g class="m-burst"></g><g class="m-cities"></g><g class="m-burst-top"></g>`;
+      // a scale bar: 20 km
+      const km = 20, px = (km / 111.32) * f.s;
+      const sb = el("g", { class: "scale", transform: `translate(${f.w - px - 18},${f.h - 22})` }, s);
+      el("path", { d: `M0,0 v6 H${px.toFixed(1)} v-6` }, sb);
+      el("text", { x: px / 2, y: -5, "text-anchor": "middle" }, sb).textContent = `${km} ק״מ`;
+      // landmarks that help find your way
+      const marks = key === "ey"
+        ? [["הים התיכון", 32.2, 34.47, "sea-name"], ["כנרת", 32.69, 35.61, "water-name"], ["ים המלח", 31.5, 35.5, "water-name"], ["ירדן", 32.25, 35.57, "water-name"]]
+        : [["פרת", 32.6, 44.12, "water-name"], ["חידקל", 33.35, 44.45, "water-name"]];
+      const gl = s.querySelector(".m-labels");
+      for (const [name, lat, lon, cls] of marks) {
+        const [x, y] = proj(f, { lat, lon });
+        el("text", { class: cls, x, y, "text-anchor": "middle" }, gl).textContent = name;
+      }
+      for (const [name, x, y] of f.countries || []) el("text", { class: "country-name", x, y, "text-anchor": "middle" }, gl).textContent = name;
+      fig.appendChild(s);
+      frames[key] = { f, svg: s, modern: s.querySelector(".m-modern"), cities: s.querySelector(".m-cities"), burst: s.querySelector(".m-burst"), top: s.querySelector(".m-burst-top") };
+      s.addEventListener("click", (e) => {
+        const c = e.target.closest("[data-city]");
+        const g = e.target.closest("[data-go]");
+        if (g) {
+          select(g.dataset.go, { centre: false });
+          return;
+        }
+        if (c) toggleBurst(c.dataset.city);
+        else toggleBurst(null);
+      });
+      s.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const c = e.target.closest("[data-city]");
+        const g = e.target.closest("[data-go]");
+        if (g) select(g.dataset.go, { centre: false });
+        else if (c) toggleBurst(c.dataset.city);
+        else return;
+        e.preventDefault();
+      });
+    }
+    $("#map-all").addEventListener("click", () => setMapRow(mapRow < 0 ? Math.max(0, railRow) : -1));
+    $("#map-prev").addEventListener("click", () => setMapRow(Math.max(0, (mapRow < 0 ? 1 : mapRow) - 1)));
+    $("#map-next").addEventListener("click", () => setMapRow(Math.min(maxRow, mapRow + 1)));
+    $("#map-cities").addEventListener("click", (e) => {
+      const g = e.target.closest("[data-go]");
+      if (g) select(g.dataset.go, { centre: false });
+      const c = e.target.closest("[data-city-btn]");
+      if (c) {
+        toggleBurst(c.dataset.cityBtn, true);
+        const reg = PLACE.get(c.dataset.cityBtn).region;
+        scrollMapTo($("#frame-" + reg));
+      }
+    });
+  }
+  function drawMap() {
+    buildMap();
+    const groups = cityGroups(mapRow);
+    const all = cityGroups(-1);
+    const max = Math.max(...[...groups.values()].map((a) => a.length), 1);
+    for (const key of ["ey", "bv"]) {
+      const { f, cities, modern } = frames[key];
+      cities.textContent = "";
+      modern.textContent = "";
+      const placed = [];
+      // big cities first, so their labels win the free spots
+      const names = [...all.keys()].filter((n) => PLACE.get(n)?.region === key);
+      names.sort((a, b) => (groups.get(b)?.length || 0) - (groups.get(a)?.length || 0));
+      const rOf = (name) => {
+        const n = groups.get(name)?.length || 0;
+        return n ? 9 + 15 * Math.sqrt(n / Math.max(max, 6)) : 4;
+      };
+      // every dot is an obstacle for every label
+      for (const name of names) {
+        const [x, y] = proj(f, PLACE.get(name));
+        const r = rOf(name);
+        placed.push([x - r, y - r, x + r, y + r]);
+      }
+      if (key === "ey") placed.push([0, 0, f.w * 0.4, 70]); // the title, over the sea
+      else placed.push([f.w - 120, 0, f.w, 60]);
+      for (const [name, x, y] of f.countries || []) {
+        const w = measure(name, 700, 15) + 16;
+        placed.push([x - w / 2, y - 16, x + w / 2, y + 6]);
+      }
+      // today's towns sit under the sages' cities: a town too close to one is left out
+      const towns = (f.modern || []).filter(([, x, y]) => !names.some((n) => {
+        const [cx, cy] = proj(f, PLACE.get(n));
+        return Math.hypot(cx - x, cy - y) < rOf(n) + 6;
+      }));
+      for (const [, x, y] of towns) placed.push([x - 3, y - 3, x + 3, y + 3]);
+      for (const name of names) {
+        const pl = PLACE.get(name);
+        const [x, y] = proj(f, pl);
+        const n = groups.get(name)?.length || 0;
+        const on = n > 0;
+        const r = rOf(name);
+        const g = el("g", { class: "city" + (on ? " on" : ""), transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`, "data-city": name }, cities);
+        if (on) {
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", `${name}: ${n} חכמים`);
+        }
+        el("circle", { r: r.toFixed(1) }, g);
+        if (on) el("text", { class: "count", y: 4.5, "text-anchor": "middle" }, g).textContent = n;
+        // the name: to the side with room
+        const tw = measure(name, 600, on ? 15 : 12) + 6;
+        const th = on ? 18 : 14;
+        // try right of the dot first (Hebrew reads from there), then left, above, below
+        const opts = [[-r - 5, 0, "end"], [r + 5, 0, "start"], [0, -r - 8, "middle"], [0, r + 17, "middle"],
+          [-r - 3, -16, "end"], [r + 3, -16, "start"], [-r - 3, 17, "end"], [r + 3, 17, "start"], [0, -r - 24, "middle"], [0, r + 33, "middle"]];
+        let best = null;
+        for (const o of opts) {
+          // the map svg is left-to-right: "start" is the left edge of the text
+          const bx = o[2] === "start" ? x + o[0] : o[2] === "end" ? x + o[0] - tw : x - tw / 2;
+          const box = [bx, y + o[1] - th / 2 - 4, bx + tw, y + o[1] + th / 2 - 4];
+          const free = box[0] > 2 && box[2] < f.w - 2 && box[1] > 2 && box[3] < f.h - 2 && !placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
+          if (free) { best = o; placed.push(box); break; }
+        }
+        if (!best) best = opts[0];
+        el("text", { class: "cname", x: best[0], y: best[1] + 5, "text-anchor": best[2] }, g).textContent = name;
+      }
+      // the towns' names take whatever room is left
+      for (const [name, x, y] of towns) {
+        const g = el("g", { class: "town", transform: `translate(${x},${y})` }, modern);
+        el("rect", { x: -2.5, y: -2.5, width: 5, height: 5 }, g);
+        const tw = measure(name, 400, 11.5) + 4, th = 13;
+        const opts = [[-6, 0, "end"], [6, 0, "start"], [0, -9, "middle"], [0, 14, "middle"]];
+        for (const o of opts) {
+          const bx = o[2] === "start" ? x + o[0] : o[2] === "end" ? x + o[0] - tw : x - tw / 2;
+          const box = [bx, y + o[1] - th / 2 - 3, bx + tw, y + o[1] + th / 2 - 3];
+          const free = box[0] > 2 && box[2] < f.w - 2 && box[1] > 2 && box[3] < f.h - 2 && !placed.some((b) => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
+          if (free) {
+            placed.push(box);
+            el("text", { x: o[0], y: o[1] + 4, "text-anchor": o[2] }, g).textContent = name;
+            break;
+          }
+        }
+      }
+    }
+    if (burstCity && !groups.has(burstCity)) burstCity = null;
+    drawBurst();
+    drawCityList(groups);
+    // heading
+    const all2 = sagesAt(mapRow);
+    const known = all2.filter((p) => p.cities && p.cities.length).length;
+    if (mapRow < 0) {
+      $("#map-title").textContent = "כל הדורות";
+      $("#map-sub").textContent = `${known} חכמים במפה, מתוך ${all2.length}. בחרו דור כדי לראות מי חי בו ואיפה.`;
+    } else {
+      const r = D.rows[mapRow];
+      $("#map-title").textContent = r.label;
+      $("#map-sub").textContent = `${r.years} · ${known} חכמים במפה` + (all2.length > known ? `, ועוד ${all2.length - known} שמקומם לא ידוע` : "");
+    }
+    $("#map-all").setAttribute("aria-pressed", String(mapRow < 0));
+    $("#map-all").textContent = mapRow < 0 ? "כל הדורות" : "הצגת כל הדורות";
+    $("#map-prev").disabled = mapRow === 0;
+    $("#map-next").disabled = mapRow === maxRow;
+  }
+  // the sages of a city, around it like rays of the sun
+  function toggleBurst(name, force) {
+    burstCity = force ? name : burstCity === name ? null : name;
+    drawBurst();
+    $$(".mc-city").forEach((d) => d.classList.toggle("on", d.dataset.city === burstCity));
+  }
+  function drawBurst() {
+    for (const key of ["ey", "bv"]) {
+      const { f, burst, cities, top } = frames[key];
+      burst.textContent = "";
+      top.textContent = "";
+      $$(".city", cities).forEach((c) => c.classList.toggle("open", c.dataset.city === burstCity));
+      const pl = burstCity && PLACE.get(burstCity);
+      if (!pl || pl.region !== key) continue;
+      const list = cityGroups(mapRow).get(burstCity) || [];
+      const [cx, cy] = proj(f, pl);
+      const SHOW = 16;
+      const shown = list.slice(0, SHOW);
+      const n = shown.length;
+      const R = 74 + Math.max(0, n - 6) * 6;
+      el("circle", { class: "halo", cx, cy, r: R + 18 }, burst);
+      shown.forEach((p, i) => {
+        const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+        const rr = n > 10 && i % 2 ? R + 30 : R;
+        let x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+        const name = plainName(p.name);
+        const w = measure(name, 600, 14) + 24, h = 30;
+        x = Math.max(w / 2 + 4, Math.min(f.w - w / 2 - 4, x));
+        y = Math.max(h / 2 + 4, Math.min(f.h - h / 2 - 4, y));
+        el("line", { class: "ray", x1: cx, y1: cy, x2: x, y2: y }, burst);
+        const g = el("g", { class: "ray-pill", transform: `translate(${x.toFixed(1)},${y.toFixed(1)})`, "data-go": p.id, tabindex: "0", role: "button", "aria-label": p.name }, top);
+        g.style.setProperty("--c", colorOf(p)[0]);
+        g.style.setProperty("--t", colorOf(p)[1]);
+        el("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: h / 2 }, g);
+        el("text", { y: 4.5, "text-anchor": "middle" }, g).textContent = name;
+      });
+      if (list.length > SHOW) {
+        const t = el("text", { class: "more", x: cx, y: cy + R + 46, "text-anchor": "middle" }, top);
+        t.textContent = `ועוד ${list.length - SHOW} ברשימה למטה`;
+      }
+    }
+  }
+  function drawCityList(groups) {
+    const box = $("#map-cities");
+    box.textContent = "";
+    for (const key of ["ey", "bv"]) {
+      const names = [...groups.keys()].filter((n) => PLACE.get(n)?.region === key).sort((a, b) => groups.get(b).length - groups.get(a).length);
+      if (!names.length) continue;
+      const col = document.createElement("section");
+      col.className = "mc-col " + key;
+      const h = document.createElement("h3");
+      h.textContent = key === "ey" ? "ארץ ישראל" : "בבל";
+      col.appendChild(h);
+      for (const name of names) {
+        const d = document.createElement("div");
+        d.className = "mc-city" + (name === burstCity ? " on" : "");
+        d.dataset.city = name;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "mc-name";
+        b.dataset.cityBtn = name;
+        b.innerHTML = `<span></span><b></b>`;
+        b.firstChild.textContent = name;
+        b.lastChild.textContent = groups.get(name).length;
+        const chips = document.createElement("div");
+        chips.className = "chips";
+        for (const p of groups.get(name)) chips.appendChild(chip(p, mapRow < 0 ? p.genLabel.replace(/^[^,]*,\s*/, "") : ""));
+        d.append(b, chips);
+        col.appendChild(d);
+      }
+      box.appendChild(col);
+    }
+    const far = [...groups.keys()].filter((n) => PLACE.get(n)?.region === "far");
+    if (far.length) {
+      const p = document.createElement("p");
+      p.className = "mc-far";
+      p.textContent = "מחוץ למפה: " + far.map((n) => `${n} (${groups.get(n).map((x) => x.name).join(", ")})`).join(" · ");
+      box.appendChild(p);
+    }
+  }
+  function scrollMapTo(elm) {
+    if (!elm) return;
+    const box = $("#map-view");
+    const d = elm.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    if (d < 0 || d > box.clientHeight * 0.5) box.scrollBy({ top: d, behavior: "smooth" });
+  }
+  function setMapRow(row) {
+    mapRow = row;
+    if (row >= 0) setRailCurrent(row);
+    else {
+      railRow = -1;
+      railItems.forEach((b) => b.setAttribute("aria-current", "false"));
+    }
+    drawMap();
+  }
+  function openMapAt(p) {
+    setView("map");
+    setMapRow(p.row);
+    const c = (p.cities || [])[0];
+    if (c) {
+      toggleBurst(c, true);
+      scrollMapTo($("#frame-" + PLACE.get(c).region));
+    }
+  }
 
   // ── misc ──
   const hint = $("#hint");
@@ -1447,8 +2017,21 @@
   $$("[data-open-about]").forEach((b) => b.addEventListener("click", () => about.showModal()));
 
   function fromHash() {
-    const id = decodeURIComponent(location.hash.slice(1)).replace(/-/g, "_");
-    if (id && byId.has(id)) select(id, { centre: true, push: false });
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("page/")) {
+      const id = h.slice(5).replace(/-/g, "_");
+      if (byId.has(id)) {
+        select(id, { centre: true, push: false });
+        openPage(byId.get(id), false);
+      }
+      return;
+    }
+    if (h === "map") return setView("map");
+    const id = h.replace(/-/g, "_");
+    if (id && byId.has(id)) {
+      closePage();
+      select(id, { centre: true, push: false });
+    }
   }
   window.addEventListener("hashchange", fromHash);
 
@@ -1460,6 +2043,7 @@
     applyEdgeFilter();
     buildRail();
     buildEras();
+    applyEraMode();
     buildList();
     // open at the top of the chain, at a readable size
     const r = svgSize();

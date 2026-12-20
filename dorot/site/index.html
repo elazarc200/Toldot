@@ -31,10 +31,11 @@
   <div class="views" role="tablist" aria-label="תצוגה">
     <button role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-view" data-view="chart">חכמים</button>
     <button role="tab" id="tab-royal" aria-selected="false" aria-controls="chart-view" data-view="royal"><span class="t-full">מלכות וכהונה</span><span class="t-short">מלכות</span></button>
+    <button role="tab" id="tab-map" aria-selected="false" aria-controls="map-view" data-view="map">מפה</button>
     <button role="tab" id="tab-list" aria-selected="false" aria-controls="list-view" data-view="list">רשימה</button>
   </div>
 
-  <button class="ghost about-btn" type="button" data-open-about>מקורות</button>
+  <button class="ghost about-btn" type="button" data-open-about aria-label="מקורות ומידע על האתר"><span class="ab-text">מקורות</span><svg class="ab-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button>
 </header>
 
 <nav class="rail" aria-label="דורות">
@@ -54,6 +55,9 @@
     <div class="zoom" role="group" aria-label="גודל התצוגה">
       <button type="button" data-zoom="in" aria-label="הגדלה">+</button>
       <button type="button" data-zoom="out" aria-label="הקטנה">−</button>
+      <button type="button" id="eras-toggle" aria-label="עמודת התקופות: מלאה" title="עמודת התקופות">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M12 3.5v13"/></svg>
+      </button>
       <button type="button" data-zoom="fit" aria-label="כל התרשים">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>
       </button>
@@ -80,6 +84,27 @@
     <p class="hint" id="hint">לחצו על חכם כדי לראות את רבותיו, תלמידיו ומשפחתו</p>
   </section>
 
+  <section id="map-view" class="mapv" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <div class="map-head">
+      <div class="map-when">
+        <p class="map-kicker" id="map-kicker">איפה חיו החכמים</p>
+        <h2 id="map-title">כל הדורות</h2>
+        <p class="map-sub" id="map-sub"></p>
+      </div>
+      <div class="map-ctrl">
+        <button type="button" class="map-step" id="map-prev" aria-label="הדור הקודם">→</button>
+        <button type="button" class="map-all" id="map-all" aria-pressed="true">כל הדורות</button>
+        <button type="button" class="map-step" id="map-next" aria-label="הדור הבא">←</button>
+      </div>
+    </div>
+    <div class="map-frames">
+      <figure class="map-frame ey" id="frame-ey"><figcaption>ארץ ישראל</figcaption></figure>
+      <figure class="map-frame bv" id="frame-bv"><figcaption>בבל</figcaption></figure>
+    </div>
+    <div class="map-cities" id="map-cities"></div>
+    <p class="map-note">מיקום הערים בארץ ישראל מבוסס על זיהוי מקובל. בבבל רוב המקומות מזוהים רק בקירוב (לפי Babylonia Judaica של אופנהיימר), ולכן מיקומם משוער. קווי החוף, הנהרות והאגמים: Natural Earth.</p>
+  </section>
+
   <section id="list-view" class="list" role="tabpanel" aria-labelledby="tab-list" hidden tabindex="-1"></section>
 </main>
 
@@ -89,12 +114,24 @@
     <button class="close" type="button" data-close-panel aria-label="סגירה">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
     </button>
+    <button class="open-page" id="open-page" type="button">לעמוד המלא <span aria-hidden="true">←</span></button>
     <p class="p-gen" id="p-gen"></p>
     <h2 id="p-name" tabindex="-1"></h2>
     <p class="p-aliases" id="p-aliases"></p>
   </div>
   <div class="panel-body" id="p-body"></div>
 </aside>
+
+<article class="sage-page" id="sage-page" hidden aria-labelledby="sp-name" tabindex="-1">
+  <div class="sp-top">
+    <button class="sp-back" type="button" data-close-page><span aria-hidden="true">→</span> חזרה לעץ</button>
+    <nav class="sp-nav" aria-label="חכמים נוספים בדור">
+      <button type="button" id="sp-prev"></button>
+      <button type="button" id="sp-next"></button>
+    </nav>
+  </div>
+  <div class="sp-inner" id="sp-inner"></div>
+</article>
 
 <dialog id="era-dlg" class="era-dlg" aria-labelledby="era-title">
   <form method="dialog">
@@ -121,6 +158,7 @@
 </dialog>
 
 <script src="data.js"></script>
+<script src="map-geo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
