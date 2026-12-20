@@ -5,7 +5,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const src = readFileSync(join(here, "data", "sages.txt"), "utf8");
+const src = ["sages.txt", "sages-poster.txt"]
+  .map((f) => readFileSync(join(here, "data", f), "utf8"))
+  .join("\n"); // each file has its own [people] and [links] sections
 
 const GENS = [
   ["KG", 0, "early", "שיירי כנסת הגדולה", "כ־300 לפנה״ס", "סוף ימי אנשי כנסת הגדולה"],
@@ -14,7 +16,7 @@ const GENS = [
   ["Z2", 3, "zugot", "הזוג השני", "כ־140–100 לפנה״ס", "ימי מלכי בית חשמונאי"],
   ["Z3", 4, "zugot", "הזוג השלישי", "כ־100–60 לפנה״ס", "ימי ינאי ושלומציון"],
   ["Z4", 5, "zugot", "הזוג הרביעי", "כ־60–30 לפנה״ס", "כיבוש רומא"],
-  ["Z5", 6, "zugot", "הזוג החמישי: הלל ושמאי", "כ־30 לפנה״ס – 10 לספירה", "ימי הורדוס"],
+  ["Z5", 6, "zugot", "הזוג החמישי: הלל ושמאי", "כ־30 לפנה״ס עד 10 לספירה", "ימי הורדוס"],
   ["T1", 7, "tannaim", "תנאים, דור ראשון", "כ־10–80", "סוף ימי הבית השני והחורבן"],
   ["T2", 8, "tannaim", "תנאים, דור שני", "כ־80–110", "דור יבנה"],
   ["T3", 9, "tannaim", "תנאים, דור שלישי", "כ־110–135", "עד מרד בר כוכבא"],
@@ -44,7 +46,7 @@ const ROWS = [
   [3, "זוג ב׳", "כ־140–100 לפנה״ס"],
   [4, "זוג ג׳", "כ־100–60 לפנה״ס"],
   [5, "זוג ד׳", "כ־60–30 לפנה״ס"],
-  [6, "הלל ושמאי", "30 לפנה״ס – 10"],
+  [6, "הלל ושמאי", "30 לפנה״ס עד 10"],
   [7, "תנאים א׳", "10–80"],
   [8, "תנאים ב׳", "80–110"],
   [9, "תנאים ג׳", "110–135"],
@@ -67,6 +69,18 @@ const PERIODS = [
   ["tannaim", "התנאים", "מחורבן הבית ועד חתימת המשנה"],
   ["ey", "אמוראי ארץ ישראל", "חכמי התלמוד הירושלמי"],
   ["bavel", "אמוראי בבל", "חכמי התלמוד הבבלי"],
+];
+
+// columns of the chart, right to left (the page is right-to-left)
+const LANES = [
+  ["malchut", "כהונה ומלכות", "EY"],
+  ["nasi", "נשיאים", "EY"],
+  ["tib", "טבריה", "EY"],
+  ["ey", "חכמי ארץ ישראל", "EY"],
+  ["sura", "סורא, מתא מחסיא ונרש", "BV"],
+  ["pumb", "נהרדעא, פומבדיתא ומחוזא", "BV"],
+  ["bavel", "שאר בבל", "BV"],
+  ["rg", "ראשי הגולה", "BV"],
 ];
 
 const LINK_TYPES = {
@@ -101,10 +115,14 @@ for (const [i, raw] of src.split("\n").entries()) {
       errors.push(`line ${i + 1}: expected 9 fields, got ${f.length}`);
       continue;
     }
-    const [id, name, gen, reg, role, place, years, note, aliases = ""] = f;
+    const [id, name, gen, reg, role, place, years, note, aliases = "", laneField = ""] = f;
     const g = genById[gen];
     if (!g) errors.push(`line ${i + 1}: unknown generation ${gen}`);
     const region = reg || (gen.startsWith("B") ? "BV" : "EY");
+    const lane =
+      laneField ||
+      (/נשיא/.test(role) && !/נשיא המרד/.test(role) ? "nasi" : /ריש גלותא/.test(role) ? "rg" : region === "BV" ? "bavel" : "ey");
+    if (!LANES.some((l) => l[0] === lane)) errors.push(`line ${i + 1}: unknown lane ${lane}`);
     people.push({
       id,
       name,
@@ -112,6 +130,7 @@ for (const [i, raw] of src.split("\n").entries()) {
       region,
       role,
       place,
+      lane,
       years: bidi(years),
       note: bidi(note),
       aliases: aliases ? aliases.split(",").map((s) => s.trim()).filter(Boolean) : [],
@@ -175,6 +194,7 @@ const isolated = people.filter((p) => !linked.has(p.id)).map((p) => p.name);
 const data = {
   gens: GENS.map(([id, row, period, label, years, note]) => ({ id, row, period, label, years: bidi(years), note })),
   rows: ROWS.map(([row, label, years]) => ({ row, label, years: bidi(years) })),
+  lanes: LANES.map(([id, label, region]) => ({ id, label, region })),
   periods: PERIODS.map(([id, label, note]) => ({ id, label, note })),
   people,
   links: deduped.map(({ uncertain, label, ...l }) => ({ ...l, ...(label ? { label } : {}), ...(uncertain ? { uncertain: true } : {}) })),

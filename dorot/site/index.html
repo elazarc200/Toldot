@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>סדר הדורות: משמעון הצדיק ועד סוף האמוראים</title>
-<meta name="claude:search" content="תרשים אינטראקטיבי של סדר הדורות של חכמי המשנה והתלמוד, משמעון הצדיק דרך הזוגות והתנאים ועד אחרוני האמוראים בארץ ישראל ובבל. אפשר לחפש חכם, לראות את רבותיו, תלמידיו ומשפחתו, ולהציג את שרשרת הקבלה. אילן יוחסין של חכמים בצבעים לפי תקופה, עם תצוגת רשימה לטלפון.">
-<meta name="description" content="תרשים אינטראקטיבי של שלשלת חכמי המשנה והתלמוד: הזוגות, התנאים ואמוראי ארץ ישראל ובבל, עם רבותיהם, תלמידיהם ומשפחותיהם.">
-<meta name="theme-color" content="#f4f0e6">
-<link rel="preload" href="fonts/heebo-600.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="claude:search" content="תרשים אינטראקטיבי של סדר הדורות של חכמי המשנה והתלמוד, משמעון הצדיק דרך הזוגות והתנאים ועד אחרוני האמוראים בארץ ישראל ובבל, עם הכהנים הגדולים, בית חשמונאי וראשי הגולה. כל שורה היא דור וכל טור הוא מרכז: טבריה, סורא, פומבדיתא ועוד. לוחצים על חכם ורואים את רבותיו, תלמידיו, משפחתו ושרשרת הקבלה שלו. אילן יוחסין של חכמים עם תצוגת רשימה לטלפון.">
+<meta name="description" content="תרשים אינטראקטיבי של שלשלת חכמי המשנה והתלמוד, לפי דורות ומרכזים.">
+<meta name="theme-color" content="#183a2c">
+<link rel="preload" href="fonts/frank-ruhl-libre.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,13 +16,13 @@
 <header class="bar">
   <div class="brand">
     <h1>סדר הדורות</h1>
-    <p>משמעון הצדיק ועד סוף האמוראים</p>
+    <p id="tagline">משמעון הצדיק ועד סוף האמוראים</p>
   </div>
 
   <div class="search" role="search">
     <label class="sr" for="q">חיפוש חכם</label>
     <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
-    <input id="q" type="search" placeholder="חיפוש חכם: רבי עקיבא, רבא, הלל…" autocomplete="off" spellcheck="false"
+    <input id="q" type="search" placeholder="חיפוש: רבי עקיבא, רבא, הלל…" autocomplete="off" spellcheck="false"
            role="combobox" aria-expanded="false" aria-controls="q-results" aria-autocomplete="list">
     <kbd class="search-key" aria-hidden="true">/</kbd>
     <ul id="q-results" class="results" role="listbox" hidden></ul>
@@ -33,7 +33,7 @@
     <button role="tab" id="tab-list" aria-selected="false" aria-controls="list-view" data-view="list">רשימה</button>
   </div>
 
-  <button class="ghost about-btn" type="button" data-open-about>מקורות</button>
+  <button class="about-btn" type="button" data-open-about>מקורות</button>
 </header>
 
 <nav class="rail" aria-label="דורות">
@@ -42,7 +42,12 @@
 
 <main class="stage">
   <section id="chart-view" class="chart" role="tabpanel" aria-labelledby="tab-chart">
-    <svg id="svg" role="group" aria-label="תרשים הדורות. גררו להזזה, גלגלו עם Ctrl או צבטו לשינוי גודל.">
+    <div class="tools" role="group" aria-label="קשרים בתרשים">
+      <span class="tools-label">קשרים בתרשים</span>
+      <div class="toggles" id="edge-toggles"></div>
+    </div>
+    <div class="lanes-head" id="lanes-head" aria-hidden="true"></div>
+    <svg id="svg" role="group" aria-label="תרשים הדורות. גררו להזזה. Ctrl וגלגלת, או צביטה, לשינוי גודל.">
       <g id="viewport">
         <g id="bands"></g>
         <g id="edges"></g>
@@ -58,24 +63,7 @@
       </button>
     </div>
 
-    <details class="legend" id="legend">
-      <summary>מקרא וסינון</summary>
-      <div class="legend-body">
-        <h3>תקופות</h3>
-        <ul class="periods" id="legend-periods"></ul>
-        <h3>קשרים</h3>
-        <ul class="edge-toggles" id="edge-toggles"></ul>
-        <h3>סימנים</h3>
-        <ul class="marks">
-          <li><span class="mk mk-nasi" aria-hidden="true"></span>נשיא</li>
-          <li><span class="mk mk-head" aria-hidden="true"></span>ראש ישיבה</li>
-          <li><span class="mk mk-rg" aria-hidden="true"></span>ריש גלותא</li>
-          <li><span class="mk mk-ctx" aria-hidden="true"></span>דמות רקע או אסכולה</li>
-        </ul>
-      </div>
-    </details>
-
-    <p class="hint" id="hint">לחצו על חכם כדי לראות את רבותיו, תלמידיו ומשפחתו</p>
+    <p class="hint" id="hint">כל שורה היא דור וכל טור הוא מרכז. לחצו על חכם כדי לראות את רבותיו, תלמידיו ומשפחתו.</p>
   </section>
 
   <section id="list-view" class="list" role="tabpanel" aria-labelledby="tab-list" hidden tabindex="-1"></section>
@@ -97,16 +85,16 @@
 <dialog id="about" aria-labelledby="about-title">
   <form method="dialog" class="about">
     <h2 id="about-title">על התרשים ומקורותיו</h2>
-    <p>התרשים מסדר את חכמי ישראל לפי דורות, משמעון הצדיק, משיירי כנסת הגדולה, דרך הזוגות והתנאים, ועד אחרוני האמוראים בבבל בסוף המאה החמישית. כל שורה בתרשים היא דור. מתקופת האמוראים ואילך החכמים מחולקים לשני טורים: ארץ ישראל מימין ובבל משמאל.</p>
+    <p>התרשים מסדר את חכמי ישראל לפי דורות ולפי המרכז שבו פעלו, משמעון הצדיק ועד אחרוני האמוראים בבבל בסוף המאה החמישית. כל שורה היא דור. כל טור הוא מרכז: הכהונה והמלכות, בית הנשיאים, טבריה ושאר ארץ ישראל, ובבבל סורא, פומבדיתא ונהרדעא, שאר הערים, ובית ראשי הגולה. הצבעים לפי המרכזים לקוחים מהכרזה.</p>
     <h3>על מה מבוססים הנתונים</h3>
     <ul>
+      <li>שתי הכרזות "אילן יוחסין" של צפיה (tzafia.art): מאדם עד רבי יהודה הנשיא, ומהאמוראים עד הגאונים. כל הדמויות מהכרזות שבטווח הזה נכנסו, והנתונים נכתבו מחדש.</li>
       <li>שלשלת הקבלה במשנה, מסכת אבות פרקים א–ב.</li>
-      <li>סדר ראשי הישיבות בסורא ובפומבדיתא, לפי אגרת רב שרירא גאון.</li>
+      <li>סדר ראשי הישיבות בסורא ובפומבדיתא וסדר ראשי הגולה, לפי אגרת רב שרירא גאון וסדר עולם זוטא.</li>
       <li>חלוקת הדורות לפי קטגוריות הדורות בוויקיפדיה העברית, ובדיקה מול נתוני ספריא.</li>
-      <li>ההשראה למבנה: כרזות "אילן יוחסין" של צפיה (tzafia.art). הנתונים כאן נכתבו מחדש ואינם העתק של הכרזה.</li>
     </ul>
     <h3>חשוב לדעת</h3>
-    <p>השנים משוערות, ובחלק מהמקרים יש מחלוקת בין החוקרים ובין המקורות. קשר שאינו ודאי מסומן בקו חיוור ובסימן שאלה. התרשים כולל כ־216 חכמים מרכזיים ולא את כל מאות החכמים הנזכרים בתלמוד.</p>
+    <p>השנים משוערות, ובחלק מהמקרים יש מחלוקת בין החוקרים ובין המקורות. קשר שאינו ודאי מסומן בקו חיוור ובסימן שאלה. התרשים כולל את החכמים המרכזיים ולא את כל מאות החכמים הנזכרים בתלמוד.</p>
     <button class="primary" value="close">סגירה</button>
   </form>
 </dialog>

@@ -1,0 +1,271 @@
+# תוספות לפי שתי הכרזות "אילן יוחסין": כהונה ומלכות, ראשי הגולה, ועוד תנאים ואמוראים.
+# אותו מבנה כמו sages.txt.
+
+[people]
+# ─── כהונה ומלכות ───
+chonyo1|חוניו הראשון|KG||כהן גדול|ירושלים||כהן גדול, אביו של שמעון הצדיק לפי יוסף בן מתתיהו.||malchut
+elazar_kg|אלעזר הכהן הגדול|AN||כהן גדול|ירושלים||אחיו של שמעון הצדיק וכהן גדול אחריו. לפי איגרת אריסטיאס בימיו תורגמה התורה ליוונית.||malchut
+menashe_kg|מנשה הכהן הגדול|AN||כהן גדול|ירושלים||כהן גדול אחרי אלעזר, לפי יוסף בן מתתיהו.||malchut
+shimon2|שמעון השני|AN||כהן גדול|ירושלים|כ־200 לפנה״ס|כהן גדול, בנו של חוניו השני. יש חוקרים המזהים אותו עם שמעון הצדיק.||malchut
+chonyo3|חוניו השלישי|Z1||כהן גדול|ירושלים|הודח כ־175 לפנה״ס|כהן גדול שהודח בימי אנטיוכוס. בנו ייסד את מקדש חוניו במצרים.||malchut
+yason|יאסון|Z1||כהן גדול|ירושלים|כ־175–172 לפנה״ס|אחי חוניו השלישי. קנה את הכהונה מאנטיוכוס והנהיג את המתייוונים.|ישוע|malchut
+menelaus|מנלאוס|Z1||כהן גדול|ירושלים|כ־172–162 לפנה״ס|כהן גדול מתייוון שלא היה מבית צדוק.||malchut
+alkimus|אלקימוס|Z1||כהן גדול|ירושלים|כ־162–159 לפנה״ס|כהן גדול מתייוון שנלחם ביהודה המכבי. לפי המדרש הוא יקים איש צרורות, בן אחותו של יוסי בן יועזר.|יקים איש צרורות|malchut
+matityahu|מתתיהו בן יוחנן|Z1||כהן|מודיעין|נפטר 166 לפנה״ס|אבי בית חשמונאי. פתח במרד נגד גזירות אנטיוכוס.|מתתיהו החשמונאי|malchut
+yehuda_maccabi|יהודה המכבי|Z1||מנהיג המרד|מודיעין|נפל 160 לפנה״ס|מנהיג מרד החשמונאים. טיהר את המקדש בכ"ה בכסלו.||malchut
+elazar_avaran|אלעזר החשמונאי|Z1||||נפל 162 לפנה״ס|בנו של מתתיהו. נהרג כשהמית את הפיל בקרב בית זכריה.|אלעזר אוורן|malchut
+yochanan_gadi|יוחנן החשמונאי|Z1||||נהרג כ־160 לפנה״ס|בנו הבכור של מתתיהו.|יוחנן הגדי|malchut
+yonatan_hasmonai|יונתן הוופסי|Z1||כהן גדול||כ־152–143 לפנה״ס|בנו של מתתיהו. הנהיג אחרי יהודה, והראשון בבית חשמונאי שכיהן ככהן גדול.|יונתן החשמונאי|malchut
+shimon_hasmonai|שמעון התרסי|Z2||נשיא וכהן גדול||כ־142–135 לפנה״ס|בנו של מתתיהו. הביא לעצמאות יהודה, והעם מינה אותו לנשיא ולכהן גדול.|שמעון החשמונאי|malchut
+yochanan_hyrcanus|יוחנן הורקנוס|Z2||נשיא וכהן גדול||כ־134–104 לפנה״ס|בנו של שמעון. הרחיב את הממלכה. לפי התלמוד בסוף ימיו נעשה צדוקי.|יוחנן כהן גדול|malchut
+yehuda_aristobulus1|יהודה אריסטובולוס הראשון|Z3||מלך וכהן גדול||104–103 לפנה״ס|בנו של יוחנן הורקנוס. הראשון בבית חשמונאי שנקרא מלך.||malchut
+hyrcanus2|יוחנן הורקנוס השני|Z4||מלך וכהן גדול||כ־67–40 לפנה״ס|בנם של ינאי ושלומציון. נאבק עם אחיו על המלוכה, ובימיו נכבשה יהודה בידי פומפיוס.||malchut
+aristobulus2|יהודה אריסטובולוס השני|Z4||מלך וכהן גדול||67–63 לפנה״ס|בנם של ינאי ושלומציון. נלקח בשבי לרומא.||malchut
+alexander_h|אלכסנדר בן אריסטובולוס|Z4||||נהרג 49 לפנה״ס|בנו של אריסטובולוס השני ואבי מרים החשמונאית.||malchut
+alexandra|אלכסנדרה|Z4|||||בתו של הורקנוס השני ואשת אלכסנדר. אמה של מרים החשמונאית.||malchut
+antipater|אנטיפטרוס האדומי|Z4||||נרצח 43 לפנה״ס|יועצו של הורקנוס השני ואביו של הורדוס.||malchut
+antigonus2|מתתיהו אנטיגונוס|Z5||מלך וכהן גדול||40–37 לפנה״ס|בנו של אריסטובולוס השני, אחרון מלכי בית חשמונאי. הוצא להורג בידי הרומאים.|אנטיגונוס השני|malchut
+herod|הורדוס|Z5||מלך|ירושלים|מלך 37–4 לפנה״ס|מלך יהודה מטעם רומא. הרג את חכמי ישראל ושיפץ את בית המקדש.||malchut
+miriam_h|מרים החשמונאית|Z5||מלכה||הוצאה להורג 29 לפנה״ס|אשת הורדוס, מבית חשמונאי.||malchut
+aristobulus3|אריסטובולוס השלישי|Z5||כהן גדול||הוטבע 35 לפנה״ס|אחי מרים. מונה לכהן גדול בצעירותו והוטבע בפקודת הורדוס.||malchut
+shlomit|שלומית|Z5|||||אחות הורדוס.||malchut
+aristobulus4|אריסטובולוס בן הורדוס|Z5|||||בנו של הורדוס ומרים, ואבי אגריפס הראשון.||malchut
+archelaus|ארכלאוס|T1||שליט יהודה||4 לפנה״ס – 6 לספירה|בנו של הורדוס. הודח בידי אוגוסטוס.||malchut
+antipas|הורדוס אנטיפס|T1||שליט הגליל||4 לפנה״ס – 39 לספירה|בנו של הורדוס. ייסד את טבריה.||malchut
+philip_h|פיליפוס|T1||שליט הבשן||4 לפנה״ס – 34 לספירה|בנו של הורדוס.||malchut
+agrippa1|אגריפס הראשון|T1||מלך||מלך 41–44|נכדו של הורדוס. לפי המשנה בכה כשקרא "לא תוכל לתת עליך איש נכרי", והעם אמר לו "אחינו אתה".||malchut
+agrippa2|אגריפס השני|T2||מלך||נפטר כ־92|בנו של אגריפס הראשון. בימיו פרץ המרד הגדול.||malchut
+philo|פילון האלכסנדרוני|T1|||אלכסנדריה|כ־20 לפנה״ס – 50 לספירה|פילוסוף יהודי באלכסנדריה. פירש את התורה ברוח הפילוסופיה היוונית.|פילון|malchut
+alexander_alabarch|אלכסנדר האלבארך|T1|||אלכסנדריה||אחיו של פילון וראש הקהילה היהודית באלכסנדריה.||malchut
+yosef_matityahu|יוסף בן מתתיהו|T2||כהן|ירושלים, רומא|כ־37–100|מפקד בגליל במרד הגדול, ואחר כך היסטוריון ברומא. כתב את "תולדות מלחמת היהודים" ו"קדמוניות היהודים".|יוספוס פלביוס|malchut
+
+# ─── תנאים ───
+yishmael_kg|רבי ישמעאל כהן גדול|T1||כהן גדול|ירושלים|נהרג כ־70|לפי המסורת הראשון מעשרה הרוגי מלכות, ונהרג עם רבן שמעון בן גמליאל.|רבי ישמעאל בן אלישע כהן גדול|ey
+nakdimon|נקדימון בן גוריון|T1|||ירושלים||מעשירי ירושלים בימי המצור. התפלל וירדו גשמים לעולי הרגלים.||ey
+ben_tzitzit|בן ציצית הכסת|T1|||ירושלים||מעשירי ירושלים בימי המצור.||ey
+kalba_savua|כלבא שבוע|T1|||ירושלים||מעשירי ירושלים. אביה של רחל אשת רבי עקיבא.||ey
+meyasha|רבי מיאשא|T1|||||מסר הלכה לנחום הלבלר.||ey
+nachum_halavlar|נחום הלבלר|T1|||||"מקובל אני מרבי מיאשא, שקיבל מאבא, שקיבל מן הזוגות" (פאה ב, ו).||ey
+yonatan_harkinas|רבי יונתן בן הרכינס|T1|||||אחיו של רבי דוסא בן הרכינס, מתלמידי בית שמאי.|יונתן בן הרכינס|ey
+shimon_hapakuli|שמעון הפקולי|T2|||יבנה||הסדיר את שמונה עשרה הברכות לפני רבן גמליאל ביבנה.||ey
+onkelos|אונקלוס הגר|T2|||||גר צדק, תלמיד רבי אליעזר ורבי יהושע. לפי המסורת תרגם את התורה לארמית.|אונקלוס|ey
+shimon_hasgan|רבי שמעון בן הסגן|T2||כהן|||בנו של רבי חנינא סגן הכהנים.||ey
+rachel|רחל אשת רבי עקיבא|T3|||ירושלים||בת כלבא שבוע. נישאה לעקיבא הרועה ושלחה אותו ללמוד תורה. "שלי ושלכם שלה הוא".|רחל|ey
+chanina_gamliel|רבי חנינא בן גמליאל|T3|||||בנו של רבן גמליאל דיבנה.||ey
+yehuda_dama|רבי יהודה בן דמא|T3||||נהרג כ־135|לפי המסורת מעשרה הרוגי מלכות.||ey
+yeshevav|רבי ישבב הסופר|T3||||נהרג כ־135|לפי המסורת מעשרה הרוגי מלכות.||ey
+shimon_kosiba|שמעון בן כוסיבא|T3||נשיא המרד|ביתר|נפל 135|מנהיג המרד נגד רומא (בר כוכבא). רבי עקיבא אמר עליו "זה הוא מלכא משיחא".|בר כוכבא|ey
+menachem_ry|רבי מנחם ברבי יוסי|T5|||ציפורי||בנו של רבי יוסי בן חלפתא.||ey
+chama_bisa|רבי חמא בר ביסא|T6|||||אביו של רבי אושעיא רבה.||ey
+
+# ─── ראשי הגולה (לפי סדר עולם זוטא ואגרת רב שרירא) ───
+chizkiya_rg|חזקיה ראש הגולה|T1|BV|ריש גלותא|בבל||מראשוני ראשי הגולה הנזכרים בסדר עולם זוטא.||rg
+akuv_rg|עקוב ראש הגולה|T1|BV|ריש גלותא|בבל||||rg
+nachum_rg|נחום ראש הגולה|T2|BV|ריש גלותא|בבל||||rg
+yochanan_rg|יוחנן ראש הגולה|T2|BV|ריש גלותא|בבל||||rg
+shafat_rg|שפט ראש הגולה|T3|BV|ריש גלותא|בבל||||rg
+anan_rg|ענן ראש הגולה|T3|BV|ריש גלותא|בבל||||rg
+natan_rg|נתן ראש הגולה|T4|BV|ריש גלותא|בבל||||rg
+natan2_rg|נתן השני|T6|BV|ריש גלותא|בבל|כ־200–220|||rg
+nechemya_rg|נחמיה ראש הגולה|B1|BV|ריש גלותא|בבל|כ־220–240|||rg
+mar_ukvan|מר עוקבן דזוציתא|B2|BV|ריש גלותא|בבל|כ־270–300|ריש גלותא. יש המזהים אותו עם נתן דצוציתא.||rg
+huna_mari|הונא מרי|B3|BV|ריש גלותא|בבל|כ־300–320||אבא מרי|rg
+ukva2|רבנא עוקבא השני|B4|BV|ריש גלותא|בבל|כ־320–340|||rg
+huna_mar_ukvan|הונא בר מר עוקבן|B5|BV|ריש גלותא|בבל|כ־340–360|||rg
+natan3|נתן השלישי|B5|BV|ריש גלותא|בבל|כ־360–380|||rg
+kahana1_rg|כהנא ראש הגולה|B6|BV|ריש גלותא|בבל|כ־380–400|||rg
+mar_zutra_b|מר זוטרא השני (ריש גלותא)|B7|BV|ריש גלותא|בבל|כ־445–455|||rg
+kahana2_rg|כהנא השני|B8|BV|ריש גלותא|בבל|כ־455–465|||rg
+huna_mar_rg|רב הונא מר|B8|BV|ריש גלותא|בבל|כ־465–470|ריש גלותא. לפי אגרת רב שרירא הוצא להורג בימי רדיפות פירוז מלך פרס.||rg
+huna_kahana_rg|רב הונא בר רב כהנא|B8|BV|ריש גלותא|בבל|כ־484–508|||rg
+
+# ─── דור המעבר ואמוראי בבל ───
+abba_karsela|אבא בר אחא כרסלא|T6|BV||כפרי||אביו של רבי חייא ושל אייבו, אבי רב.||bavel
+aivo|אייבו|T6|BV|||||אביו של רב ואחיו של רבי חייא.||bavel
+yehudit|יהודית אשת רבי חייא|T6|||||אשת רבי חייא ואמם של יהודה וחזקיה.|יהודית|ey
+r_abba_bar_acha|רבי אבא בר אחא|T6|BV|||||||bavel
+rabba_bar_chana|רבה בר חנה|A1|||||קרובו של רבי חייא. עלה עם רב ללמוד בארץ ישראל.||ey
+yechezkel|רב יחזקאל|B1|BV||פומבדיתא||אביהם של רב יהודה ורמי בר יחזקאל. שמואל העריך את מעשיו.||pumb
+shmuel_marta|רב שמואל בר מרתא|B1|BV|||||||sura
+eliezer_zeira|אליעזר זעירא|B1|BV||נהרדעא||||pumb
+rami_yechezkel|רמי בר יחזקאל|B2|BV||פומבדיתא||אחיו של רב יהודה.||pumb
+anan_tachlifa|רב ענן בר תחליפא|B2|BV||||לפי המסורת, "תנא דבי אליהו" נמסר לו מאליהו הנביא.|רב ענן|pumb
+rav_eina|רב עינא|B2|BV|||||||pumb
+nachmani|נחמני|B2|BV||||אביו של אביי ואחיו של רבה בר נחמני.||pumb
+kahana_b2|רב כהנא (השני)|B2|BV||סורא||מתלמידי רב.||sura
+huna_chiya|רב הונא בר חייא|B3|BV|ראש ישיבה|פומבדיתא||עמד בראש ישיבת פומבדיתא לזמן מה.||pumb
+yitzchak_ry|רב יצחק בריה דרב יהודה|B3|BV|||||בנו של רב יהודה.||pumb
+rachava|רחבא דפומבדיתא|B3|BV||פומבדיתא||תלמיד רב יהודה.||pumb
+shiurim|רב שעורים|B4|BV||מחוזא||אחיו של רבא.||pumb
+mari_rachel|רב מרי בר רחל|B4|BV|||||בנו של איסור הגר ושל רחל בת שמואל.||pumb
+ukva_chama|רב עוקבא בר חמא|B4|BV|||||אחיו של רמי בר חמא.||pumb
+rechumi1|רב רחומי (הראשון)|B4|BV|||||||pumb
+ada_abba|רב אדא בר אבא|B4|BV|||||תלמיד רבא.||pumb
+choma|חומא|B4|BV|||||בת איסי ואשת אביי.||pumb
+bibi|רב ביבי|B4|BV|||||||pumb
+safra|רב ספרא|B4|BV|||||נודע ביושרו. נסע הרבה בין בבל לארץ ישראל.||pumb
+avya|רב אויא|B4|BV|||||||pumb
+idi_avin1|רב אידי בר אבין (הראשון)|B4|BV||||תלמיד רב חסדא.||sura
+avimi|אבימי|B4|BV||||אחיו של עיפא.||pumb
+ifa|עיפא|B4|BV||||אחיו של אבימי.||pumb
+bibi_abaye|רב ביבי בר אביי|B5|BV|||||בנו של אביי.||pumb
+yehuda_mareimar1|יהודה בר מרימר|B5|BV|||||||pumb
+kahana_pumb|רב כהנא (ראש ישיבת פומבדיתא)|B6|BV|ראש ישיבה|פומבדיתא|כ־383–413|ראש ישיבת פומבדיתא לפי אגרת רב שרירא גאון.||pumb
+mar_bar_ameimar|מר בר אמימר|B6|BV|||||בנו של אמימר.||pumb
+gamda|רב גמדא|B6|BV|||||||pumb
+huna_manoach|רב הונא בר מנוח|B6|BV|||||||pumb
+rami_abba|רמי בר אבא|B6|BV|||||||sura
+yemar|רב יימר|B6|BV|||||||sura
+huna_father_ravina|רב הונא (אבי רבינא)|B6|BV||סורא||אביהם של רב נחמן בר רב הונא ושל רבינא בר רב הונא. אשתו אחותו של רבינא.||sura
+acha_avya|רב אחא בריה דרב אויא|B6|BV|||||||sura
+acha_abaye|רב אחא בר אביי|B6|BV|||||||sura
+avahu_kallah|רב אבהו (ראש כלה)|B7|BV|||||ראש כלה אצל רפרם השני.||pumb
+yehuda_mareimar2|יהודה בר מרימר (השני)|B7|BV|||||||sura
+chanina_sura|רב חנינא מסורא|B8|BV||סורא||||sura
+amemar_yanuka|רב אמימר בר מר ינוקא|B8|BV|||נהרג כ־470|נהרג על קידוש השם בימי רדיפות פירוז.||sura
+mesharsheya_pakod|רב משרשיא בר פקוד|B8|BV|||נהרג כ־470|נהרג על קידוש השם בימי רדיפות פירוז.||sura
+
+# ─── אמוראי ארץ ישראל ───
+hillel_rg3|רבי הלל בן רבן גמליאל|A1|||||בנו של רבן גמליאל ברבי ואחי רבי יהודה נשיאה.||nasi
+yose_zimra|רבי יוסי בן זמרא|A1|||||||ey
+yitzchak_avdimi|רבי יצחק בר אבדימי|A1|||||||ey
+pazi|פזי|A1|||||אביו של רבי שמעון בן פזי.||ey
+ilfa|אילפא|A1|||||חברו של רבי יוחנן בצעירותם.||ey
+yaakov_idi|רבי יעקב בר אידי|A2|||||תלמיד רבי יוחנן.||ey
+yosef_ribal|רבי יוסף בריה דריב"ל|A2|||||בנו של רבי יהושע בן לוי. "עולם הפוך ראיתי".||ey
+yoshiya_a|רבי יאשיה (האמורא)|A2|||||||ey
+yehuda_nachmani|רבי יהודה בר נחמני|A2|||טבריה||המתורגמן של ריש לקיש.||tib
+zeiri|זעירי|A2|||||עלה מבבל. מתלמידי רבי יוחנן.||tib
+shmuel_ry|רב שמואל בר רב יצחק|A3|||||עלה מבבל. נודע בריקודו לפני הכלה.||ey
+r_abba1|רבי אבא|A3|||||עלה מבבל. מגדולי חכמי ארץ ישראל בדור השלישי.||ey
+oshaya_b|רב אושעיא (הבבלי)|A3|||טבריה||עלה מבבל עם אחיו רב חנינא. לפי התלמוד היו סנדלרים קדושים.||tib
+chanina_b|רב חנינא (אחי רב אושעיא)|A3|||טבריה||||tib
+yitzchak_pinchas|רבי יצחק בן פנחס|A3|||טבריה||||tib
+r_yitzchak|רבי יצחק|A4|||טבריה||||tib
+chilkiya|רבי חלקיה|A4|||טבריה||||tib
+zerika|רבי זריקא|A4|||טבריה||||tib
+abba2|רבי אבא (השני)|A4|||||||ey
+shimon_karsena|רבי שמעון בר כרסנא|A4|||||||ey
+abba_mari|רבי אבא מרי בן אבא|A4|||טבריה||||tib
+matanya_yudan|רבי מתניה בן רבי יודן|A4|||טבריה||||tib
+yehuda_shalom|רבי יהודה בר שלום|A4|||||||ey
+yehuda_pazi|רבי יהודה בן פזי|A4|||||בנו של רבי שמעון בן פזי.||ey
+chanina_abbahu|רבי חנינא בריה דרבי אבהו|A4|||קיסריה||בנו של רבי אבהו.||ey
+yitzchak_tzippori|יצחק מציפורי|A4|||ציפורי|351|ממנהיגי המרד נגד גאלוס.||ey
+natrona|נטרונא|A4|||ציפורי|351|מנהיג המרד נגד גאלוס.|פטריקיוס|ey
+pinchas_a4|רבי פנחס|A4|||טבריה||בן זוגו של רבי יוסי בן זבידא.||tib
+yehuda_titus|רבי יהודה בר טיטס|A4|||||||ey
+abba3|רבי אבא (השלישי)|A5|||||||ey
+avin_tib|רבי אבין|A5||ראש ישיבה|טבריה|כ־400|ראש ישיבת טבריה, מאחרוני חכמי התלמוד הירושלמי.||tib
+chananya_tzippori|רבי חנניה דציפורין|A5||ראש ישיבה|ציפורי|כ־400|||ey
+yosta_shunem|רבי יוסטא בר שונם|A5|||||||ey
+shmuel_yose_bun|רבי שמואל ברבי יוסי ברבי בון|A5|||טבריה||בנו של רבי יוסי ברבי בון.||tib
+pinchas_late|רבי פנחס (המאוחר)|A6|||||||ey
+nachman_katufa|נחמן קטופא|A6|||כפר ברעם||בעל "נבואת הילד".||ey
+
+[links]
+# ─── כהונה ומלכות ───
+P chonyo1 > shimon_hatzadik
+K shimon_hatzadik > elazar_kg : אחיו / אחיו
+S chonyo1 > shimon_hatzadik > elazar_kg > menashe_kg > chonyo > shimon2 > chonyo3 > yason > menelaus > alkimus : כהונה גדולה
+P chonyo > shimon2
+P shimon2 > chonyo3 yason
+K yose_yoezer > alkimus? : בן אחותו (לפי המדרש) / דודו
+P matityahu > yochanan_gadi yehuda_maccabi elazar_avaran yonatan_hasmonai shimon_hasmonai
+S alkimus > yonatan_hasmonai > shimon_hasmonai > yochanan_hyrcanus > yehuda_aristobulus1 > yannai_king : כהונה גדולה
+S yehuda_maccabi > yonatan_hasmonai : הנהגת המרד
+P shimon_hasmonai > yochanan_hyrcanus
+P yochanan_hyrcanus > yehuda_aristobulus1 yannai_king
+W yehuda_aristobulus1 = shlomtzion
+P yannai_king > hyrcanus2 aristobulus2
+P shlomtzion > hyrcanus2 aristobulus2
+S shlomtzion > aristobulus2 > hyrcanus2 > antigonus2 > herod > archelaus : מלוכה
+P aristobulus2 > antigonus2 alexander_h
+P hyrcanus2 > alexandra
+W alexander_h = alexandra
+P alexander_h > miriam_h aristobulus3
+P alexandra > miriam_h aristobulus3
+P antipater > herod shlomit
+W herod = miriam_h
+P herod > archelaus antipas philip_h aristobulus4
+P miriam_h > aristobulus4
+P aristobulus4 > agrippa1
+P agrippa1 > agrippa2
+K alexander_alabarch > philo : אחיו / אחיו
+C herod ~ bava_buta : עצת בבא בן בוטא
+
+# ─── תנאים ───
+C rashbag1 ~ yishmael_kg : נהרגו יחד
+C nakdimon ~ ben_tzitzit : עשירי ירושלים
+C nakdimon ~ kalba_savua : עשירי ירושלים
+P kalba_savua > rachel
+W akiva = rachel
+H kalba_savua > akiva
+T meyasha > nachum_halavlar
+K dosa_hurkinas > yonatan_harkinas : אחיו / אחיו
+T shammai > yonatan_harkinas
+C rg_yavne ~ shimon_hapakuli : סידור שמונה עשרה
+T eliezer > onkelos
+T yehoshua > onkelos
+P chanina_segan > shimon_hasgan
+P rg_yavne > chanina_gamliel
+K elazar_modai > shimon_kosiba : בן אחותו (לפי המדרש) / דודו
+C akiva ~ shimon_kosiba : "זה הוא מלכא משיחא"
+P yose_chalafta > menachem_ry
+P chama_bisa > oshaya
+
+# ─── ראשי הגולה ───
+S chizkiya_rg > akuv_rg > nachum_rg > yochanan_rg > shafat_rg > anan_rg > natan_rg > huna_rg > natan2_rg > nechemya_rg > mar_ukva > mar_ukvan > huna_mari > ukva2 > huna_mar_ukvan > natan3 > kahana1_rg > mar_zutra > mareimar > huna_natan > mar_zutra_b > kahana2_rg > huna_mar_rg > huna_kahana_rg > mar_zutra2 : ראשות הגולה
+P kahana2_rg > huna_kahana_rg?
+P huna_kahana_rg > mar_zutra2?
+K natan > natan_rg? : מבית ראשי הגולה / קרובו
+
+# ─── דור המעבר ואמוראים ───
+P abba_karsela > chiya aivo
+P aivo > rav
+W chiya = yehudit
+P yehudit > yehuda_chiya chizkiya_chiya
+K chiya > rabba_bar_chana? : קרובו / קרובו
+C rav ~ rabba_bar_chana : עלו יחד ללמוד
+P rg3 > hillel_rg3
+P pazi > shimon_pazi
+P shimon_pazi > yehuda_pazi
+C yochanan ~ ilfa : חברים בצעירותם
+T yochanan > yaakov_idi zeiri shmuel_ry? r_abba1?
+P ryb_levi > yosef_ribal
+C reish_lakish ~ yehuda_nachmani : המתורגמן שלו
+K oshaya_b > chanina_b : אחיו / אחיו
+T yochanan > oshaya_b chanina_b
+S yochanan > elazar_pedat > ami > yirmeya? > yona > yose_zevida > mana > avin_tib : ראשות ישיבת טבריה
+T yirmeya > chilkiya zerika? r_yitzchak?
+T yona > yehuda_shalom? abba_mari?
+C yose_zevida ~ pinchas_a4
+P abbahu > chanina_abbahu
+C yitzchak_tzippori ~ natrona : מרד גאלוס
+P yose_bun > shmuel_yose_bun
+T mana > avin_tib?
+P yechezkel > rav_yehuda rami_yechezkel
+P rav_yehuda > yitzchak_ry
+T rav_yehuda > rachava anan_tachlifa? rav_eina?
+T rav > kahana_b2
+P nachmani > abaye
+K rabba > nachmani : אחיו / אחיו
+T rav_chisda > idi_avin1
+K rava > shiurim : אחיו / אחיו
+K rami_chama > ukva_chama : אחיו / אחיו
+K shmuel > mari_rachel : נכדו, בן בתו / סבו
+W abaye = choma
+P abaye > bibi_abaye
+T rava > ada_abba bibi? safra? avya?
+T rachava > avimi? ifa?
+K avimi > ifa : אחיו / אחיו
+P ameimar > mar_bar_ameimar
+T ameimar > gamda? huna_manoach?
+T rav_ashi > rami_abba? yemar? acha_avya? acha_abaye?
+P huna_father_ravina > nachman_huna ravina2
+K ravina1 > ravina2 : בן אחותו / דודו, אחי אמו
+C rafram2 ~ avahu_kallah : ראש כלה אצלו
+C amemar_yanuka ~ mesharsheya_pakod : נהרגו על קידוש השם
+C huna_mar_rg ~ amemar_yanuka : רדיפות פירוז
+T rav_huna > huna_chiya?
+T akiva > yeshevav?
