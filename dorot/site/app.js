@@ -599,7 +599,7 @@
     renderPanel(p);
     const card = $(`.card[data-id="${p.id}"]`);
     if (card) card.setAttribute("aria-current", "true");
-    if (push) history.replaceState(null, "", "#" + p.id);
+    if (push) history.replaceState(null, "", "#" + p.id.replace(/_/g, "-"));
     if (centre && currentView === "chart") requestAnimationFrame(() => centreOn(p));
   }
 
@@ -1121,7 +1121,7 @@
   $$("[data-open-about]").forEach((b) => b.addEventListener("click", () => about.showModal()));
 
   function fromHash() {
-    const id = decodeURIComponent(location.hash.slice(1));
+    const id = decodeURIComponent(location.hash.slice(1)).replace(/-/g, "_");
     if (id && byId.has(id)) select(id, { centre: true, push: false });
   }
   window.addEventListener("hashchange", fromHash);
