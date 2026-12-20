@@ -43,9 +43,51 @@
 <main class="stage">
   <section id="chart-view" class="chart" role="tabpanel" aria-labelledby="tab-chart">
     <div class="tools" role="group" aria-label="קשרים בתרשים">
-      <span class="tools-label">קשרים בתרשים</span>
+      <button type="button" class="legend-btn" id="legend-btn" aria-expanded="false" aria-controls="legend-card">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg>מקרא
+      </button>
+      <span class="tools-label">קווים:</span>
       <div class="toggles" id="edge-toggles"></div>
     </div>
+    <section class="legend-card" id="legend-card" aria-labelledby="lg-title" hidden>
+      <div class="lg-head">
+        <h2 id="lg-title">איך קוראים את התרשים</h2>
+        <button class="close" type="button" data-close-legend aria-label="סגירת המקרא">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+        </button>
+      </div>
+      <div class="lg-grid">
+        <div>
+          <h3>שורות</h3>
+          <p>כל שורה היא דור, מהקדום למעלה ועד האחרון למטה. מי שלמד אצל בן דורו, או היה בנו או ממשיכו, יורד לשורה פנימית שנייה בתוך אותו דור, מתחת לקו המנוקד.</p>
+          <h3>טורים</h3>
+          <p class="lg-sub">ארץ ישראל</p>
+          <ul class="lg-list" id="lg-ey"></ul>
+          <p class="lg-sub">בבל</p>
+          <ul class="lg-list" id="lg-bv"></ul>
+        </div>
+        <div>
+          <h3>סימנים</h3>
+          <ul class="lg-list marks">
+            <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M-6,4 L-6,-4 L-3,-1 L0,-6 L3,-1 L6,-4 L6,4 Z"/></svg><span>נשיא או ריש גלותא</span></li>
+            <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></svg><span>ראש ישיבה</span></li>
+            <li><svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="M0,-6 L5.5,4 L-5.5,4 Z"/></svg><span>כהן גדול</span></li>
+            <li><svg viewBox="-9 -9 18 18" aria-hidden="true"><circle r="8.5" fill="#c0261b"/><text y="4" text-anchor="middle" fill="#fff" font-size="11" font-weight="600">3</text></svg><span>מעשרה הרוגי מלכות, לפי מספרו</span></li>
+            <li><svg viewBox="0 0 26 16" aria-hidden="true"><rect x="1" y="2" width="24" height="12" rx="4" fill="#fff" stroke="#15201b" stroke-dasharray="3 2"/></svg><span>אסכולה, לא אדם</span></li>
+          </ul>
+          <h3>קווים</h3>
+          <ul class="lg-list lines">
+            <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H29" stroke="#2f5fd0" stroke-width="2.6"/></svg><span>ירושה בתפקיד, מוצג תמיד</span></li>
+            <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H29" stroke="#15201b" stroke-width="1.6"/></svg><span>רב ותלמיד</span></li>
+            <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H29" stroke="#15201b" stroke-width="2.6"/></svg><span>אב ובן</span></li>
+            <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H29" stroke="#15201b" stroke-width="2" stroke-dasharray="6 4"/></svg><span>חותן, חתן ובני זוג</span></li>
+            <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H29" stroke="#15201b" stroke-width="2" stroke-dasharray="1.5 4.5" stroke-linecap="round"/></svg><span>קרבה אחרת, חברים</span></li>
+            <li><svg viewBox="0 0 30 10" aria-hidden="true"><path d="M1 5H29" stroke="#15201b" stroke-opacity=".35" stroke-width="1.6" stroke-dasharray="3 4"/></svg><span>קשר לא ודאי</span></li>
+          </ul>
+          <p class="lg-tip">לחיצה על שם מציגה את כל הקשרים שלו. גלגלת או גרירה להזזה, Ctrl וגלגלת או צביטה לשינוי גודל.</p>
+        </div>
+      </div>
+    </section>
     <div class="lanes-head" id="lanes-head" aria-hidden="true"></div>
     <svg id="svg" role="group" aria-label="תרשים הדורות. גררו להזזה. Ctrl וגלגלת, או צביטה, לשינוי גודל.">
       <g id="viewport">

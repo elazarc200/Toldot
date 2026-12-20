@@ -73,100 +73,122 @@
   };
 
   // ── layout: lanes left↔right, generations top↓bottom ──
-  let bounds, rowY = [], rowH = [];
+  // Inside a generation, whoever learned from (or was the son or successor of) a member of the
+  // same generation drops to the next tier, so links run downwards like a family tree.
+  const MAX_TIER = 2;
+  const TIER_GAP = 22;
+  let bounds, rowY = [], rowH = [], tierLines = [];
   function layout() {
     for (const p of people) {
-      const extra = (mark(p) ? 18 : 0) + (martyrNo.has(p.id) ? 22 : 0);
+      const extra = 12 + (mark(p) ? 18 : 0) + (martyrNo.has(p.id) ? 22 : 0);
       p.w = Math.ceil(measure(p.name, 600, 16) + 26 + extra);
       p.h = PILL_H;
+      p.tier = 0;
     }
-    // cells
+    const down = links.filter((l) => l.a.row === l.b.row && (l.type === "teacher" || l.type === "parent" || l.type === "succession" || l.type === "inlaw"));
+    for (let it = 0; it < 6; it++) for (const l of down) l.b.tier = Math.max(l.b.tier, Math.min(MAX_TIER, l.a.tier + 1));
+
     const cell = new Map();
     for (const p of people) {
-      const k = p.row + "|" + p.lane;
+      const k = p.row + "|" + p.tier + "|" + p.lane;
       if (!cell.has(k)) cell.set(k, []);
       cell.get(k).push(p);
     }
+    const cellOf = (r, t, L) => cell.get(r + "|" + t + "|" + L.id) || [];
     // lane widths: wide enough that the busiest cell needs about three lines
     for (const L of lanes) {
       let need = 0, widest = 0;
-      for (let r = 0; r <= maxRow; r++) {
-        const c = cell.get(r + "|" + L.id) || [];
-        const sum = c.reduce((s, p) => s + p.w + PILL_GAP, 0);
-        need = Math.max(need, sum / 3.2);
-        for (const p of c) widest = Math.max(widest, p.w);
-      }
-      L.w = Math.ceil(Math.max(200, widest, Math.min(660, need)) + CELL_PAD_X * 2);
+      for (let r = 0; r <= maxRow; r++)
+        for (let t = 0; t <= MAX_TIER; t++) {
+          const c = cellOf(r, t, L);
+          const sum = c.reduce((s, p) => s + p.w + PILL_GAP, 0);
+          need = Math.max(need, sum / 3);
+          for (const p of c) widest = Math.max(widest, p.w);
+        }
+      L.w = Math.ceil(Math.max(200, widest, Math.min(640, need)) + CELL_PAD_X * 2);
     }
-    // x from the right edge: gutter, then the lanes in order
-    let x = 0;
     const totalW = GUTTER + lanes.reduce((s, L) => s + L.w, 0);
-    x = totalW - GUTTER;
+    let x = totalW - GUTTER;
     for (const L of lanes) {
       L.x2 = x;
       L.x1 = x - L.w;
       x = L.x1;
     }
-    // order inside a cell: office holders first, then by where their teachers sit
+    // order inside a cell: office holders first, then under the people they learned from
     const anchorX = (p) => {
       let s = 0, n = 0;
       for (const l of p.links) {
         const o = l.a === p ? l.b : l.a;
-        if (o.row >= p.row || o.cx == null || l.type === "peer") continue;
+        const earlier = o.row < p.row || (o.row === p.row && o.tier < p.tier);
+        if (!earlier || o.cx == null || l.type === "peer") continue;
         const wt = l.type === "parent" || l.type === "succession" ? 2 : 1;
         s += o.cx * wt;
         n += wt;
       }
       return n ? s / n : null;
     };
+    const flow = (c, L) => {
+      const inner = L.w - CELL_PAD_X * 2;
+      const mid = (L.x1 + L.x2) / 2;
+      c.forEach((p) => (p.ax = anchorX(p) ?? mid));
+      const rank = (p) => (mark(p) ? 0 : 1);
+      c.sort((a, b) => rank(a) - rank(b) || b.ax - a.ax || a.idx - b.idx);
+      const lines = [[]];
+      let used = 0;
+      for (const p of c) {
+        if (used && used + p.w > inner) {
+          lines.push([]);
+          used = 0;
+        }
+        lines[lines.length - 1].push(p);
+        used += p.w + PILL_GAP;
+      }
+      lines.forEach((ln, li) => {
+        const lineW = ln.reduce((s, p) => s + p.w, 0) + PILL_GAP * (ln.length - 1);
+        let px = L.x2 - CELL_PAD_X - Math.max(0, (inner - lineW) / 2);
+        for (const p of ln) {
+          p.cx = px - p.w / 2;
+          p.line = li;
+          px -= p.w + PILL_GAP;
+        }
+      });
+      return c.length ? lines.length : 0;
+    };
     let y = 0;
     for (let r = 0; r <= maxRow; r++) {
-      let lines = 1;
-      const placed = [];
-      for (const L of lanes) {
-        const c = cell.get(r + "|" + L.id) || [];
-        const mid = (L.x1 + L.x2) / 2;
-        c.forEach((p) => (p.ax = anchorX(p) ?? mid));
-        const rank = (p) => (mark(p) ? 0 : 1);
-        c.sort((a, b) => rank(a) - rank(b) || b.ax - a.ax || a.idx - b.idx);
-        // flow right to left, wrapping
-        const inner = L.w - CELL_PAD_X * 2;
-        let line = 0, used = 0;
-        const rowsOf = [[]];
-        for (const p of c) {
-          if (used && used + p.w > inner) {
-            line++;
-            used = 0;
-            rowsOf.push([]);
-          }
-          rowsOf[line].push(p);
-          used += p.w + PILL_GAP;
-        }
-        rowsOf.forEach((ln, li) => {
-          const lineW = ln.reduce((s, p) => s + p.w, 0) + PILL_GAP * (ln.length - 1);
-          // centre short lines in the cell
-          let px = L.x2 - CELL_PAD_X - Math.max(0, (inner - lineW) / 2);
-          for (const p of ln) {
-            p.cx = px - p.w / 2;
-            p.line = li;
-            px -= p.w + PILL_GAP;
-          }
-        });
-        lines = Math.max(lines, c.length ? rowsOf.length : 1);
-        placed.push(...c);
-      }
-      const h = Math.max(ROW_MIN, ROW_PAD * 2 + lines * LINE_H - (LINE_H - PILL_H));
       rowY[r] = y;
-      rowH[r] = h;
-      // vertically centre each cell's block in the row
-      const byLane = new Map();
-      for (const p of placed) byLane.set(p.lane, Math.max(byLane.get(p.lane) ?? 0, p.line + 1));
-      for (const p of placed) {
-        const n = byLane.get(p.lane);
-        const block = n * LINE_H - (LINE_H - PILL_H);
-        p.x = p.cx;
-        p.y = y + (h - block) / 2 + p.line * LINE_H + PILL_H / 2;
+      tierLines[r] = [];
+      let cy = y + ROW_PAD;
+      let used = 0;
+      for (let t = 0; t <= MAX_TIER; t++) {
+        let lines = 0;
+        const nLines = new Map();
+        for (const L of lanes) {
+          const n = flow(cellOf(r, t, L), L);
+          nLines.set(L.id, n);
+          lines = Math.max(lines, n);
+        }
+        if (!lines) continue;
+        if (used) {
+          tierLines[r].push(cy - (LINE_H - PILL_H) + (LINE_H - PILL_H + TIER_GAP) / 2);
+          cy += TIER_GAP;
+        }
+        const block = lines * LINE_H - (LINE_H - PILL_H);
+        for (const L of lanes) {
+          const n = nLines.get(L.id);
+          if (!n) continue;
+          const own = n * LINE_H - (LINE_H - PILL_H);
+          for (const p of cellOf(r, t, L)) {
+            p.x = p.cx;
+            p.y = cy + (block - own) / 2 + p.line * LINE_H + PILL_H / 2;
+          }
+        }
+        cy += block + (LINE_H - PILL_H);
+        used++;
       }
+      const h = Math.max(ROW_MIN, cy - (LINE_H - PILL_H) + ROW_PAD - y);
+      // centre the content when the row is taller than its content (empty rows)
+      rowH[r] = h;
       y += h;
     }
     bounds = { x: lanes[lanes.length - 1].x1 - 30, y: -10, w: totalW + 30, h: y + 20, right: totalW };
@@ -187,18 +209,15 @@
 
   function edgePath(l) {
     const { a, b } = l;
-    if (a.row === b.row) {
+    if (Math.abs(a.y - b.y) < 2) {
       const [p, q] = a.x > b.x ? [a, b] : [b, a];
-      if (a.line !== b.line || Math.abs(a.y - b.y) > 2) {
-        return `M${a.x},${a.y} L${b.x},${b.y}`;
-      }
       const x1 = p.x - p.w / 2, x2 = q.x + q.w / 2;
       if (x1 - x2 < 30) return `M${x1 + 4},${p.y} L${x2 - 4},${q.y}`;
       const yt = p.y - PILL_H / 2;
       const lift = Math.min(30, 12 + (x1 - x2) / 14);
       return `M${p.x},${yt} C${p.x},${yt - lift} ${q.x},${yt - lift} ${q.x},${yt}`;
     }
-    const [top, bot] = a.row < b.row || (a.row === b.row && a.y < b.y) ? [a, b] : [b, a];
+    const [top, bot] = a.y < b.y ? [a, b] : [b, a];
     const y1 = top.y + PILL_H / 2, y2 = bot.y - PILL_H / 2;
     const my = Math.min(80, (y2 - y1) * 0.5);
     return `M${top.x},${y1} C${top.x},${y1 + my} ${bot.x},${y2 - my} ${bot.x},${y2}`;
@@ -212,7 +231,7 @@
 
     // lane tints, as thin columns
     for (const L of lanes) {
-      el("rect", { class: "band", x: L.x1, y: 0, width: L.w, height: rowY[maxRow] + rowH[maxRow], fill: L.c, "fill-opacity": 0.09 }, gBands);
+      el("rect", { class: "band", x: L.x1, y: 0, width: L.w, height: rowY[maxRow] + rowH[maxRow], fill: L.d, "fill-opacity": 0.045 }, gBands);
     }
     // the divide between Eretz Israel and Babylonia
     const bvFirst = lanes.find((L) => L.region === "BV");
@@ -228,10 +247,18 @@
       const strong = perKey !== lastPeriod;
       lastPeriod = perKey;
       el("line", { class: "row-line", x1: X1, x2: X2, y1: y, y2: y, "stroke-opacity": strong ? 0.5 : 0.1, "stroke-width": strong ? 1.5 : 1 }, gBands);
-      const t = el("text", { class: "row-label", x: X2 - 18, y: y + h / 2 - 2, "text-anchor": "start" }, gBands);
+      const ly = tierLines[r.row].length ? y + 34 : y + h / 2 - 2;
+      const t = el("text", { class: "row-label", x: X2 - 18, y: ly, "text-anchor": "start" }, gBands);
       t.textContent = r.label;
-      const t2 = el("text", { class: "row-years", x: X2 - 18, y: y + h / 2 + 17, "text-anchor": "start" }, gBands);
+      const t2 = el("text", { class: "row-years", x: X2 - 18, y: ly + 19, "text-anchor": "start" }, gBands);
       t2.textContent = r.years;
+      // tiers inside a generation
+      for (const ty of tierLines[r.row]) {
+        el("line", { class: "tier-line", x1: X1, x2: lanes[0].x2, y1: ty, y2: ty }, gBands);
+        if (ty < ly + 40) continue;
+        const tl = el("text", { class: "tier-label", x: X2 - 18, y: ty + 4, "text-anchor": "start" }, gBands);
+        tl.textContent = "↓ למדו מבני דורם";
+      }
     }
 
     // edges
@@ -254,8 +281,9 @@
       g.style.setProperty("--c", p.L.c);
       g.style.setProperty("--d", p.L.d);
       el("rect", { class: "box", x: -p.w / 2, y: -PILL_H / 2, width: p.w, height: PILL_H, rx: 7 }, g);
+      el("rect", { class: "stripe", x: p.w / 2 - 9, y: -PILL_H / 2 + 6, width: 4, height: PILL_H - 12, rx: 2 }, g);
       // RTL: marks go at the right (start) end of the pill
-      let rx = p.w / 2 - 13;
+      let rx = p.w / 2 - 25;
       const m = mark(p);
       if (m === "crown") {
         el("path", { class: "crown", d: `M${rx - 6},4 L${rx - 6},-4 L${rx - 3},-1 L${rx},-6 L${rx + 3},-1 L${rx + 6},-4 L${rx + 6},4 Z` }, g);
@@ -275,8 +303,8 @@
         n.textContent = martyrNo.get(p.id);
       }
       const name = el("text", { class: "name", x: textRight + (m ? 0 : 0), y: 5.5, "text-anchor": m || martyrNo.has(p.id) ? "start" : "middle" }, g);
-      if (!m && !martyrNo.has(p.id)) name.setAttribute("x", 0);
-      else if (!m) name.setAttribute("x", p.w / 2 - 13);
+      if (!m && !martyrNo.has(p.id)) name.setAttribute("x", 4);
+      else if (!m) name.setAttribute("x", p.w / 2 - 17);
       name.textContent = p.name;
       p.el = g;
     }
@@ -289,7 +317,7 @@
     for (const L of lanes) {
       const d = document.createElement("div");
       d.className = "lane-h";
-      d.style.setProperty("--c", L.c);
+      d.style.setProperty("--c", L.d);
       d.textContent = L.label;
       d.title = L.label;
       head.appendChild(d);
@@ -530,6 +558,26 @@
     for (const l of links) l.el.classList.toggle("off", !edgeOn.get(l.type));
   }
 
+  // ── legend ──
+  function buildLegend() {
+    const box = $("#legend-card");
+    const sw = (L) => `<li><span class="sw" style="--c:${L.c};--d:${L.d}"></span><span>${L.label}</span></li>`;
+    box.querySelector("#lg-ey").innerHTML = lanes.filter((L) => L.region !== "BV").map(sw).join("");
+    box.querySelector("#lg-bv").innerHTML = lanes.filter((L) => L.region === "BV").map(sw).join("");
+    const btn = $("#legend-btn");
+    const set = (open) => {
+      box.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      try { localStorage.setItem("dorot-legend", open ? "1" : "0"); } catch (e) {}
+    };
+    btn.addEventListener("click", () => set(box.hidden));
+    box.querySelector("[data-close-legend]").addEventListener("click", () => { set(false); btn.focus(); });
+    let saved = null;
+    try { saved = localStorage.getItem("dorot-legend"); } catch (e) {}
+    set(saved ? saved === "1" : !isPhone() && !location.hash);
+    if (!box.hidden) hideHint();
+  }
+
   // ── highlight & selection ──
   let selected = null;
   let mode = null; // null | "chain" | "down"
@@ -615,6 +663,7 @@
       return;
     }
     p.el.classList.add("sel");
+    if (!$("#legend-card").hidden) $("#legend-btn").click();
     highlight(p);
     renderPanel(p);
     const card = $(`.card[data-id="${p.id}"]`);
@@ -646,7 +695,7 @@
     b.type = "button";
     b.className = "chip" + (unsure ? " unsure" : "");
     b.dataset.go = p.id;
-    b.innerHTML = `<span class="sw" style="--c:${p.L.c}"></span><span></span>`;
+    b.innerHTML = `<span class="sw" style="--c:${p.L.d}"></span><span></span>`;
     b.lastChild.textContent = p.name + (unsure ? " (?)" : "");
     if (note) {
       const s = document.createElement("small");
@@ -767,7 +816,7 @@
         ol.className = "chain";
         for (const s of chain) {
           const li = document.createElement("li");
-          li.style.setProperty("--c", s.p.L.c);
+          li.style.setProperty("--c", s.p.L.d);
           const b = document.createElement("button");
           b.type = "button";
           b.dataset.go = s.p.id;
@@ -868,7 +917,7 @@
       li.setAttribute("role", "option");
       li.setAttribute("aria-selected", String(i === qSel));
       li.dataset.id = p.id;
-      li.innerHTML = `<span class="sw" style="--c:${p.L.c}"></span><span class="r-name"></span><span class="r-gen"></span>`;
+      li.innerHTML = `<span class="sw" style="--c:${p.L.d}"></span><span class="r-name"></span><span class="r-gen"></span>`;
       li.querySelector(".r-name").textContent = p.name;
       li.querySelector(".r-gen").textContent = p.genLabel;
       qList.appendChild(li);
@@ -937,38 +986,59 @@
     }
   });
 
-  // ── rail ──
+  // ── rail: a timeline of periods and generations ──
   const railItems = [];
   const periodOfRow = (r) => {
     const per = D.gens.find((g) => g.row === r).period;
     return per === "ey" || per === "bavel" ? "amoraim" : per;
   };
+  const PERIODS = {
+    early: ["כנסת הגדולה", "כ־300–170 לפנה״ס", "שמעון הצדיק ותלמידו"],
+    zugot: ["הזוגות", "כ־170 לפנה״ס עד 10", "חמישה זוגות: נשיא ואב בית דין"],
+    tannaim: ["התנאים", "10–220", "מחורבן הבית ועד חתימת המשנה"],
+    amoraim: ["האמוראים", "220–500", "התלמוד הירושלמי והבבלי"],
+  };
+  const KEY = [
+    "שמעון הצדיק", "אנטיגנוס איש סוכו", "יוסי בן יועזר, יוסי בן יוחנן", "יהושע בן פרחיה, נתאי הארבלי",
+    "שמעון בן שטח, יהודה בן טבאי", "שמעיה ואבטליון", "הלל ושמאי", "רבן יוחנן בן זכאי",
+    "רבן גמליאל, רבי אליעזר, רבי יהושע", "רבי עקיבא, רבי ישמעאל", "רבי מאיר, רבי שמעון, רבי יהודה",
+    "רבי יהודה הנשיא", "רבי חייא, רבי חנינא", "רב ושמואל, רבי יוחנן", "רב הונא, רב יהודה, ריש לקיש",
+    "רבה, רב יוסף, רבי זירא", "אביי ורבא", "רב פפא, רב נחמן בר יצחק", "רב אשי, רבינא",
+    "מר בר רב אשי, רב אחא מדפתי", "רבינא בר הונא, סוף ההוראה",
+  ];
   function buildRail() {
     const ol = $("#rail");
-    let lastPeriod = null;
-    const sepLabel = { early: "כנסת הגדולה", zugot: "הזוגות", tannaim: "התנאים", amoraim: "האמוראים" };
+    let lastPeriod = null, group = null;
     for (const r of D.rows) {
       const per = periodOfRow(r.row);
       if (per !== lastPeriod) {
+        const [label, years, note] = PERIODS[per];
         const li = document.createElement("li");
-        li.className = "sep";
-        li.textContent = sepLabel[per] || "";
+        li.className = "period";
+        li.innerHTML = `<div class="per-h"><span class="per-name"></span><span class="per-years"></span></div><p class="per-note"></p><ol class="gens"></ol>`;
+        li.querySelector(".per-name").textContent = label;
+        li.querySelector(".per-years").textContent = years;
+        li.querySelector(".per-note").textContent = note;
         ol.appendChild(li);
+        group = li.querySelector(".gens");
         lastPeriod = per;
       }
       const li = document.createElement("li");
       const b = document.createElement("button");
       b.type = "button";
-      b.innerHTML = `<span class="r-label"></span><span class="r-years"></span>`;
-      b.firstChild.textContent = r.label;
-      b.lastChild.textContent = r.years;
+      const n = people.filter((p) => p.row === r.row).length;
+      b.innerHTML = `<span class="g-top"><span class="r-label"></span><span class="r-years"></span></span><span class="r-key"></span>`;
+      b.querySelector(".r-label").textContent = r.label;
+      b.querySelector(".r-years").textContent = r.years;
+      b.querySelector(".r-key").textContent = KEY[r.row] || "";
+      b.setAttribute("aria-label", `${r.label}, ${r.years}, ${n} דמויות`);
       b.addEventListener("click", () => {
         if (currentView === "chart") goRow(r.row);
         else document.getElementById("gen-" + r.row)?.scrollIntoView({ block: "start" });
         setRailCurrent(r.row);
       });
       li.appendChild(b);
-      ol.appendChild(li);
+      group.appendChild(li);
       railItems[r.row] = b;
     }
   }
@@ -1006,7 +1076,7 @@
       b.type = "button";
       b.className = "card";
       b.dataset.id = p.id;
-      b.style.setProperty("--c", p.L.c);
+      b.style.setProperty("--c", p.L.d);
       const n = document.createElement("span");
       n.className = "c-name";
       n.textContent = p.name;
@@ -1058,7 +1128,7 @@
         const g = document.createElement("div");
         g.className = "lane-g";
         const h3 = document.createElement("h3");
-        h3.innerHTML = `<span class="sw" style="--c:${L.c}"></span><span></span>`;
+        h3.innerHTML = `<span class="sw" style="--c:${L.d}"></span><span></span>`;
         h3.lastChild.textContent = L.label;
         const ul = document.createElement("ul");
         ul.className = "cards";
@@ -1134,6 +1204,7 @@
     draw();
     buildLaneHeads();
     buildToggles();
+    buildLegend();
     applyEdgeFilter();
     buildRail();
     buildList();
