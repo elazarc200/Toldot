@@ -214,6 +214,10 @@
   const gBands = $("#bands");
   const gEdges = $("#edges");
   const gNodes = $("#nodes");
+  // labels that must stay readable sit above the links and the nodes
+  const gTop = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  gTop.id = "chart-top";
+  gNodes.after(gTop);
   const el = (tag, attrs = {}, parent) => {
     const e = document.createElementNS(NS, tag);
     for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
@@ -228,6 +232,7 @@
     gBands.textContent = "";
     gEdges.textContent = "";
     gNodes.textContent = "";
+    gTop.textContent = "";
 
     // row bands with labels on both sides
     bandEls.length = 0;
@@ -252,7 +257,7 @@
     const pill = (x, anchor, text, cls, y, big) => {
       const w = measure(text, 700, big ? 20 : 13) + (big ? 32 : 20);
       const h = big ? 36 : 24;
-      const g = el("g", { class: "region-pill " + cls + (big ? " big" : "") }, gBands);
+      const g = el("g", { class: "region-pill " + cls + (big ? " big" : "") }, big ? gTop : gBands);
       el("rect", { x: anchor === "start" ? x - w : x, y: y - h / 2, width: w, height: h, rx: h / 2 }, g);
       el("text", { x: anchor === "start" ? x - w / 2 : x + w / 2, y: y + (big ? 7 : 4.5), "text-anchor": "middle" }, g).textContent = text;
     };
@@ -795,6 +800,41 @@
     }
     return R;
   }
+  // everyone else of the same generation, those of the same land first
+  function mates(p, R) {
+    const known = new Set([p, ...Object.values(R).flat().map((x) => x[0])]);
+    const pool = (p.ctx ? SETS.royal : SETS.main).people.filter((o) => o.row === p.row && !known.has(o) && !o.ctx);
+    return pool.sort((a, b) => (a.region === p.region ? 0 : 1) - (b.region === p.region ? 0 : 1) || a.idx - b.idx);
+  }
+  function matesSection(p, R) {
+    const list = mates(p, R);
+    if (!list.length) return null;
+    const s = document.createElement("section");
+    s.className = "rel mates";
+    const h = document.createElement("h3");
+    h.textContent = `בני דורו (${list.length})`;
+    const ul = document.createElement("div");
+    ul.className = "chips";
+    const SHOW = 12;
+    list.forEach((o, i) => {
+      const c = chip(o, o.region !== p.region && o.region ? (o.region === "BV" ? "בבל" : "א״י") : "", false);
+      if (i >= SHOW) c.hidden = true;
+      ul.appendChild(c);
+    });
+    s.append(h, ul);
+    if (list.length > SHOW) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.className = "linkish";
+      more.textContent = `הצגת כל ${list.length} בני הדור`;
+      more.addEventListener("click", () => {
+        ul.querySelectorAll("[hidden]").forEach((c) => (c.hidden = false));
+        more.remove();
+      });
+      s.appendChild(more);
+    }
+    return s;
+  }
   // ── stories: a simple retelling, or the original text, with its source ──
   let storyMode = localStorage.getItem("dorot-story-mode") === "src" ? "src" : "easy";
   function renderStories(p, body, page = false) {
@@ -984,9 +1024,11 @@
     sec("אביו", R.parents);
     sec("ילדיו", R.children);
     sec("משפחה", R.family);
-    sec("בני דורו וחבריו", R.peers);
+    sec("חבריו ובני הפלוגתא שלו", R.peers);
     sec("קודמו בתפקיד", R.before);
     sec("ממשיכו בתפקיד", R.after);
+    const ms = matesSection(p, R);
+    if (ms) side.appendChild(ms);
 
     const chain = chainUp(p);
     if (chain && chain.length > 1) {
@@ -1103,9 +1145,11 @@
     sec("אביו", R.parents);
     sec("ילדיו", R.children);
     sec("משפחה", R.family);
-    sec("בני דורו, חבריו ובני הפלוגתא שלו", R.peers);
+    sec("חבריו ובני הפלוגתא שלו", R.peers);
     sec("קודמו בתפקיד", R.before);
     sec("ממשיכו בתפקיד", R.after);
+    const ms = matesSection(p, R);
+    if (ms) body.appendChild(ms);
 
     // actions
     const act = document.createElement("div");
@@ -1395,6 +1439,9 @@
       b.style.height = H + "px";
       b.classList.toggle("tiny", H < 70);
       b.classList.toggle("small", H < 120);
+      // zoomed far out: one line with the generation's name, sized to the row
+      b.classList.toggle("micro", H < 52);
+      b.classList.toggle("nano", H < 22);
     }
   }
   // the full story of a generation, with the rulers and high priests of the royal tree
