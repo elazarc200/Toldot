@@ -17,6 +17,7 @@ import re
 import sys
 from pathlib import Path
 
+
 ROOT = Path(__file__).resolve().parent.parent
 SEF = Path(sys.argv[1]) if len(sys.argv) > 1 else None
 
@@ -238,17 +239,78 @@ def window(body, want, ratio=None):
     return ("… " if start else "") + body[start:end].strip() + (" …" if end < len(body) else "")
 
 
-def locate(kind, title, phrase, count):
+def from_phrase(body, want):
+    """The body from the start of the sentence that holds the phrase; "…" when something is cut."""
+    plain_, idx = [], []
+    for i, ch in enumerate(body):
+        if "\u0591" <= ch <= "\u05C7":
+            continue
+        plain_.append(ch if "\u05D0" <= ch <= "\u05EA" else " ")
+        idx.append(i)
+    m = re.search(" +".join(re.escape(w) for w in want.split(" ")), "".join(plain_))
+    if not m:
+        return body
+    at = idx[m.start()]
+    cut = max(body.rfind(c, 0, at) for c in (". ", ": ", "? ", "! ", "׃ "))
+    at = cut + 2 if cut >= 0 and at - cut < 400 else at
+    return ("… " if at > 0 else "") + body[at:].strip()
+
+
+def to_phrase(body, want):
+    """The body up to the end of the sentence that holds the phrase; "…" when something is cut."""
+    plain_, idx = [], []
+    for i, ch in enumerate(body):
+        if "\u0591" <= ch <= "\u05C7":
+            continue
+        plain_.append(ch if "\u05D0" <= ch <= "\u05EA" else " ")
+        idx.append(i)
+    m = None
+    for m in re.finditer(" +".join(re.escape(w) for w in want.split(" ")), "".join(plain_)):
+        pass
+    if not m:
+        return None
+    at = idx[m.end() - 1] + 1
+    ends = [body.find(c, at) for c in (". ", "? ", "! ", ": ", "׃ ")]
+    ends = [e for e in ends if e >= 0]
+    if not ends:
+        return body
+    e = min(ends) + 1
+    rest = body[e:].strip()
+    return body[:e].strip() + (" …" if rest else "")
+
+
+def locate(kind, title, phrase, count, start=None, end=None):
+    """start: where the story begins, when that is before the key phrase (in the same segment or up to
+    eight segments before it). The passage then runs from the sentence with those words."""
     segs = segments(kind, title)
     want = norm(phrase)
     for i, (path, text) in enumerate(segs):
         if want in norm(text):
-            chunk = segs[i : i + count]
-            raw = " ".join(clean(t) for _, t in chunk)
             pun = punctuated(kind, title)
-            body = " ".join(plain(pun.get(pth) or t) for pth, t in chunk)
-            pos = norm(raw).find(want)
-            body = window(body, want, pos / max(1, len(norm(raw))))
+            text_of = lambda seg: plain(pun.get(seg[0]) or seg[1])
+            j = i
+            if start:
+                w0 = norm(start)
+                j = next((k for k in range(i, max(-1, i - 13), -1) if w0 in norm(segs[k][1]) or w0 in norm(text_of(segs[k]))), None)
+                if j is None:
+                    return None
+            chunk = segs[j : i + count]
+            raw = " ".join(clean(t) for _, t in chunk)
+            body = " ".join(text_of(seg) for seg in chunk)
+            if end:
+                cut = to_phrase(body, norm(end))
+                if cut is None:
+                    return None
+                body = cut
+            if start:
+                body = from_phrase(body, norm(start))
+                if not end and len(body) > MAX + 1200:
+                    body = body[: body.rfind(" ", 0, MAX + 1200)] + " …"
+            elif end:
+                body = from_phrase(body, want)
+            else:
+                pos = norm(raw).find(want)
+                body = window(body, want, pos / max(1, len(norm(raw))))
             first, last = chunk[0][0], chunk[-1][0]
             p1, s1 = address(kind, first)
             p2, s2 = address(kind, last)
@@ -293,7 +355,9 @@ def parse_stories(path):
         elif line.startswith("מקור:"):
             parts = [x.strip() for x in line[5:].split("|")]
             kind, _, title = parts[0].partition(" ")
-            cur["src"].append((kind, title, parts[1], int(parts[2]) if len(parts) > 2 else 1))
+            start = next((x[6:].strip() for x in parts[3:] if x.startswith("מתחיל:")), None)
+            end = next((x[3:].strip() for x in parts[3:] if x.startswith("עד:")), None)
+            cur["src"].append((kind, title, parts[1], int(parts[2]) if len(parts) > 2 and parts[2] else 1, start, end))
         elif cur is not None:
             cur["body"].append(line)
     return stories
@@ -318,7 +382,8 @@ def parse_quotes(path):
         elif line.startswith("מקור:") and cur:
             parts = [x.strip() for x in line[5:].split("|")]
             kind, _, title = parts[0].partition(" ")
-            cur["src"].append((kind, title, parts[1], int(parts[2]) if len(parts) > 2 else 1))
+            start = next((x[6:].strip() for x in parts[3:] if x.startswith("מתחיל:")), None)
+            cur["src"].append((kind, title, parts[1], int(parts[2]) if len(parts) > 2 and parts[2] else 1, start))
         elif line.startswith("= ") and cur:
             cur["note"] = line[2:].strip()
     return quotes
@@ -395,8 +460,8 @@ def main():
     for st in stories:
         key = f"{st['person']}::{st['title']}"
         found = []
-        for kind, title, phrase, count in st["src"]:
-            r = locate(kind, title, phrase, count)
+        for kind, title, phrase, count, start, end in st["src"]:
+            r = locate(kind, title, phrase, count, start, end)
             if r:
                 found.append(r)
             else:

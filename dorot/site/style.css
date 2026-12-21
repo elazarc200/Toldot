@@ -1420,3 +1420,51 @@ body.fp-on { overflow: hidden; }
 .qv-list .qt blockquote { font-size: 18px; }
 .qt-said { border-inline-start-style: dashed; }
 @media (max-width: 720px) { .qv-list .qt blockquote { font-size: 16.5px; } }
+
+/* legend: all/none, role filters */
+.lg-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+.lg-h h3 { margin: 0; }
+.lg-all { display: flex; gap: 4px; }
+.lg-all button { font: inherit; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line, #d9cfbd); background: var(--paper); color: var(--ink-2); cursor: pointer; min-height: 26px; }
+.lg-all button:hover { background: var(--ink); color: var(--paper); }
+.lg-note { margin: 2px 0 4px; font-size: 11.5px; color: var(--ink-3); }
+.role-toggles label { display: flex; align-items: center; gap: 8px; width: 100%; cursor: pointer; padding: 2px 0; }
+.role-toggles input { width: 16px; height: 16px; accent-color: var(--ink); margin: 0; }
+.lg-n { margin-inline-start: auto; font-weight: 500; font-size: 11.5px; color: var(--ink-3); }
+.mk-abd { border: 2px double var(--ink-2); }
+svg.rolef .node { opacity: .16; }
+svg.rolef .node.rmatch { opacity: 1; }
+svg.rolef .node.rmatch .box, svg.rolef .node.rmatch rect { filter: drop-shadow(0 0 3px rgba(0,0,0,.25)); }
+svg.rolef .edge { opacity: .12; }
+svg.rolef .edge.rmatch { opacity: .9; }
+svg.rolef.focus .node.hl, svg.rolef .node.sel { opacity: 1; }
+
+/* a sage found by search */
+@keyframes nodePulse { 0%, 100% { stroke-width: 1.4; } 30% { stroke-width: 6; } 60% { stroke-width: 2.5; } 80% { stroke-width: 5; } }
+.node.pulse rect.box { animation: nodePulse 1.2s ease-in-out 2; stroke: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .node.pulse rect.box { animation: none; stroke-width: 4; } }
+
+/* the story page: its people, and all the stories of the sage */
+.sv-people { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sv-people h2, .sv-more h2 { margin: 0 0 4px; font-size: 18px; display: flex; align-items: baseline; gap: 10px; }
+.sv-people-n { margin: 0 0 10px; font-size: 13px; color: var(--ink-3); }
+.sv-more { display: block; margin-top: 30px; padding-top: 20px; }
+.sv-more .sg-n { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.sv-all { display: flex; gap: 12px; overflow-x: auto; padding: 10px 2px 14px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.sv-pick {
+  flex: none; width: 150px; display: flex; flex-direction: column; gap: 4px; padding: 6px; text-align: start; font: inherit; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; cursor: pointer; scroll-snap-align: center;
+  transition: transform .15s, border-color .15s, box-shadow .15s, opacity .15s; opacity: .78;
+}
+.sv-pick:hover { opacity: 1; transform: translateY(-2px); border-color: var(--line-2); }
+.sv-pick .sg-img { width: 100%; --card-w: 136px; aspect-ratio: 4 / 3; border-radius: 10px; }
+.sv-pick .sg-tag { display: none; }
+.sv-pick-k { font-size: 11.5px; color: var(--ink-3); }
+.sv-pick-t { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.sv-pick.cur { opacity: 1; cursor: default; border: 2px solid var(--c, var(--ink)); box-shadow: 0 8px 20px rgba(31, 28, 23, .12); transform: none; }
+.sv-pick.cur .sv-pick-k { color: var(--c, var(--ink)); font-weight: 600; }
+@media (max-width: 560px) { .sv-pick { width: 132px; } .sv-more { display: block; } }
+
+/* a story's message: set apart from the retelling, quieter */
+.sv-lesson{margin-top:1.4em;padding-top:.9em;border-top:1px solid var(--line,#e6e1d6);font-size:.88em;font-weight:400;color:#7a756c;line-height:1.7}
+.sv-lesson b{font-weight:600;color:#8d877c;margin-inline-end:.35em;font-size:.86em;letter-spacing:.02em}

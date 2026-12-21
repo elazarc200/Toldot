@@ -240,6 +240,8 @@ function readStories() {
       // the kind of the first source: Bavli, Yerushalmi, Midrash or Zohar
       const kind = { Bavli: "בבלי", Yerushalmi: "ירושלמי", Midrash: "מדרש", Zohar: "זוהר" }[line.slice(5).trim().split(" ")[0]];
       if (cur && kind && !cur.kind) cur.kind = kind;
+    } else if (cur && line.startsWith("מסר:")) {
+      cur.lesson = line.slice(4).trim();
     } else if (cur && line.trim()) {
       cur.text.push(line.trim());
     }

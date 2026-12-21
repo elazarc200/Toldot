@@ -46,10 +46,16 @@
   ];
 
   // ── model ──
+  // a king, priest or exilarch who was not a sage lived in the days of a generation, and was not one of its sages
+  function timeLabel(label) {
+    const m = label.match(/^(.+), דור (\S+)$/);
+    if (m) return `בימי הדור ה${m[2]} של ${m[1].replace(/^תנאים$/, "התנאים")}`;
+    return "בימי " + label.replace(/^זוג/, "הזוג");
+  }
   const gens = new Map(D.gens.map((g) => [g.id, g]));
   const ALL = D.people.map((p, i) => {
     const g = gens.get(p.gen);
-    return { ...p, idx: i, row: g.row, period: g.period, genLabel: g.label, genYears: g.years, links: [] };
+    return { ...p, idx: i, row: g.row, period: g.period, genLabel: p.ctx ? timeLabel(g.label) : g.label, genYears: g.years, links: [] };
   });
   const byId = new Map(ALL.map((p) => [p.id, p]));
   const ALL_LINKS = D.links.map((l, i) => ({ ...l, i, a: byId.get(l.from), b: byId.get(l.to) }));
@@ -737,6 +743,46 @@
       applyEdgeFilter();
     });
     $("#legend").open = false;
+    // all or none of the links; clear the roles
+    for (const b of document.querySelectorAll(".lg-all button")) b.addEventListener("click", () => {
+      const on = b.dataset.v === "1";
+      if (b.dataset.all === "edge") {
+        for (const c of document.querySelectorAll("#edge-toggles input")) {
+          c.checked = on;
+          const t = EDGE_TYPES.find((x) => x.id === c.dataset.edge);
+          edgeOn.set(t.id, on);
+          for (const a of t.also || []) edgeOn.set(a, on);
+        }
+        applyEdgeFilter();
+      } else {
+        for (const c of document.querySelectorAll("#role-toggles input")) c.checked = false;
+        applyRoleFilter();
+      }
+    });
+    $("#role-toggles").addEventListener("change", applyRoleFilter);
+    countRoles();
+  }
+  // only the holders of the chosen roles stand out
+  const ROLE_TEST = {
+    nasi: (p) => isNasi(p),
+    head: (p) => isHead(p),
+    rg: (p) => isRG(p),
+    abd: (p) => /אב בית דין/.test(p.role),
+    ctx: (p) => isCtx(p),
+  };
+  function countRoles() {
+    for (const c of document.querySelectorAll("#role-toggles input")) {
+      const n = people.filter((p) => !p.ghost && ROLE_TEST[c.dataset.role](p)).length;
+      c.closest("li").querySelector(".lg-n").textContent = n;
+      c.closest("li").hidden = !n;
+      if (!n) c.checked = false;
+    }
+  }
+  function applyRoleFilter() {
+    const on = [...document.querySelectorAll("#role-toggles input")].filter((c) => c.checked).map((c) => ROLE_TEST[c.dataset.role]);
+    svg.classList.toggle("rolef", on.length > 0);
+    for (const p of people) p.el?.classList.toggle("rmatch", on.length > 0 && !p.ghost && on.some((f) => f(p)));
+    for (const l of links) l.el?.classList.toggle("rmatch", on.length > 0 && !!l.a.el?.classList.contains("rmatch") && !!l.b.el?.classList.contains("rmatch"));
   }
   function applyEdgeFilter() {
     for (const l of links) l.el.classList.toggle("off", !edgeOn.get(l.type));
@@ -938,6 +984,14 @@
         case "succession": (fromMe ? R.after : R.before).push([o, l.label || "", u]); break;
       }
     }
+    for (const k in R) {
+      const seen = new Map();
+      for (const x of R[k]) {
+        const old = seen.get(x[0].id);
+        if (!old || (old[0].ghost && !x[0].ghost)) seen.set(x[0].id, x);
+      }
+      R[k] = [...seen.values()];
+    }
     return R;
   }
   // everyone else of the same generation, those of the same land first
@@ -1115,6 +1169,14 @@
       para.textContent = line;
       easy.appendChild(para);
     }
+    if (st.lesson) {
+      const les = document.createElement("p");
+      les.className = "sv-lesson";
+      const b = document.createElement("b");
+      b.textContent = "המסר";
+      les.append(b, " ", st.lesson);
+      easy.appendChild(les);
+    }
     const orig = $("#sv-src");
     orig.textContent = "";
     for (const src of st.src) {
@@ -1136,27 +1198,115 @@
       foot.appendChild(a);
     });
     setStoryMode(storyMode);
-    // the neighbours, as cards at the end of the story
+    // the people of the story: each one opens in the tree
+    const ppl = storyPeople(p, st);
+    const pl = $("#sv-people-list");
+    pl.textContent = "";
+    for (const o of ppl) pl.appendChild(chip(o, o === p ? "בעל הסיפור" : o.ctx ? shortRole(o) : "", false));
+    $("#sv-people").hidden = !ppl.length;
+    // all the stories of this sage, the current one marked
     const more = $("#sv-more");
     more.textContent = "";
-    for (const [j, label] of [[i - 1, "הסיפור הקודם"], [i + 1, "הסיפור הבא"]]) {
-      if (!list[j]) continue;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "sv-near" + (j > i ? " next" : "");
-      const k = document.createElement("span");
-      k.className = "sv-near-k";
-      k.textContent = label;
-      const tt = document.createElement("span");
-      tt.className = "sv-near-t";
-      tt.textContent = list[j].title;
-      b.append(storyCover(list[j], p), k, tt);
-      b.addEventListener("click", () => goStory(j));
-      more.appendChild(b);
+    if (list.length > 1) {
+      const hd = document.createElement("h2");
+      hd.id = "sv-more-h";
+      hd.textContent = `כל הסיפורים על ${p.name}`;
+      const n = document.createElement("span");
+      n.className = "sg-n";
+      n.textContent = `${list.length} סיפורים`;
+      hd.appendChild(n);
+      const row = document.createElement("div");
+      row.className = "sv-all";
+      row.setAttribute("role", "list");
+      list.forEach((x, j) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "sv-pick" + (j === i ? " cur" : "");
+        b.setAttribute("role", "listitem");
+        if (j === i) b.setAttribute("aria-current", "true");
+        const k = document.createElement("span");
+        k.className = "sv-pick-k";
+        k.textContent = j === i ? "הסיפור הנוכחי" : `סיפור ${j + 1}`;
+        const tt = document.createElement("span");
+        tt.className = "sv-pick-t";
+        tt.textContent = x.title;
+        b.append(storyCover(x, p), k, tt);
+        if (j !== i) b.addEventListener("click", () => goStory(j));
+        row.appendChild(b);
+      });
+      more.append(hd, row);
+      requestAnimationFrame(() => {
+        const cur = row.querySelector(".cur");
+        if (cur) row.scrollLeft += cur.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - cur.clientWidth) / 2;
+      });
     }
     $("#sv-scroll").scrollTop = 0;
     history.replaceState(null, "", `#story/${p.id.replace(/_/g, "-")}/${i + 1}`);
   }
+  // who appears in a story: the names of the sages of nearby generations (and the kings and priests of the time)
+  // the generations of the two lands run side by side: compare people by time, not by row
+  let chronOf = null;
+  const chron = (o) => {
+    if (!chronOf) {
+      const a1 = D.gens.find((g) => g.id === "A1").row;
+      chronOf = new Map(D.gens.map((g) => {
+        const m = g.id.match(/^[AB](\d)$/);
+        return [g.id, m ? a1 - 1 + Number(m[1]) : g.row];
+      }));
+    }
+    return chronOf.get(o.gen) ?? o.row;
+  };
+  let nameKeys = null;
+  function storyPeople(p, st) {
+    if (!nameKeys) {
+      // words that are names but also plain words, or the name of someone else in the Bible
+      const SKIP = new Set(["רבי", "רב", "רבן", "מר", "רבנו", "רבינו", "אבא", "הלל", "בני", "אחר", "לוי", "נחמני", "ישוע", "אבימי", "רבי אבא"].map((x) => snorm(x)));
+      const clean = (t) => snorm(t).replace(/[^\u05d0-\u05ea ]/g, " ").replace(/\s+/g, " ").trim();
+      nameKeys = [];
+      for (const o of ALL) {
+        const full = new Set([o.name, o.name.replace(/\s*\(.*?\)\s*/g, " "), ...(o.aliases || [])].map(clean));
+        for (const k of full) if (k.length >= 3 && !SKIP.has(k)) nameKeys.push([k, o, false]);
+        // a short form: "רבי יהושע" for "רבי יהושע בן חנניה", "אלכסנדר" for "אלכסנדר מוקדון"
+        const w = clean(o.name.replace(/\s*\(.*?\)\s*/g, " ")).split(" ");
+        if (/^(רבי|רב|רבנ|מר)$/.test(w[0]) && w.length >= 3) { const sk = w.slice(0, 2).join(" "); if (!SKIP.has(sk)) nameKeys.push([sk, o, true]); }
+        if (o.foreign && w.length >= 2 && w[0].length >= 4) nameKeys.push([w[0], o, true]);
+      }
+      nameKeys.sort((x, y) => y[0].length - x[0].length);
+    }
+    const t0 = chron(p);
+    const prep = (arr) => " " + snorm(arr.join(" ")).replace(/[^\u05d0-\u05ea ]/g, " ").replace(/\s+/g, " ") + " ";
+    // one-word names (רבא, עולא) only in the plain retelling: in the Aramaic, "רבא" is also "great"
+    let hay = prep([st.title, ...(st.text || []), ...st.src.map((x) => x.text || "")]);
+    let easy = prep([st.title, ...(st.text || [])]);
+    const tied = (o) => o.links.some((l) => found.has((l.a === o ? l.b : l.a).id));
+    const found = new Map([[p.id, p]]);
+    const done = new Set();
+    for (const [k] of nameKeys) {
+      if (done.has(k)) continue;
+      done.add(k);
+      // a name may stand with a prefix letter: ו, ד, ל, ש, ה, ב, מ, כ
+      const re = new RegExp(" [ודלשה]?" + k + "(?= )", "g");
+      const owners = nameKeys.filter((x) => x[0] === k);
+      const isShort = owners.some((x) => x[2]);
+      // a one-word name, or a short form, counts only in the retelling, where we know whom it means
+      if (!re.test(!k.includes(" ") || isShort ? easy : hay)) continue;
+      re.lastIndex = 0;
+      const win = isShort ? 2 : 4;
+      // nearer in time is likelier; a teacher, pupil or kin of someone in the story, likelier still
+      const score = (o) => Math.abs(chron(o) - t0) - (tied(o) ? 1.5 : 0);
+      const near = [...new Set(owners.map((x) => x[1]))].filter((o) => Math.abs(chron(o) - t0) <= win)
+        .sort((m, n) => score(m) - score(n));
+      hay = hay.replace(re, " · ");
+      easy = easy.replace(re, " · ");
+      if (!near.length) continue;
+      if (near.includes(p)) continue;
+      // two people of that name equally likely: we cannot tell which one, so neither is named
+      if (near.length > 1 && score(near[0]) === score(near[1])) continue;
+      found.set(near[0].id, near[0]);
+    }
+    return [...found.values()];
+  }
+
   function setStoryMode(m) {
     storyMode = m;
     localStorage.setItem("dorot-story-mode", m);
@@ -1201,6 +1351,16 @@
     if (restore && svReturn && svReturn.focus) svReturn.focus({ preventScroll: true });
   }
   $("#sv-back").addEventListener("click", () => closeStory());
+  $("#sv-people-list").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-go]");
+    if (!b) return;
+    const o = byId.get(b.dataset.go);
+    closeStory(false);
+    if (!page.hidden) closePage();
+    if (currentView !== "chart") setView("chart");
+    select(o.id, { centre: false });
+    focusSearched(o);
+  });
   $("#sv-prev").addEventListener("click", () => goStory(svIdx - 1));
   $("#sv-next").addEventListener("click", () => goStory(svIdx + 1));
   sv.addEventListener("keydown", (e) => {
@@ -1629,9 +1789,24 @@
     qItems = [];
     renderResults();
     qInput.blur();
-    select(p.id, { centre: true });
+    if (currentView !== "chart" && currentView !== "list") setView("chart");
+    select(p.id, { centre: false });
     if (currentView === "list") $(`.card[data-id="${p.id}"]`)?.scrollIntoView({ block: "center" });
+    else focusSearched(p);
   };
+  // a name found by search: the sheet stays low, the tree zooms in on the sage, and his box pulses
+  function focusSearched(p) {
+    if (isPhone() && !panel.hidden) sheetTo(SNAP[0]);
+    requestAnimationFrame(() => {
+      centreOn(p, Math.max(view.k, isPhone() ? 1.15 : 1.25));
+      const n = p.el;
+      if (!n) return;
+      n.classList.remove("pulse");
+      void n.getBoundingClientRect();
+      n.classList.add("pulse");
+      setTimeout(() => n.classList.remove("pulse"), 2400);
+    });
+  }
   qInput.addEventListener("input", () => {
     qItems = search(qInput.value);
     qSel = 0;
@@ -2119,6 +2294,8 @@
     } else bounds = SETS[name].bounds;
     draw();
     applyEdgeFilter();
+    countRoles();
+    applyRoleFilter();
     highlight(null);
     // keep the same generation in view, centre the new tree horizontally
     const k = view.k;

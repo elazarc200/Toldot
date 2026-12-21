@@ -69,14 +69,16 @@
       <div class="legend-body">
         <h3>תקופות</h3>
         <ul class="periods" id="legend-periods"></ul>
-        <h3>קשרים</h3>
+        <div class="lg-h"><h3>קשרים</h3><span class="lg-all"><button type="button" data-all="edge" data-v="1">הכל</button><button type="button" data-all="edge" data-v="0">כלום</button></span></div>
         <ul class="edge-toggles" id="edge-toggles"></ul>
-        <h3>סימנים</h3>
-        <ul class="marks">
-          <li><span class="mk mk-nasi" aria-hidden="true"></span>נשיא</li>
-          <li><span class="mk mk-head" aria-hidden="true"></span>ראש ישיבה</li>
-          <li><span class="mk mk-rg" aria-hidden="true"></span>ריש גלותא</li>
-          <li><span class="mk mk-ctx" aria-hidden="true"></span>דמות רקע או אסכולה</li>
+        <div class="lg-h"><h3>תפקידים</h3><span class="lg-all"><button type="button" data-all="role" data-v="0">ניקוי</button></span></div>
+        <p class="lg-note">סמנו תפקיד כדי להבליט רק את בעליו</p>
+        <ul class="marks role-toggles" id="role-toggles">
+          <li><label><input type="checkbox" data-role="nasi"><span class="mk mk-nasi" aria-hidden="true"></span>נשיא <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="head"><span class="mk mk-head" aria-hidden="true"></span>ראש ישיבה <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="rg"><span class="mk mk-rg" aria-hidden="true"></span>ריש גלותא <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="abd"><span class="mk mk-abd" aria-hidden="true"></span>אב בית דין <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="ctx"><span class="mk mk-ctx" aria-hidden="true"></span>דמות רקע או אסכולה <b class="lg-n"></b></label></li>
         </ul>
       </div>
     </details>
@@ -257,7 +259,12 @@
       <div class="sv-easy" id="sv-easy"></div>
       <div class="sv-src" id="sv-src" lang="he"></div>
       <p class="story-ref sv-ref" id="sv-ref"></p>
-      <nav class="sv-more" id="sv-more" aria-label="סיפורים נוספים"></nav>
+      <section class="sv-people" id="sv-people" aria-labelledby="sv-people-h" hidden>
+        <h2 id="sv-people-h">דמויות בסיפור</h2>
+        <p class="sv-people-n">לחיצה על דמות מראה אותה בעץ</p>
+        <div class="chips" id="sv-people-list"></div>
+      </section>
+      <nav class="sv-more" id="sv-more" aria-labelledby="sv-more-h"></nav>
     </div>
   </div>
 </article>
