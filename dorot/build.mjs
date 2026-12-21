@@ -275,7 +275,7 @@ function readQuotes() {
     else if (line.startsWith("### ")) { about = line.slice(4).trim().startsWith("נאמר"); cur = null; }
     else if (line.startsWith("> ")) {
       const text = line.slice(2).trim();
-      const key = `${pid}::${about ? "said::" : ""}${text.slice(0, 40)}`;
+      const key = `${pid}::${about ? "said::" : ""}${text.replace(/\s*\{\{.*?\}\}/g, "").slice(0, 40)}`;
       cur = { text, src: qsrc[key] || [] };
       if (!cur.src.length) errors.push(`quotes: no source for ${key} (run tools/sources.py)`);
       ((about ? said : out)[pid] ||= []).push(cur);

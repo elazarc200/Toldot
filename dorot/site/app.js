@@ -1166,7 +1166,7 @@
     easy.textContent = "";
     for (const line of st.text) {
       const para = document.createElement("p");
-      para.textContent = line;
+      rich(para, line);
       easy.appendChild(para);
     }
     if (st.lesson) {
@@ -1174,7 +1174,8 @@
       les.className = "sv-lesson";
       const b = document.createElement("b");
       b.textContent = "המסר";
-      les.append(b, " ", st.lesson);
+      les.append(b, " ");
+      rich(les, st.lesson);
       easy.appendChild(les);
     }
     const orig = $("#sv-src");
@@ -1276,8 +1277,8 @@
     const t0 = chron(p);
     const prep = (arr) => " " + snorm(arr.join(" ")).replace(/[^\u05d0-\u05ea ]/g, " ").replace(/\s+/g, " ") + " ";
     // one-word names (רבא, עולא) only in the plain retelling: in the Aramaic, "רבא" is also "great"
-    let hay = prep([st.title, ...(st.text || []), ...st.src.map((x) => x.text || "")]);
-    let easy = prep([st.title, ...(st.text || [])]);
+    let hay = prep([st.title, ...(st.text || []).map(bare), ...st.src.map((x) => x.text || "")]);
+    let easy = prep([st.title, ...(st.text || []).map(bare)]);
     const tied = (o) => o.links.some((l) => found.has((l.a === o ? l.b : l.a).id));
     const found = new Map([[p.id, p]]);
     const done = new Set();
@@ -1452,7 +1453,7 @@
       const h = mk("h2", null, ["bruria", "yalta", "rachel", "bat_chisda", "choma", "shlomtzion", "alexandra"].includes(p.id) ? "סיפור חייה" : "סיפור חייו");
       h.id = "sp-bio-h";
       sb.appendChild(h);
-      for (const para of bio) sb.appendChild(mk("p", null, para));
+      for (const para of bio) sb.appendChild(rich(mk("p"), para));
       main.appendChild(sb);
     }
     if ((D.stories[p.id] || []).length) renderStories(p, main, true);
@@ -2396,7 +2397,7 @@
     }
     const items = [...seen.values()];
     for (const x of items) {
-      x.hay = snorm([x.st.title, ...(x.st.text || []), ...x.st.src.map((s) => s.he + " " + (s.text || "")), ...x.who.map((q) => q.name + " " + (q.aliases || []).join(" "))].join(" "));
+      x.hay = snorm([x.st.title, ...(x.st.text || []).map(bare), ...x.st.src.map((s) => s.he + " " + (s.text || "")), ...x.who.map((q) => q.name + " " + (q.aliases || []).join(" "))].join(" "));
     }
     return items;
   }
@@ -2405,7 +2406,7 @@
     for (const p of ALL) {
       (D.quotes && D.quotes[p.id] || []).forEach((q, i) => {
         out.push({ q, i, p, who: [p], row: GEN_ROW.get(p.gen), region: p.region, info: srcInfo(q.src[0] || {}),
-          hay: snorm([q.text, q.ctx || "", q.note || "", p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
+          hay: snorm([bare(q.text), bare(q.ctx || ""), bare(q.note || ""), p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
       });
     }
     return out;
@@ -2438,13 +2439,13 @@
     const [c] = colorOf(p);
     f.style.setProperty("--c", c);
     const b = document.createElement("blockquote");
-    b.textContent = q.text;
+    rich(b, q.text);
     f.appendChild(b);
     if (q.ctx) f.appendChild(ctxLine(q.ctx));
     if (q.note) {
       const n = document.createElement("p");
       n.className = "qt-note";
-      n.textContent = q.note;
+      rich(n, q.note);
       f.appendChild(n);
     }
     const cap = document.createElement("figcaption");
@@ -2508,7 +2509,7 @@
     const f = document.createElement("figure");
     f.className = "qt qt-said";
     const bq = document.createElement("blockquote");
-    bq.textContent = q.text;
+    rich(bq, q.text);
     f.appendChild(bq);
     const who = document.createElement("p");
     who.className = "qt-by";
@@ -2527,7 +2528,7 @@
     if (q.note) {
       const n = document.createElement("p");
       n.className = "qt-note";
-      n.textContent = q.note;
+      rich(n, q.note);
       f.appendChild(n);
     }
     const cap = document.createElement("figcaption");
@@ -2535,12 +2536,27 @@
     f.appendChild(cap);
     return f;
   }
+  // {{…}} in a text is a short explanation, shown small and grey in brackets
+  function rich(el, text) {
+    String(text).split(/\{\{(.*?)\}\}/).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2) {
+        const g = document.createElement("span");
+        g.className = "gloss";
+        g.textContent = `(${part})`;
+        el.append(g);
+      } else el.append(part);
+    });
+    return el;
+  }
+  const bare = (text) => String(text).replace(/\s*\{\{.*?\}\}/g, "");
   function ctxLine(text) {
     const c = document.createElement("p");
     c.className = "qt-ctx";
     const l = document.createElement("b");
     l.textContent = "הקשר";
-    c.append(l, " " + text);
+    c.append(l, " ");
+    rich(c, text);
     return c;
   }
   function openQuotes(p, push = true) {

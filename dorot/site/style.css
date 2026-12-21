@@ -1466,5 +1466,6 @@ svg.rolef.focus .node.hl, svg.rolef .node.sel { opacity: 1; }
 @media (max-width: 560px) { .sv-pick { width: 132px; } .sv-more { display: block; } }
 
 /* a story's message: set apart from the retelling, quieter */
+.gloss{font-size:.78em;color:#8a847a;font-weight:400;font-style:normal;margin-inline:.15em}
 .sv-lesson{margin-top:1.4em;padding-top:.9em;border-top:1px solid var(--line,#e6e1d6);font-size:.88em;font-weight:400;color:#7a756c;line-height:1.7}
 .sv-lesson b{font-weight:600;color:#8d877c;margin-inline-end:.35em;font-size:.86em;letter-spacing:.02em}

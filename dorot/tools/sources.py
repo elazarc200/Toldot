@@ -408,7 +408,7 @@ def parse_powers(path):
 
 
 def quote_key(q):
-    return q["person"] + "::" + ("said::" if q.get("about") else "") + q["text"][:40]
+    return q["person"] + "::" + ("said::" if q.get("about") else "") + re.sub(r"\s*\{\{.*?\}\}", "", q["text"])[:40]
 
 
 def main():
