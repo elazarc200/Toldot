@@ -2848,7 +2848,7 @@
       }
     };
     const tps = (e) => [...e.touches].map((t) => [t.clientX, t.clientY]);
-    const onCard = (e) => e.target.closest && e.target.closest(".world-card, .world-legend, .w-time");
+    const onCard = (e) => e.target.closest && e.target.closest(".world-card, .world-legend, .w-time, .wt-pill");
     stage.addEventListener("touchstart", (e) => { if (onCard(e)) return; startPan(tps(e)); }, { passive: true });
     stage.addEventListener("touchmove", (e) => { if (onCard(e)) return; e.preventDefault(); movePan(tps(e)); }, { passive: false });
     stage.addEventListener("touchend", (e) => { const p = tps(e); if (p.length) startPan(p), (moved = 99); else last = pinch = null; });
@@ -3019,11 +3019,12 @@
     if (k === "judea") return JUDEA[snap.key] || "יהודה";
     return EMN[k] || "";
   }
-  W.emp = true;
+  // the kingdoms layer starts hidden: only its button shows, and the panel opens when it is pressed
+  W.emp = false;
   W.row = 0;
   W.snap = 0;
   function buildEmpires() {
-    if (!EM) { $("#w-time").hidden = true; return; }
+    if (!EM) { $("#w-time").hidden = true; $("#wt-pill").hidden = true; return; }
     const g = $("#w-emp");
     EM.snaps.forEach((sn, i) => {
       const sg = el("g", { class: "emp-snap", "data-i": i }, g);
@@ -3038,12 +3039,25 @@
     rg.addEventListener("input", () => setRow(+rg.value));
     $("#wt-prev").addEventListener("click", () => setRow(Math.max(0, W.row - 1)));
     $("#wt-next").addEventListener("click", () => setRow(Math.min(D.rows.length - 1, W.row + 1)));
-    $("#wt-tog").addEventListener("click", () => {
-      W.emp = !W.emp;
-      $("#wt-tog").setAttribute("aria-pressed", String(W.emp));
+    // three states: off (button only, no colours), open (panel and colours), minimised (button with the
+    // generation's name, colours stay on the map)
+    const setPanel = (state) => {
+      W.emp = state !== "off";
       $("#world").classList.toggle("emp-off", !W.emp);
+      $("#w-time").hidden = state !== "open";
+      $("#wt-pill").hidden = state === "open";
+      $("#wt-pill").setAttribute("aria-expanded", String(state === "open"));
+      $("#wt-pill").classList.toggle("on", state === "min");
+      pillText();
       drawWorld();
-    });
+      if (state === "open") $("#wt-min").focus({ preventScroll: true });
+      else if (document.activeElement && $("#w-time").contains(document.activeElement)) $("#wt-pill").focus({ preventScroll: true });
+    };
+    W.setPanel = setPanel;
+    $("#wt-pill").addEventListener("click", () => setPanel("open"));
+    $("#wt-min").addEventListener("click", () => setPanel("min"));
+    $("#wt-off").addEventListener("click", () => setPanel("off"));
+    $("#world").classList.add("emp-off");
     $("#wt-more").addEventListener("click", () => {
       const open = $("#w-time").classList.toggle("open");
       $("#wt-more").setAttribute("aria-expanded", String(open));
@@ -3057,6 +3071,10 @@
     }
     setRow(W.row, true);
   }
+  function pillText() {
+    const on = W.emp && $("#w-time").hidden;
+    $("#wt-pill-t").textContent = on ? `ממלכות · ${D.rows[W.row].label}` : "ממלכות לפי דורות";
+  }
   function setRow(i, first) {
     W.row = i;
     $("#wt-range").value = i;
@@ -3066,11 +3084,6 @@
     const sn = EM.snaps[si];
     if (changed) {
       $$("#w-emp .emp-snap").forEach((g) => g.classList.toggle("on", +g.dataset.i === si));
-      // the power that just conquered flashes once
-      if (!first && sn.move) {
-        const gs = $$(`#w-emp .emp-snap.on .emp-${sn.move}`);
-        gs.forEach((p) => { p.classList.remove("conq"); void p.getBBox(); p.classList.add("conq"); });
-      }
       $("#wt-year").textContent = sn.year;
       $("#wt-text").textContent = sn.text;
       const keys = $("#wt-keys");
@@ -3096,6 +3109,7 @@
       }
     }
     const r = D.rows[i];
+    pillText();
     $("#wt-gen").textContent = r.label;
     $("#wt-gyears").textContent = r.years;
     $("#wt-prev").disabled = i === 0;
@@ -3271,7 +3285,7 @@
   }
   function openWorld(row) {
     buildWorld();
-    if (EM && typeof row === "number") setRow(row);
+    if (EM && typeof row === "number") { setRow(row); W.setPanel?.("open"); }
     W.ret = document.activeElement;
     $("#world").hidden = false;
     document.body.classList.add("world-on");

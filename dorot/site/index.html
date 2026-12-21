@@ -215,9 +215,11 @@
       <span class="lg-hint">גוררים כדי לזוז, צובטים או גוללים כדי להגדיל</span>
     </div>
     <aside class="world-card" id="world-card" hidden aria-live="polite"></aside>
-    <section class="w-time" id="w-time" aria-label="שליטה לפי דורות">
+    <button type="button" class="wt-pill" id="wt-pill" aria-expanded="false" aria-controls="w-time"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5l4.5-2 5 2 4.5-2v11l-4.5 2-5-2-4.5 2z"/><path d="M7.5 3.5v11M12.5 5.5v11"/></svg><span id="wt-pill-t">ממלכות לפי דורות</span></button>
+    <section class="w-time" id="w-time" aria-label="ממלכות לפי דורות" hidden>
       <div class="wt-row">
-        <button type="button" class="wt-tog" id="wt-tog" aria-pressed="true">שליטה</button>
+        <button type="button" class="wt-win" id="wt-min" aria-label="מזעור (הממלכות נשארות על המפה)" title="מזעור"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+        <button type="button" class="wt-win" id="wt-off" aria-label="סגירה והסתרת הממלכות" title="סגירה"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
         <button type="button" class="wt-step" id="wt-prev" aria-label="הדור הקודם"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
         <input type="range" id="wt-range" min="0" max="20" step="1" value="0" aria-label="דור">
         <button type="button" class="wt-step" id="wt-next" aria-label="הדור הבא"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button>

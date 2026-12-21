@@ -1275,13 +1275,12 @@ body.fp-on { overflow: hidden; }
 .node.ghost.hl .box, .node.ghost:hover .box { stroke: #7d776d; }
 
 /* ---- who ruled where (big map) ---- */
-#w-emp .emp-snap { opacity: 0; transition: opacity .7s ease; pointer-events: none; }
-#w-emp .emp-snap.on { opacity: 1; }
+#w-emp .emp-snap { display: none; pointer-events: none; }
+#w-emp .emp-snap.on { display: inline; }
 .world.emp-off #w-emp { display: none; }
 #w-emp .emp { fill: var(--ec); fill-opacity: .34; stroke: var(--ec); stroke-opacity: .75; stroke-width: calc(var(--sw) * 1.2px); stroke-linejoin: round; }
 #w-emp .emp-other { fill-opacity: .22; stroke-opacity: .4; }
 #w-emp .emp-judea { fill-opacity: .55; stroke-width: calc(var(--sw) * 1.8px); }
-#w-emp .emp.conq { animation: emp-conq 1.6s ease-out; }
 @keyframes emp-conq { 0% { fill-opacity: .8; stroke-width: calc(var(--sw) * 4px); } 100% { fill-opacity: .34; stroke-width: calc(var(--sw) * 1.2px); } }
 #w-names .emp-name { font-size: 17px; font-weight: 800; letter-spacing: .06em; fill: color-mix(in srgb, var(--ec) 62%, #1f1c17); paint-order: stroke; stroke: rgba(251, 249, 244, .85); stroke-width: 4px; stroke-linejoin: round; }
 #w-names .emp-small { font-size: 13px; letter-spacing: 0; }
@@ -1373,3 +1372,18 @@ body.fp-on { overflow: hidden; }
 #w-names .country-name.today { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; fill: #8f877a; opacity: .85; paint-order: stroke; stroke: rgba(251, 249, 244, .7); stroke-width: 3px; }
 .wt-body { display: none; }
 .w-time.open .wt-body { display: block; }
+
+/* the kingdoms: one button at the top of the map; the panel opens from it and can be minimised or closed */
+.wt-pill {
+  position: absolute; inset-block-start: 10px; inset-inline-end: 10px; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px; font: inherit; font-size: 14.5px; font-weight: 700; color: var(--ink);
+  background: rgba(251, 249, 244, .96); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 6px 18px rgba(31, 28, 23, .14); cursor: pointer;
+}
+.wt-pill[hidden] { display: none; }
+.wt-pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.wt-pill.on { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.wt-pill:focus-visible, .wt-win:focus-visible { outline: 2px solid var(--tannaim); outline-offset: 2px; }
+.wt-win { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink-2); cursor: pointer; }
+.wt-win svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.wt-win:hover { background: var(--ground); }
+@media (max-width: 720px) { .wt-pill { inset-inline-end: 8px; inset-block-start: 8px; } }
