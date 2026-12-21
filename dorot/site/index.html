@@ -215,6 +215,22 @@
       <span class="lg-hint">גוררים כדי לזוז, צובטים או גוללים כדי להגדיל</span>
     </div>
     <aside class="world-card" id="world-card" hidden aria-live="polite"></aside>
+    <section class="w-time" id="w-time" aria-label="שליטה לפי דורות">
+      <div class="wt-row">
+        <button type="button" class="wt-tog" id="wt-tog" aria-pressed="true">שליטה</button>
+        <button type="button" class="wt-step" id="wt-prev" aria-label="הדור הקודם"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <input type="range" id="wt-range" min="0" max="20" step="1" value="0" aria-label="דור">
+        <button type="button" class="wt-step" id="wt-next" aria-label="הדור הבא"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button>
+      </div>
+      <div class="wt-cap" aria-live="polite">
+        <div class="wt-head"><b id="wt-gen"></b><span id="wt-gyears"></span><span class="wt-sep">·</span><span id="wt-year"></span>
+          <button type="button" class="wt-more" id="wt-more" aria-expanded="false" aria-controls="wt-body">מה קרה?</button></div>
+        <div class="wt-body" id="wt-body">
+          <p id="wt-text"></p>
+          <div class="wt-keys" id="wt-keys"></div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -277,6 +293,7 @@
 
 <script src="data.js"></script>
 <script src="map-geo.js"></script>
+<script src="empires.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -2718,7 +2718,7 @@
     if (W.built) return;
     W.built = true;
     const s = $("#world-svg");
-    s.innerHTML = `<g id="w-geo"><rect class="sea" x="-4000" y="-4000" width="${WF.w + 8000}" height="${WF.h + 8000}"/><path class="land" d="${WF.land}"/><path class="lake" d="${WF.lakes}"/><path class="river" d="${WF.rivers}"/><path class="border" d="${WF.borders}"/></g><g id="w-names"></g><g id="w-pts"></g>`;
+    s.innerHTML = `<g id="w-geo"><rect class="sea" x="-4000" y="-4000" width="${WF.w + 8000}" height="${WF.h + 8000}"/><path class="land" d="${WF.land}"/><g id="w-emp"></g><path class="lake" d="${WF.lakes}"/><path class="river" d="${WF.rivers}"/><path class="border" d="${WF.borders}"/></g><g id="w-names"></g><g id="w-pts"></g>`;
     W.pts = worldPlaces();
     W.names = [
       ["הים התיכון", 34.2, 22, "sea-name"], ["הים השחור", 42.6, 34.5, "sea-name"], ["הים האדום", 27.9, 34.6, "sea-name"], ["המפרץ הפרסי", 28.6, 49.2, "sea-name"],
@@ -2752,7 +2752,7 @@
       }
     };
     const tps = (e) => [...e.touches].map((t) => [t.clientX, t.clientY]);
-    const onCard = (e) => e.target.closest && e.target.closest(".world-card, .world-legend");
+    const onCard = (e) => e.target.closest && e.target.closest(".world-card, .world-legend, .w-time");
     stage.addEventListener("touchstart", (e) => { if (onCard(e)) return; startPan(tps(e)); }, { passive: true });
     stage.addEventListener("touchmove", (e) => { if (onCard(e)) return; e.preventDefault(); movePan(tps(e)); }, { passive: false });
     stage.addEventListener("touchend", (e) => { const p = tps(e); if (p.length) startPan(p), (moved = 99); else last = pinch = null; });
@@ -2793,6 +2793,7 @@
       if (e.key === "Escape") { e.stopPropagation(); if (W.sel) showPlace(null); else closeWorld(); }
       if (e.key === "+" || e.key === "=") wZoomAt(W.k * 1.4, ...mid());
       if (e.key === "-") wZoomAt(W.k / 1.4, ...mid());
+      if (EM && (e.key === "PageDown" || e.key === "PageUp") && !e.target.closest("input")) { e.preventDefault(); setRow(Math.max(0, Math.min(D.rows.length - 1, W.row + (e.key === "PageDown" ? 1 : -1)))); }
     });
     $("#world-card").addEventListener("click", (e) => {
       const g = e.target.closest("[data-go]");
@@ -2801,6 +2802,7 @@
       openPage(byId.get(g.dataset.go));
     });
     new ResizeObserver(() => { if (!$("#world").hidden) fitWorld(true); }).observe(stage);
+    buildEmpires();
   }
   function wZoomAt(k, cx, cy) {
     k = Math.max(W.kmin || 1, Math.min(28, k));
@@ -2820,7 +2822,7 @@
     const wide = r.width / r.height > 1.3;
     W.k = Math.max(1, Math.max(r.width / WF.w, r.height / WF.h) / W.fit);
     const s = W.fit * W.k;
-    const [ex, ey] = proj(WF, wide ? { lat: 35.5, lon: 30 } : { lat: 32.6, lon: 37.5 });
+    const [ex, ey] = proj(WF, wide ? { lat: 34.2, lon: 32 } : { lat: 32.6, lon: 37.5 });
     W.tx = r.width / 2 - ex * s;
     W.ty = r.height / 2 - ey * s;
     drawWorld();
@@ -2839,8 +2841,28 @@
     gn.textContent = "";
     const boxes = [];
     const free = (b) => !boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    const snap = W.emp && EM ? EM.snaps[W.snap] : null;
+    if (snap) {
+      for (const sh of snap.shapes) {
+        const nm = empName(sh.k, snap);
+        if (!nm) continue;
+        // a small state (Judea) is named only when its shape is big enough on the screen, or beside it
+        const px = Math.sqrt(sh.a) * WF.w / 39 * s;
+        if (px < 26 && sh.k !== "judea") continue;
+        const x = X(sh.at[0]), y = Y(sh.at[1]);
+        const small = sh.k === "judea" && px < 70;
+        const t = el("text", { class: "emp-name" + (small ? " emp-small" : ""), x: (small ? x - 18 : x).toFixed(1), y: y.toFixed(1), "text-anchor": small ? "end" : "middle", style: `--ec:${EMC[sh.k] || EMC.other}` }, gn);
+        t.textContent = nm;
+        const w = nm.length * (small ? 7 : 9.5);
+        boxes.push(small ? [x - 18 - w, y - 14, x - 18, y + 4] : [x - w / 2, y - 16, x + w / 2, y + 5]);
+      }
+      for (const lb of snap.labels) {
+        el("text", { class: "emp-name emp-other", x: X(lb.at[0]).toFixed(1), y: Y(lb.at[1]).toFixed(1), "text-anchor": "middle" }, gn).textContent = lb.n;
+      }
+    }
     for (const nm of W.names) {
       if (nm.cls !== "country-name" && W.k > 9) continue;
+      if (snap && nm.cls === "country-name") continue;
       el("text", { class: nm.cls, x: X(nm.x).toFixed(1), y: Y(nm.y).toFixed(1), "text-anchor": "middle" }, gn).textContent = nm.n;
     }
     const gp = $("#w-pts");
@@ -2851,7 +2873,8 @@
       const x = X(d.x), y = Y(d.y);
       if (x < -40 || y < -40 || x > stage.width + 40 || y > stage.height + 40) continue;
       const r = Math.min(16, 4 + Math.sqrt(d.n) * 2.2) * Math.min(1.25, 0.8 + W.k * 0.05);
-      const g = el("g", { class: "w-pt " + d.pl.region + (d.home.length ? "" : " visit-only") + (W.sel === d.pl.name ? " on" : ""), "data-place": d.pl.name, tabindex: 0, role: "button",
+      const dim = snap && !d.home.some((p) => p.row === W.row) && !d.visits.some((v) => v.p.row === W.row);
+      const g = el("g", { class: "w-pt " + d.pl.region + (d.home.length ? "" : " visit-only") + (W.sel === d.pl.name ? " on" : "") + (dim ? " dim" : ""), "data-place": d.pl.name, tabindex: 0, role: "button",
         "aria-label": `${d.pl.name}: ${d.home.length ? d.home.length + " ישבו בה" : ""}${d.home.length && d.visits.length ? ", " : ""}${d.visits.length ? d.visits.length + " ביקורים" : ""}` }, gp);
       el("circle", { class: "w-hit", cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(r + 6, 14) }, g);
       el("circle", { class: "w-dot", cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1) }, g);
@@ -2861,6 +2884,7 @@
       shown.push({ d, x, y, r, g });
     }
     for (const { d, x, y, r, g } of shown) {
+      if (g.classList.contains("dim") && W.sel !== d.pl.name) continue;
       const w = d.pl.name.length * 7.6 + 6;
       // try the label on the left, then on the right, then above
       for (const [ax, ay, anchor] of [[x - r - 4, y + 4.5, "end"], [x + r + 4, y + 4.5, "start"], [x, y - r - 6, "middle"]]) {
@@ -2872,6 +2896,83 @@
         break;
       }
     }
+  }
+  // ---- who ruled where, generation by generation ----
+  const EM = window.EMPIRES;
+  const EMC = { rome: "#c0584a", byzantium: "#c0584a", ptolemaic: "#d9a23a", seleucid: "#4f7fc0", parthia: "#1f9a7a", sasanian: "#8a5fb8", judea: "#e07b39", other: "#b9b2a3" };
+  const EMN = { rome: "רומא", byzantium: "רומא המזרחית (ביזנטיון)", ptolemaic: "בית תלמי", seleucid: "בית סלווקוס", parthia: "האימפריה הפרתית", sasanian: "פרס הסאסאנית" };
+  const JUDEA = { s300: "יהודה", s250: "יהודה", s160: "יהודה החשמונאית", s100: "ממלכת החשמונאים", s40: "יהודה (בחסות רומא)" };
+  function empName(k, snap) {
+    if (k === "judea") return JUDEA[snap.key] || "יהודה";
+    if (k === "rome" && snap.shapes.some((x) => x.k === "byzantium")) return "רומא המערבית";
+    return EMN[k] || "";
+  }
+  W.emp = true;
+  W.row = 0;
+  W.snap = 0;
+  function buildEmpires() {
+    if (!EM) { $("#w-time").hidden = true; return; }
+    const g = $("#w-emp");
+    EM.snaps.forEach((sn, i) => {
+      const sg = el("g", { class: "emp-snap", "data-i": i }, g);
+      // biggest first, so Judea stays on top
+      for (const sh of [...sn.shapes].sort((a, b) => b.a - a.a)) {
+        el("path", { class: "emp emp-" + sh.k, d: sh.d, style: `--ec:${EMC[sh.k] || EMC.other}` }, sg);
+      }
+    });
+    const rg = $("#wt-range");
+    rg.max = D.rows.length - 1;
+    rg.addEventListener("input", () => setRow(+rg.value));
+    $("#wt-prev").addEventListener("click", () => setRow(Math.max(0, W.row - 1)));
+    $("#wt-next").addEventListener("click", () => setRow(Math.min(D.rows.length - 1, W.row + 1)));
+    $("#wt-tog").addEventListener("click", () => {
+      W.emp = !W.emp;
+      $("#wt-tog").setAttribute("aria-pressed", String(W.emp));
+      $("#world").classList.toggle("emp-off", !W.emp);
+      drawWorld();
+    });
+    $("#wt-more").addEventListener("click", () => {
+      const open = $("#w-time").classList.toggle("open");
+      $("#wt-more").setAttribute("aria-expanded", String(open));
+    });
+    setRow(W.row, true);
+  }
+  function setRow(i, first) {
+    W.row = i;
+    $("#wt-range").value = i;
+    const si = Math.max(0, EM.snaps.findIndex((s) => s.rows.includes(i)));
+    const changed = si !== W.snap || first;
+    W.snap = si;
+    const sn = EM.snaps[si];
+    if (changed) {
+      $$("#w-emp .emp-snap").forEach((g) => g.classList.toggle("on", +g.dataset.i === si));
+      // the power that just conquered flashes once
+      if (!first && sn.move) {
+        const gs = $$(`#w-emp .emp-snap.on .emp-${sn.move}`);
+        gs.forEach((p) => { p.classList.remove("conq"); void p.getBBox(); p.classList.add("conq"); });
+      }
+      $("#wt-year").textContent = sn.year;
+      $("#wt-text").textContent = sn.text;
+      const keys = $("#wt-keys");
+      keys.textContent = "";
+      const seen = new Set();
+      for (const sh of [...sn.shapes].sort((a, b) => b.a - a.a)) {
+        const nm = empName(sh.k, sn) || (sh.k === "other" ? "ממלכות אחרות" : "");
+        if (!nm || seen.has(nm)) continue;
+        seen.add(nm);
+        const sp = document.createElement("span");
+        const sw = document.createElement("i");
+        sw.style.background = EMC[sh.k] || EMC.other;
+        sp.append(sw, nm);
+        keys.appendChild(sp);
+      }
+    }
+    const r = D.rows[i];
+    $("#wt-gen").textContent = r.label;
+    $("#wt-gyears").textContent = r.years;
+    $("#wt-prev").disabled = i === 0;
+    $("#wt-next").disabled = i === D.rows.length - 1;
+    drawWorld();
   }
   function showPlace(name, focus) {
     W.sel = name;
@@ -2943,8 +3044,9 @@
     card.hidden = false;
     if (focus) card.querySelector("button, a")?.focus();
   }
-  function openWorld() {
+  function openWorld(row) {
     buildWorld();
+    if (EM && typeof row === "number") setRow(row);
     W.ret = document.activeElement;
     $("#world").hidden = false;
     document.body.classList.add("world-on");
@@ -2956,7 +3058,7 @@
     document.body.classList.remove("world-on");
     W.ret?.focus?.();
   }
-  $("#world-open").addEventListener("click", openWorld);
+  $("#world-open").addEventListener("click", () => openWorld());
 
   function fromHash() {
     const h = decodeURIComponent(location.hash.slice(1));

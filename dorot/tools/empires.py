@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Who ruled where, generation by generation, for the big map.
+
+Usage: python3 -I tools/empires.py <dir with historical-basemaps geojson>
+Reads world_<year>.geojson from aourednik/historical-basemaps (GPL-3.0 data, simplified here),
+keeps the part inside the "all" map frame, groups states into the powers that matter for the
+story (Rome, the Ptolemies, the Seleucids, Parthia, the Sasanians, Judea...), and writes
+site/empires.js. Judea's own borders, which the source draws only for some years, are drawn
+by hand below from the standard historical atlases.
+"""
+import json, math, sys
+from pathlib import Path
+from shapely.geometry import shape, box, Polygon
+from shapely.ops import unary_union
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = Path(sys.argv[1])
+LO0, LO1, LA0, LA1, WIDTH = 10.5, 49.5, 27.5, 43.6, 1600
+KX = math.cos(math.radians((LA0 + LA1) / 2))
+S = WIDTH / ((LO1 - LO0) * KX)
+FRAME = box(LO0, LA0, LO1, LA1)
+
+# source name -> power
+POWER = {
+    "Ptolemaic Kingdom": "ptolemaic", "Seleucid Kingdom": "seleucid",
+    "Roman Republic": "rome", "Rome": "rome", "Roman Empire": "rome", "Rome (Diocletianus)": "rome",
+    "Rome (Galerius)": "rome", "Rome (Maximian)": "rome", "Western Roman Empire": "rome",
+    "Eastern Roman Empire": "byzantium", "Parthian Empire": "parthia", "Persia": "sasanian",
+    "Sasanian Empire": "sasanian", "Judea": "judea",
+    "Kingdom of Antigonus": "other", "Kingdom of Kassander": "other", "Kingdom of Lysimachus": "other",
+    "Macedon and Hellenic League": "other", "Nabatean Kingdom": "other", "Armenia": "other",
+    "Carthaginian Empire": "other", "Carthage": "other", "Pergamon": "other", "Bithynia": "other",
+    "Cappadocia": "other", "Atropatene": "other", "Greek city-states": "other",
+}
+# the source keeps the name "Parthian Empire" for 300 CE; by then the Sasanians ruled (from 224)
+RENAME = {"300": {"parthia": "sasanian"}}
+# Hebrew labels (shown on the map) for the "other" states worth naming
+OTHER_HE = {"Nabatean Kingdom": "הנבטים", "Armenia": "ארמניה",
+            "Macedon and Hellenic League": "מוקדון", "Carthaginian Empire": "קרתגו", "Carthage": "קרתגו",
+            "Pergamon": "פרגמון"}
+
+# Judea, drawn by hand (lon, lat). Small temple state; Hasmonean kingdom at its height (Alexander Yannai).
+JUDEA_SMALL = [(34.93, 31.95), (35.12, 32.08), (35.42, 32.08), (35.55, 31.8), (35.45, 31.45), (35.1, 31.45), (34.9, 31.65)]
+HASMONEAN = [(34.25, 31.28), (34.45, 31.55), (34.7, 31.95), (34.95, 32.85), (35.15, 33.08), (35.6, 33.25),
+             (35.95, 33.05), (36.1, 32.5), (36.05, 31.85), (35.8, 31.25), (35.4, 30.95), (34.85, 31.05)]
+HASMONEAN_EARLY = [(34.7, 31.95), (34.95, 32.3), (35.1, 32.55), (35.55, 32.45), (35.6, 31.8), (35.45, 31.25),
+                   (34.95, 31.3), (34.65, 31.7)]
+
+# Corrections to the source: after Ipsus (301 BCE) Coele-Syria (the Land of Israel, Phoenicia and southern
+# Syria) was Ptolemaic and northern Syria Seleucid; after Panium (200 BCE) Coele-Syria was Seleucid.
+AREAS = {"coele": box(34.25, 30.6, 37.5, 34.8)}
+
+# One snapshot per stretch of generations. rows: the generations (D.rows) it covers.
+SNAPS = [
+    {"key": "s300", "file": "bc200", "rows": [0], "year": "כ־300 לפנה״ס", "judea": ("small", "ptolemaic"),
+     "text": "אחרי מות אלכסנדר (323 לפנה״ס) מתחלקת האימפריה בין יורשיו. אחרי קרב איפסוס (301) ארץ ישראל נופלת בחלקו של תלמי, ובית תלמי שולט בה מאלכסנדריה כמאה שנה; סלווקוס מקבל את סוריה ואת בבל. יהודה היא מדינת מקדש קטנה בהנהגת הכהן הגדול."},
+    {"key": "s250", "file": "bc200", "rows": [1], "year": "המאה ה־3 לפנה״ס", "judea": ("small", "ptolemaic"),
+     "text": "בית תלמי ובית סלווקוס נלחמים שוב ושוב על סוריה ועל ארץ ישראל (\"מלחמות סוריה\"). יהודה, תחת התלמיים, משלמת מס דרך משפחת טוביה. בסוף התקופה, בקרב פניון (200 לפנה״ס), אנטיוכוס השלישי כובש את הארץ."},
+    {"key": "s160", "file": "bc200", "rows": [2], "moves": [("coele", "ptolemaic", "seleucid")], "move2": "seleucid", "year": "כ־170–140 לפנה״ס", "judea": ("early", "judea"),
+     "move": "judea",
+     "text": "מאז קרב פניון (200 לפנה״ס) הארץ בידי בית סלווקוס. גזירות אנטיוכוס הרביעי (167 לפנה״ס) מעוררות את מרד החשמונאים. המקדש מטוהר (164), ובשנת 142 לפנה״ס יהודה משתחררת מעול הסלווקים."},
+    {"key": "s100", "file": "bc100", "rows": [3, 4], "moves": [("coele", "ptolemaic", "seleucid")], "year": "כ־140–60 לפנה״ס", "judea": ("hasmonean", "judea"),
+     "move": "judea",
+     "text": "ממלכת החשמונאים מתרחבת: יוחנן הורקנוס כובש את אדום ואת השומרון, ואלכסנדר ינאי מגיע עד הגולן ועד חוף הים. ממלכת הסלווקים מתפוררת, ורומא מתקרבת מן המערב."},
+    {"key": "s40", "file": "bc1", "rows": [5, 6], "year": "63 לפנה״ס עד ראשית הספירה", "judea": ("source", "judea"),
+     "move": "rome",
+     "text": "פומפיוס כובש את ירושלים (63 לפנה״ס), ויהודה נעשית חסות רומית. הפרתים פולשים לארץ (40 לפנה״ס) ונהדפים; הורדוס מולך בחסות רומא (37–4 לפנה״ס). הפרת הוא הגבול בין רומא לפרתיה, ויהודי בבל חיים תחת הפרתים."},
+    {"key": "s100c", "file": "100", "rows": [7, 8, 9], "year": "כ־10–135", "move": "rome",
+     "text": "יהודה פרובינקיה רומית. המרד הגדול וחורבן הבית (70), מרד התפוצות (115–117) ומרד בר כוכבא (132–135). בבבל שולטים הפרתים, וראש הגולה מנהיג את היהודים."},
+    {"key": "s200c", "file": "200", "rows": [10, 11, 12], "year": "135–220",
+     "text": "רומא בשיא כוחה, ובימי בית סוורוס נוחה ליהודים; רבי יהודה הנשיא חותם את המשנה. ספטימיוס סוורוס כובש את צפון מסופוטמיה מידי הפרתים (198)."},
+    {"key": "s300c", "file": "300", "rows": [13, 14, 15, 16], "year": "220–350", "move": "sasanian",
+     "text": "ארדשיר הראשון מפיל את הפרתים ומייסד את הממלכה הסאסאנית (224). שבור הראשון נלחם ברומא ומחריב את נהרדעא (259). ברומא: משבר המאה השלישית, ואחריו קונסטנטינוס מכיר בנצרות (313)."},
+    {"key": "s400c", "file": "400", "rows": [17, 18, 19], "year": "350–460", "move": "byzantium",
+     "text": "האימפריה הרומית נחלקת (395), והמזרח – ביזנטיון – נוצרי. הנשיאות בארץ ישראל מתבטלת (כ־425), והתלמוד הירושלמי נחתם. בבבל ממשיכות הישיבות תחת השלטון הסאסאני."},
+    {"key": "s500c", "file": "500", "rows": [20], "year": "460–500",
+     "text": "המערב הרומי נופל (476). פירוז, מלך פרס, רודף את יהודי בבל, וראש הגולה הונא בר מר זוטרא מוצא להורג (470). רבינא ורב אשי חותמים את התלמוד הבבלי."},
+]
+
+
+def xy(lon, lat):
+    return ((lon - LO0) * KX * S, (LA1 - lat) * S)
+
+
+def path(g):
+    out = []
+
+    def ring(cs):
+        pts = [xy(*c[:2]) for c in cs]
+        if len(pts) > 2:
+            out.append("M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in pts) + "Z")
+
+    def walk(g):
+        if g.is_empty:
+            return
+        if g.geom_type == "Polygon":
+            ring(g.exterior.coords)
+            for i in g.interiors:
+                ring(i.coords)
+        elif hasattr(g, "geoms"):
+            for x in g.geoms:
+                walk(x)
+
+    walk(g)
+    return "".join(out)
+
+
+def label_at(g):
+    """A point well inside the biggest piece of g (not on its edge)."""
+    parts = list(g.geoms) if hasattr(g, "geoms") else [g]
+    big = max((p for p in parts if p.geom_type == "Polygon"), key=lambda p: p.area)
+    # shrink inwards until the remaining piece is small, then take its centre
+    inner = big
+    for d in (0.8, 0.5, 0.3, 0.15):
+        b = big.buffer(-d)
+        if not b.is_empty and b.area > big.area * 0.05:
+            inner = b
+            break
+    pt = inner.representative_point()
+    return [round(v, 1) for v in xy(pt.x, pt.y)], big.area
+
+
+out = {"w": WIDTH, "h": round((LA1 - LA0) * S), "snaps": []}
+for sn in SNAPS:
+    feats = json.load(open(SRC / f"world_{sn['file']}.geojson"))["features"]
+    groups, others = {}, []
+    for f in feats:
+        name = f["properties"].get("NAME")
+        if name not in POWER or not f["geometry"]:
+            continue
+        g = shape(f["geometry"]).buffer(0)
+        if not g.intersects(FRAME):
+            continue
+        g = g.intersection(FRAME)
+        k = RENAME.get(sn["file"], {}).get(POWER[name], POWER[name])
+        if k == "judea" and (sn.get("judea") or ("source",))[0] != "source":
+            k = "rome"
+        if k == "other":
+            others.append((name, g))
+        groups.setdefault(k, []).append(g)
+    for area, frm, to in sn.get("moves", []):
+        a = AREAS[area]
+        for k in list(groups):
+            if k == to or (frm != "*" and k != frm):
+                continue
+            moved = [g.intersection(a) for g in groups[k]]
+            groups[k] = [g.difference(a) for g in groups[k]]
+            groups.setdefault(to, []).extend(m for m in moved if not m.is_empty)
+        others = [(n, g.difference(a)) for n, g in others] if frm == "*" else others
+    jd = sn.get("judea")
+    if jd and jd[0] != "source":
+        poly = Polygon({"small": JUDEA_SMALL, "early": HASMONEAN_EARLY, "hasmonean": HASMONEAN}[jd[0]])
+        for k in list(groups):
+            groups[k] = [g.difference(poly) for g in groups[k]]
+        groups.setdefault("judea", []).append(poly)
+    shapes = []
+    for k, gs in groups.items():
+        u = unary_union(gs).simplify(0.03, preserve_topology=True)
+        if u.is_empty:
+            continue
+        at, area = label_at(u)
+        shapes.append({"k": k, "d": path(u), "at": at, "a": round(area, 2)})
+    labels = []
+    for name, g in others:
+        if name in OTHER_HE and g.area > 1.5:
+            at, _ = label_at(g)
+            labels.append({"n": OTHER_HE[name], "at": at})
+    out["snaps"].append({**{k: v for k, v in sn.items() if k in ("key", "rows", "year", "text", "move")},
+                         "shapes": shapes, "labels": labels})
+    print(sn["key"], sorted((s["k"], s["a"]) for s in shapes))
+
+(ROOT / "site" / "empires.js").write_text(
+    "// Generated by dorot/tools/empires.py from aourednik/historical-basemaps (GPL-3.0), simplified;"
+    " Judea drawn by hand. Do not edit by hand.\nwindow.EMPIRES = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n")
