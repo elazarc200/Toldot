@@ -48,7 +48,9 @@ ZOHAR_HE = {
     "Achrei Mot": "אחרי מות", "Kedoshim": "קדושים", "Emor": "אמור", "Behar": "בהר", "Bamidbar": "במדבר",
     "Nasso": "נשא", "Idra Rabba": "האדרא רבא", "Beha'alotcha": "בהעלותך", "Sh'lach": "שלח לך", "Korach": "קרח",
     "Chukat": "חקת", "Balak": "בלק", "Pinchas": "פנחס", "Vaetchanan": "ואתחנן", "Ha'Azinu": "האזינו",
-    "Idra Zuta": "האדרא זוטא",
+    "Idra Zuta": "האדרא זוטא", "Shmini": "שמיני", "Tazria": "תזריע", "Metzora": "מצורע", "Bechukotai": "בחוקותי",
+    "Matot": "מטות", "Eikev": "עקב", "Shoftim": "שופטים", "Ki Teitzei": "כי תצא", "Vayeilech": "וילך",
+    "Sifra DiTzniuta": "ספרא דצניעותא",
 }
 
 
