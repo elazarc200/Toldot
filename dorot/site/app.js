@@ -1986,7 +1986,7 @@
       if (nq) {
         const qb = document.createElement("span");
         qb.className = "c-stories c-quotes";
-        qb.textContent = nq === 1 ? "אמרה" : `${nq} אמרות`;
+        qb.textContent = nq === 1 ? "ציטוט" : `${nq} ציטוטים`;
         n.append(" ", qb);
       }
       b.appendChild(n);
@@ -2228,7 +2228,7 @@
     for (const p of ALL) {
       (D.quotes && D.quotes[p.id] || []).forEach((q, i) => {
         out.push({ q, i, p, who: [p], row: GEN_ROW.get(p.gen), region: p.region, info: srcInfo(q.src[0] || {}),
-          hay: snorm([q.text, q.note || "", p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
+          hay: snorm([q.text, q.ctx || "", q.note || "", p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
       });
     }
     return out;
@@ -2263,6 +2263,7 @@
     const b = document.createElement("blockquote");
     b.textContent = q.text;
     f.appendChild(b);
+    if (q.ctx) f.appendChild(ctxLine(q.ctx));
     if (q.note) {
       const n = document.createElement("p");
       n.className = "qt-note";
@@ -2278,6 +2279,11 @@
       w.addEventListener("click", () => openPage(p));
       cap.appendChild(w);
     }
+    srcLinks(q, cap);
+    f.appendChild(cap);
+    return f;
+  }
+  function srcLinks(q, cap) {
     for (const s of q.src) {
       const a = document.createElement("a");
       a.className = "qt-src";
@@ -2291,34 +2297,156 @@
       tag.textContent = s.cat;
       cap.append(tag, a);
     }
-    f.appendChild(cap);
-    return f;
   }
-  // the sayings of one sage: a closed folder that shows how many are inside
+  // the sayings of one sage: one row that opens a page of their own
+  const female = (p) => ["bruria", "yalta", "rachel", "ima_shalom"].includes(p.id);
   function renderQuotes(p, body, page = false) {
-    const list = D.quotes && D.quotes[p.id];
-    if (!list || !list.length) return;
-    const d = document.createElement("details");
-    d.className = "qfold" + (page ? " on-page" : "");
-    const s = document.createElement("summary");
-    s.innerHTML = '<svg class="qf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
+    const list = (D.quotes && D.quotes[p.id]) || [];
+    const about = (D.said && D.said[p.id]) || [];
+    if (!list.length && !about.length) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "qfold qrow" + (page ? " on-page" : "");
+    b.innerHTML = '<svg class="qf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h6v6c0 3-1.6 5-4.5 5.6M13.5 6.5h6v6c0 3-1.6 5-4.5 5.6"/></svg>';
     const t = document.createElement("span");
     t.className = "qf-t";
-    t.textContent = "מדור אמרות";
+    t.textContent = "ציטוטים";
     const n = document.createElement("span");
     n.className = "qf-n";
-    n.textContent = plural(list.length, "אמרה אחת", "אמרות");
+    n.textContent = list.length ? plural(list.length, "ציטוט אחד", "ציטוטים") : "";
+    if (about.length) n.textContent += (list.length ? " · " : "") + `${about.length} ${female(p) ? "נאמרו עליה" : "נאמרו עליו"}`;
     const chev = document.createElement("span");
     chev.className = "qf-chev";
     chev.setAttribute("aria-hidden", "true");
-    chev.textContent = "‹";
-    s.append(t, n, chev);
-    const box = document.createElement("div");
-    box.className = "qf-list";
-    for (const q of list) box.appendChild(quoteCard(q, p, false));
-    d.append(s, box);
-    body.appendChild(d);
+    chev.textContent = "›";
+    b.append(t, n, chev);
+    b.setAttribute("aria-label", `ציטוטים של ${p.name}: ${n.textContent}. נפתח בדף נפרד`);
+    b.addEventListener("click", () => openQuotes(p));
+    body.appendChild(b);
   }
+  // the quotes page: everything the sage said that was remembered, with what it was said about, and what others said of them
+  const qv = $("#quotes-view");
+  let qvOf = null, qvReturn = null;
+  function saidCard(q) {
+    const f = document.createElement("figure");
+    f.className = "qt qt-said";
+    const bq = document.createElement("blockquote");
+    bq.textContent = q.text;
+    f.appendChild(bq);
+    const who = document.createElement("p");
+    who.className = "qt-by";
+    const by = q.byId && byId.get(q.byId);
+    if (by) {
+      const w = document.createElement("button");
+      w.type = "button";
+      w.className = "qt-who";
+      w.textContent = by.name;
+      w.style.setProperty("--c", colorOf(by)[0]);
+      w.addEventListener("click", () => { closeQuotes(false); openPage(by); });
+      who.append("— ", w);
+    } else who.textContent = "— " + q.by;
+    f.appendChild(who);
+    if (q.ctx) f.appendChild(ctxLine(q.ctx));
+    if (q.note) {
+      const n = document.createElement("p");
+      n.className = "qt-note";
+      n.textContent = q.note;
+      f.appendChild(n);
+    }
+    const cap = document.createElement("figcaption");
+    srcLinks(q, cap);
+    f.appendChild(cap);
+    return f;
+  }
+  function ctxLine(text) {
+    const c = document.createElement("p");
+    c.className = "qt-ctx";
+    const l = document.createElement("b");
+    l.textContent = "הקשר";
+    c.append(l, " " + text);
+    return c;
+  }
+  function openQuotes(p, push = true) {
+    qvOf = p;
+    if (qv.hidden) qvReturn = document.activeElement;
+    const [c, tint] = colorOf(p);
+    qv.style.setProperty("--c", c);
+    qv.style.setProperty("--t", tint);
+    $("#qv-who").textContent = p.name;
+    const inner = $("#qv-inner");
+    inner.textContent = "";
+    const list = (D.quotes && D.quotes[p.id]) || [];
+    const about = (D.said && D.said[p.id]) || [];
+    const head = document.createElement("header");
+    head.className = "qv-head";
+    const k = document.createElement("p");
+    k.className = "sv-kicker";
+    k.textContent = "ציטוטים";
+    const h = document.createElement("h1");
+    h.className = "sv-title";
+    h.id = "qv-title";
+    h.textContent = p.name;
+    const sub = document.createElement("p");
+    sub.className = "qv-sub";
+    const row = D.rows.find((r) => r.row === GEN_ROW.get(p.gen));
+    sub.textContent = [row && `${row.label} · ${row.years}`].filter(Boolean).join("");
+    head.append(k, h, sub);
+    const jump = document.createElement("nav");
+    jump.className = "qv-jump";
+    jump.setAttribute("aria-label", "חלקי הדף");
+    const sec = (id, title, items, card, intro) => {
+      if (!items.length) return;
+      const s = document.createElement("section");
+      s.className = "qv-sec";
+      s.id = id;
+      s.setAttribute("aria-labelledby", id + "-h");
+      const hh = document.createElement("h2");
+      hh.id = id + "-h";
+      hh.textContent = title;
+      const cnt = document.createElement("span");
+      cnt.className = "qf-n";
+      cnt.textContent = items.length;
+      hh.append(" ", cnt);
+      s.appendChild(hh);
+      if (intro) {
+        const ip = document.createElement("p");
+        ip.className = "qv-intro";
+        ip.textContent = intro;
+        s.appendChild(ip);
+      }
+      const ol = document.createElement("div");
+      ol.className = "qv-list";
+      for (const q of items) ol.appendChild(card(q));
+      s.appendChild(ol);
+      inner.appendChild(s);
+      const a = document.createElement("a");
+      a.href = "#";
+      a.className = "qv-jl";
+      a.textContent = `${title} (${items.length})`;
+      a.addEventListener("click", (e) => { e.preventDefault(); s.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      jump.appendChild(a);
+    };
+    inner.appendChild(head);
+    inner.appendChild(jump);
+    sec("qv-own", female(p) ? "מדבריה" : "מדבריו", list, (q) => quoteCard(q, p, false));
+    sec("qv-about", female(p) ? "נאמר עליה" : "נאמר עליו", about, saidCard,
+      female(p) ? "מה שאמרו עליה חכמים אחרים." : "מה שאמרו עליו חכמים אחרים, בני דורו ואלה שאחריו.");
+    if (jump.children.length < 2) jump.remove();
+    qv.hidden = false;
+    document.body.classList.add("story-on");
+    $("#qv-scroll").scrollTop = 0;
+    $("#qv-back").focus({ preventScroll: true });
+    if (push) history.replaceState(null, "", "#quotes/" + p.id.replace(/_/g, "-"));
+  }
+  function closeQuotes(restore = true) {
+    if (qv.hidden) return;
+    qv.hidden = true;
+    if (sv.hidden) document.body.classList.remove("story-on");
+    if (qvOf) history.replaceState(null, "", (pageOf === qvOf && !page.hidden ? "#page/" : "#") + qvOf.id.replace(/_/g, "-"));
+    if (restore && qvReturn && qvReturn.focus) qvReturn.focus({ preventScroll: true });
+  }
+  $("#qv-back").addEventListener("click", () => closeQuotes());
+  qv.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeQuotes(); } });
   // the filter panel: every option shows how many results it would give with the other filters as they are
   const KINDS = [["", "כל המקורות"], ["משנה", "משנה"], ["בבלי", "תלמוד בבלי"], ["ירושלמי", "תלמוד ירושלמי"], ["מדרש", "מדרשים"], ["זוהר", "זוהר"]];
   const REGIONS = [["", "הכל"], ["EY", "ארץ ישראל"], ["BV", "בבל"]];
@@ -2355,7 +2483,7 @@
       optBtn(gb, r.label, r.years, count("row", (x) => x.row === r.row), stvRow === r.row, () => { stvRow = r.row; drawStories(); });
     }
     const n = all.filter((x) => stvMatch(x, words)).length;
-    $("#stv-fp-go").textContent = `הצגת ${n} ${isQ ? "אמרות" : "סיפורים"}`;
+    $("#stv-fp-go").textContent = `הצגת ${n} ${isQ ? "ציטוטים" : "סיפורים"}`;
   }
   function openFilters(open) {
     const p = $("#stv-fpanel"), btn = $("#stv-fbtn");
@@ -2400,10 +2528,10 @@
     const press = (sel, attr, v) => { for (const b of $$(sel + " button")) b.setAttribute("aria-pressed", String(b.dataset[attr] === v)); };
     press("#stv-sort", "s", stvSort);
     press("#stv-mode", "m", stvMode);
-    $("#stv-title").textContent = isQ ? "מדור אמרות" : "מדור סיפורים";
+    $("#stv-title").textContent = isQ ? "ציטוטים" : "מדור סיפורים";
     const qi = $("#stv-q");
-    qi.placeholder = isQ ? "חיפוש בתוך האמרות: שלום, תורה, הלל…" : "חיפוש בתוך הסיפורים: פרה, ירושלים…";
-    qi.setAttribute("aria-label", isQ ? "חיפוש בתוך האמרות" : "חיפוש בתוך הסיפורים");
+    qi.placeholder = isQ ? "חיפוש בתוך הציטוטים: שלום, תורה, הלל…" : "חיפוש בתוך הסיפורים: פרה, ירושלים…";
+    qi.setAttribute("aria-label", isQ ? "חיפוש בתוך הציטוטים" : "חיפוש בתוך הסיפורים");
     const words = snorm(stvQ).split(/\s+/).filter(Boolean);
     const list = all.filter((x) => stvMatch(x, words));
     drawFilterPanel(all, words);
@@ -2426,7 +2554,7 @@
     act.hidden = !nf;
     $("#stv-fcount").hidden = !nf;
     $("#stv-fcount").textContent = nf;
-    const what = isQ ? "אמרות" : "סיפורים";
+    const what = isQ ? "ציטוטים" : "סיפורים";
     $("#stv-total").textContent = list.length === all.length ? `${all.length} ${what}` : `${list.length} ${what} מתוך ${all.length}`;
     // groups: generations, or books in the order of the Shas
     const groups = new Map();
@@ -2448,7 +2576,7 @@
       const h = document.createElement("h3");
       const y = document.createElement("span");
       y.className = "stv-years";
-      const count = isQ ? plural(g.length, "אמרה אחת", "אמרות") : plural(g.length, "סיפור אחד", "סיפורים");
+      const count = isQ ? plural(g.length, "ציטוט אחד", "ציטוטים") : plural(g.length, "סיפור אחד", "סיפורים");
       if (stvSort === "src") {
         const c = g[0].info.corpus;
         if (c !== lastCorpus) {
@@ -2480,11 +2608,11 @@
     if (!list.length) {
       const e = document.createElement("p");
       e.className = "stv-empty";
-      e.textContent = words.length ? `לא נמצא דבר עבור "${stvQ.trim()}" בבחירה הזאת.` : (isQ ? "אין אמרות בבחירה הזאת." : "אין סיפורים בבחירה הזאת.");
+      e.textContent = words.length ? `לא נמצא דבר עבור "${stvQ.trim()}" בבחירה הזאת.` : (isQ ? "אין ציטוטים בבחירה הזאת." : "אין סיפורים בבחירה הזאת.");
       body.appendChild(e);
     }
     $("#stv-sub").textContent = isQ
-      ? "אמרות החכמים – מפרקי אבות, מן התלמודים ומן המדרשים. כל אמרה עם מקור שנפתח בספריא."
+      ? "ציטוטי החכמים – מפרקי אבות, מן המשנה, מן התלמודים ומן המדרשים, עם ההקשר שבו נאמרו. כל ציטוט עם מקור שנפתח בספריא."
       : "סיפורים מן המשנה, התלמוד הבבלי והירושלמי, המדרשים והזוהר. לכל סיפור יש מקור ושפה פשוטה.";
   }
 
@@ -3314,6 +3442,15 @@
       return;
     }
     if (!sv.hidden) closeStory(false);
+    if (h.startsWith("quotes/")) {
+      const id = h.slice(7).replace(/-/g, "_");
+      if (byId.has(id)) {
+        select(id, { centre: true, push: false });
+        if (qvOf !== byId.get(id) || qv.hidden) openQuotes(byId.get(id), false);
+      }
+      return;
+    }
+    if (!qv.hidden) closeQuotes(false);
     if (h.startsWith("page/")) {
       const id = h.slice(5).replace(/-/g, "_");
       if (byId.has(id)) {

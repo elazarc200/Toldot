@@ -45,6 +45,18 @@ HE = {
     "Mishnah Rosh Hashanah": "משנה ראש השנה", "Mishnah Avodah Zarah": "משנה עבודה זרה", "Mishnah Sukkah": "משנה סוכה",
 }
 
+HE.update({
+    "Mekhilta DeRabbi Yishmael": "מכילתא דרבי ישמעאל", "Sifra": "ספרא", "Sifrei Devarim": "ספרי דברים",
+    "Sifrei Bamidbar": "ספרי במדבר", "Pesikta DeRav Kahana": "פסיקתא דרב כהנא", "Midrash Tehillim": "מדרש תהלים",
+    "Tanna DeBei Eliyahu Rabbah": "תנא דבי אליהו רבה", "Pirkei DeRabbi Eliezer": "פרקי דרבי אליעזר",
+})
+# Every tractate of the Mishnah, named as the Talmud tractates are.
+for _t, _h in {**{k: v for k, v in HE.items() if " " not in v or k in ("Rosh Hashanah", "Moed Katan", "Bava Kamma", "Bava Metzia", "Bava Batra", "Avodah Zarah", "Maaser Sheni")},
+               "Ta'anit": "תענית", "Middot": "מדות", "Kinnim": "קנים", "Kelim": "כלים", "Oholot": "אהלות", "Negaim": "נגעים",
+               "Parah": "פרה", "Tahorot": "טהרות", "Mikvaot": "מקואות", "Makhshirin": "מכשירין", "Zavim": "זבים",
+               "Tevul Yom": "טבול יום", "Yadayim": "ידים", "Oktzin": "עוקצין", "Eduyot": "עדויות"}.items():
+    HE.setdefault("Mishnah " + _t, "משנה " + _h)
+
 
 ZOHAR_HE = {
     "Introduction": "הקדמה", "Bereshit": "בראשית", "Noach": "נח", "Lech Lecha": "לך לך", "Vayera": "וירא",
@@ -77,7 +89,8 @@ def plain(t):
 
 # The card badge: the kind of book a source comes from.
 CAT = {"Bavli": "בבלי", "Yerushalmi": "ירושלמי", "Zohar": "זוהר"}
-MID_CAT = {"Pirkei Avot": "משנה", "Avot DeRabbi Natan": "אבות דרבי נתן", "Midrash Tanchuma": "תנחומא",
+MID_CAT = {"Pirkei Avot": "משנה", "Mekhilta DeRabbi Yishmael": "מדרש הלכה", "Sifra": "מדרש הלכה",
+           "Sifrei Devarim": "מדרש הלכה", "Sifrei Bamidbar": "מדרש הלכה", "Avot DeRabbi Natan": "אבות דרבי נתן", "Midrash Tanchuma": "תנחומא",
            "Midrash Mishlei": "מדרש משלי"}
 
 
@@ -139,6 +152,26 @@ def punctuated(kind, title):
         f = SEF / "bavli_p" / f"{title}.json"
         _cache[key] = dict(flatten(json.load(open(f))["text"])) if kind == "Bavli" and f.exists() else {}
     return _cache[key]
+
+
+# Section names of the books that are laid out by name (Sifra, Mekhilta).
+PART_HE = {
+    "Baraita DeRabbi Yishmael": "ברייתא דרבי ישמעאל", "Vayikra Dibbura DeNedavah": "ויקרא דבורא דנדבה",
+    "Vayikra Dibbura DeChovah": "ויקרא דבורא דחובה", "Tzav": "צו", "Shemini": "שמיני",
+    "Tazria Parashat Yoledet": "תזריע פרשת יולדת", "Tazria Parashat Negaim": "תזריע פרשת נגעים", "Metzora": "מצורע",
+    "Metzora Parashat Zavim": "מצורע פרשת זבים", "Acharei Mot": "אחרי מות", "Kedoshim": "קדושים", "Emor": "אמור",
+    "Behar": "בהר", "Bechukotai": "בחוקותי",
+    "Tractate Pischa": "מסכתא דפסחא", "Tractate Vayehi Beshalach": "מסכתא דויהי בשלח", "Tractate Shirah": "מסכתא דשירה",
+    "Tractate Vayassa": "מסכתא דויסע", "Tractate Amalek": "מסכתא דעמלק", "Tractate Bachodesh": "מסכתא דבחודש",
+    "Tractate Nezikin": "מסכתא דנזיקין", "Tractate Kaspa": "מסכתא דכספא", "Tractate Shabbata": "מסכתא דשבתא",
+}
+
+
+def part_he(k):
+    w = k.split(" ")
+    if len(w) == 2 and w[1].isdigit() and w[0] in ("Chapter", "Section"):
+        return ("פרק " if w[0] == "Chapter" else "פרשה ") + gem(int(w[1]))
+    return PART_HE.get(k, k)
 
 
 def amud(i):
@@ -231,6 +264,11 @@ def locate(kind, title, phrase, count):
                 ch = p1.split(".")
                 he = f"זוהר, {ZOHAR_HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch + [str(s1)])
                 sef = f"Zohar, {title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else "")
+            elif any(isinstance(x, str) for x in first):
+                names = [x for x in first if isinstance(x, str) and x]
+                nums = [x + 1 for x in first if isinstance(x, int)]
+                he = f"{HE.get(title, title)}, " + " ".join(part_he(k) for k in names) + (", " if nums else "") + ", ".join(gem(n) for n in nums)
+                sef = ", ".join([title] + names) + "." + ".".join(map(str, nums))
             else:
                 ch = p1.split(".")
                 he = f"{HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch + [str(s1)])
@@ -263,7 +301,7 @@ def parse_stories(path):
 
 def parse_quotes(path):
     """## person_id / > quote / מקור: Kind Title | phrase | count / = plain explanation (optional)."""
-    quotes, cur, pid = [], None, None
+    quotes, cur, pid, about = [], None, None, False
     if not path.exists():
         return quotes
     for raw in open(path, encoding="utf8"):
@@ -271,9 +309,11 @@ def parse_quotes(path):
         if line.startswith("#!") or not line.strip():
             continue
         if line.startswith("## "):
-            pid = line[3:].strip(); cur = None
+            pid = line[3:].strip(); cur = None; about = False
+        elif line.startswith("### "):
+            about = line[4:].strip().startswith("נאמר"); cur = None
         elif line.startswith("> "):
-            cur = {"person": pid, "text": line[2:].strip(), "src": [], "note": ""}
+            cur = {"person": pid, "text": line[2:].strip(), "src": [], "note": "", "about": about}
             quotes.append(cur)
         elif line.startswith("מקור:") and cur:
             parts = [x.strip() for x in line[5:].split("|")]
@@ -303,7 +343,7 @@ def parse_powers(path):
 
 
 def quote_key(q):
-    return q["person"] + "::" + q["text"][:40]
+    return q["person"] + "::" + ("said::" if q.get("about") else "") + q["text"][:40]
 
 
 def main():

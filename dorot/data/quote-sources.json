@@ -1,9 +1,23 @@
 {
- "shimon_hatzadik::על שלשה דברים העולם עומד, על התורה ועל ה": [
+ "shimon_hatzadik::על שלשה דברים העולם עומד: על התורה ועל ה": [
   {
    "he": "פרקי אבות א, ב",
    "cat": "משנה",
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.2"
+  }
+ ],
+ "shimon_hatzadik::בני, כמוך ירבו נוזרי נזירות בישראל.": [
+  {
+   "he": "נדרים ט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.9b.7"
+  }
+ ],
+ "shimon_hatzadik::said::ארבעים שנה ששמש שמעון הצדיק… היה גורל עו": [
+  {
+   "he": "יומא ט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.9a.5"
   }
  ],
  "antigonos::אל תהיו כעבדים המשמשין את הרב על מנת לקב": [
@@ -13,6 +27,13 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.3"
   }
  ],
+ "antigonos::said::אנטיגנוס איש סוכו היו לו שני תלמידים שהי": [
+  {
+   "he": "אבות דרבי נתן ה, ב",
+   "cat": "אבות דרבי נתן",
+   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.5.2"
+  }
+ ],
  "yose_yoezer::יהי ביתך בית ועד לחכמים, והוי מתאבק בעפר": [
   {
    "he": "פרקי אבות א, ד",
@@ -20,11 +41,32 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.4"
   }
  ],
+ "yose_yoezer::אם כך למכעיסיו, קל וחומר לעושי רצונו.": [
+  {
+   "he": "בראשית רבה סה, כב",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Bereshit_Rabbah.65.22"
+  }
+ ],
+ "yose_yoezer::said::משמת יוסי בן יועזר איש צרדה ויוסי בן יוח": [
+  {
+   "he": "משנה סוטה ט, ט",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.9"
+  }
+ ],
  "yose_yochanan::יהי ביתך פתוח לרוחה, ויהיו עניים בני בית": [
   {
-   "he": "פרקי אבות א, ה",
+   "he": "אבות דרבי נתן ז, א",
+   "cat": "אבות דרבי נתן",
+   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.7.1"
+  }
+ ],
+ "yose_yochanan::said::משמת יוסי בן יועזר איש צרדה ויוסי בן יוח": [
+  {
+   "he": "משנה סוטה ט, ט",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.5"
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.9"
   }
  ],
  "yehoshua_perachya::עשה לך רב, וקנה לך חבר, והוי דן את כל הא": [
@@ -32,6 +74,13 @@
    "he": "פרקי אבות א, ו",
    "cat": "משנה",
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.6"
+  }
+ ],
+ "yehoshua_perachya::בתחלה, כל האומר לי \"עלה\" – כופתו ונותנו ": [
+  {
+   "he": "מנחות קט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Menachot.109b.18"
   }
  ],
  "nitai::הרחק משכן רע, ואל תתחבר לרשע, ואל תתיאש ": [
@@ -48,11 +97,67 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.8"
   }
  ],
+ "yehuda_tabai::אראה בנחמה אם לא הרגתי עד זומם, להוציא מ": [
+  {
+   "he": "מכות ה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Makkot.5b.17"
+  }
+ ],
  "shimon_shetach::הוי מרבה לחקר את העדים, והוי זהיר בדבריך": [
   {
    "he": "פרקי אבות א, ט",
    "cat": "משנה",
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.9"
+  }
+ ],
+ "shimon_shetach::ינאי המלך, עמוד על רגליך ויעידו בך. ולא ": [
+  {
+   "he": "סנהדרין יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.19a.17"
+  }
+ ],
+ "shimon_shetach::מה אתון סברין, שמעון בן שטח ברברון הוה? ": [
+  {
+   "he": "ירושלמי בבא מציעא ב, ה",
+   "cat": "ירושלמי",
+   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Bava_Metzia.2.5.3"
+  }
+ ],
+ "shimon_shetach::אלמלא חוני אתה, גוזרני עליך נדוי. אבל מה": [
+  {
+   "he": "משנה תענית ג, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Ta'anit.3.8"
+  }
+ ],
+ "choni::רבונו של עולם, בניך שמו פניהם עלי, שאני ": [
+  {
+   "he": "משנה תענית ג, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Ta'anit.3.8"
+  }
+ ],
+ "choni::לא כך שאלתי, אלא גשמי בורות שיחין ומערות": [
+  {
+   "he": "משנה תענית ג, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Ta'anit.3.8"
+  }
+ ],
+ "choni::said::אלמלא חוני אתה, גוזרני עליך נדוי. אבל מה": [
+  {
+   "he": "משנה תענית ג, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Ta'anit.3.8"
+  }
+ ],
+ "choni::said::נהירן שמעתתין כבשני חוני המעגל, דכי הוי ": [
+  {
+   "he": "תענית כג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.23a.17"
   }
  ],
  "shmaya::אהב את המלאכה, ושנא את הרבנות, ואל תתודע": [
@@ -62,11 +167,39 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.10"
   }
  ],
+ "shmaya::ייתון בני עממין לשלם, דעבדין עובדא דאהרן": [
+  {
+   "he": "יומא עא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.71b.3"
+  }
+ ],
+ "shmaya::said::מבני בניו של סנחריב למדו תורה ברבים. מאן": [
+  {
+   "he": "גיטין נז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.57b.7"
+  }
+ ],
  "avtalyon::חכמים, הזהרו בדבריכם, שמא תחובו חובת גלו": [
   {
    "he": "פרקי אבות א, יא",
    "cat": "משנה",
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.11"
+  }
+ ],
+ "avtalyon::ייתון בני עממין לשלם, דעבדין עובדא דאהרן": [
+  {
+   "he": "יומא עא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.71b.3"
+  }
+ ],
+ "avtalyon::said::אדם אחד יש שעלה מבבל, והלל הבבלי שמו, שש": [
+  {
+   "he": "פסחים סו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.66a.3"
   }
  ],
  "hillel::הוי מתלמידיו של אהרן, אוהב שלום ורודף של": [
@@ -76,13 +209,6 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.12"
   }
  ],
- "hillel::נגד שמא, אבד שמה. ודלא מוסיף, יסף. ודלא ": [
-  {
-   "he": "פרקי אבות א, יג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.13"
-  }
- ],
  "hillel::אם אין אני לי, מי לי. וכשאני לעצמי, מה א": [
   {
    "he": "פרקי אבות א, יד",
@@ -90,60 +216,53 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.1.14"
   }
  ],
- "shammai::עשה תורתך קבע. אמר מעט ועשה הרבה, והוי מ": [
+ "hillel::דעלך סני לחברך לא תעביד – זו היא כל התור": [
   {
-   "he": "פרקי אבות א, טו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.15"
+   "he": "שבת לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.31a.6"
   }
  ],
- "rg_zaken::עשה לך רב, והסתלק מן הספק, ואל תרבה לעשר": [
+ "hillel::הוי זהיר ברוחך. כדי הוא הלל שתאבד על ידו": [
   {
-   "he": "פרקי אבות א, ו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.6"
+   "he": "שבת לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.31a.4"
   }
  ],
- "rashbag1::כל ימי גדלתי בין החכמים, ולא מצאתי לגוף ": [
+ "hillel::הניחו להן לישראל: אם אין נביאים הן, בני ": [
   {
-   "he": "פרקי אבות א, יז",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.17"
+   "he": "פסחים סו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.66b.5"
   }
  ],
- "rashbag2::על שלשה דברים העולם עומד, על הדין ועל הא": [
+ "hillel::אם אני כאן – הכל כאן, ואם איני כאן – מי ": [
   {
-   "he": "פרקי אבות א, ב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.2"
+   "he": "סוכה נג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.53a.3"
   }
  ],
- "rebbi::איזוהי דרך ישרה שיבר לו האדם, כל שהיא תפ": [
+ "hillel::על דאטפת – אטפוך, וסוף מטיפיך יטופון.": [
   {
-   "he": "פרקי אבות ב, א",
+   "he": "פרקי אבות ב, ו",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.1"
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.6"
   }
  ],
- "rg3::יפה תלמוד תורה עם דרך ארץ.": [
+ "hillel::מה אם איקונין של מלכים… מי שנתמנה עליהם ": [
   {
-   "he": "פרקי אבות ב, ב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.2"
+   "he": "ויקרא רבה לד, ג",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Vayikra_Rabbah.34.3"
   }
  ],
- "rg3::הוו זהירין ברשות, שאין מקרבין לו לאדם אל": [
+ "hillel::מובטח אני שאין זה בתוך ביתי.": [
   {
-   "he": "פרקי אבות ב, ג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.3"
-  }
- ],
- "rg3::עשה רצונו כרצונך, כדי שיעשה רצונך כרצונו": [
-  {
-   "he": "פרקי אבות ב, ד",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.4"
+   "he": "ברכות ס.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.60a.16"
   }
  ],
  "hillel::אל תפרש מן הצבור, ואל תאמין בעצמך עד יום": [
@@ -160,18 +279,186 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.2.5"
   }
  ],
- "hillel::על דאטפת, אטפוך. וסוף מטיפיך יטופון.": [
-  {
-   "he": "פרקי אבות ב, ו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.6"
-  }
- ],
  "hillel::מרבה בשר, מרבה רמה. מרבה נכסים, מרבה דאג": [
   {
    "he": "פרקי אבות ב, ז",
    "cat": "משנה",
    "url": "https://www.sefaria.org.il/Pirkei_Avot.2.7"
+  }
+ ],
+ "hillel::נגד שמא, אבד שמה. ודלא מוסיף, יסף. ודלא ": [
+  {
+   "he": "פרקי אבות א, יג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.13"
+  }
+ ],
+ "hillel::said::לעולם יהא אדם ענוותן כהלל, ואל יהא קפדן ": [
+  {
+   "he": "שבת לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.31a.1"
+  }
+ ],
+ "hillel::said::קפדנותו של שמאי בקשה לטורדנו מן העולם, ע": [
+  {
+   "he": "שבת לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.31a.9"
+  }
+ ],
+ "hillel::said::יש כאן אחד שראוי שתשרה עליו שכינה כמשה ר": [
+  {
+   "he": "סנהדרין יא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.11a.7"
+  }
+ ],
+ "hillel::said::שמונים תלמידים היו לו להלל הזקן: שלשים מ": [
+  {
+   "he": "סוכה כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.28a.5"
+  }
+ ],
+ "hillel::said::אמרו עליו על הלל הזקן שלקח לעני בן טובים": [
+  {
+   "he": "כתובות סז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.67b.3"
+  }
+ ],
+ "shammai::עשה תורתך קבע. אמר מעט ועשה הרבה, והוי מ": [
+  {
+   "he": "פרקי אבות א, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.15"
+  }
+ ],
+ "shammai::said::אמרו עליו על שמאי הזקן: כל ימיו היה אוכל": [
+  {
+   "he": "ביצה טז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Beitzah.16a.4"
+  }
+ ],
+ "shammai::said::לעולם יהא אדם ענוותן כהלל, ואל יהא קפדן ": [
+  {
+   "he": "שבת לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.31a.1"
+  }
+ ],
+ "akavya::הסתכל בשלשה דברים ואי אתה בא לידי עברה: ": [
+  {
+   "he": "פרקי אבות ב, א",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.1"
+  }
+ ],
+ "akavya::מוטב לי להקרא שוטה כל ימי ולא לעשות שעה ": [
+  {
+   "he": "משנה עדויות ה, ו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Eduyot.5.6"
+  }
+ ],
+ "akavya::בני, חזור בך בארבעה דברים שהייתי אומר… א": [
+  {
+   "he": "משנה עדויות ה, ז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Eduyot.5.7"
+  }
+ ],
+ "akavya::מעשיך יקרבוך, ומעשיך ירחקוך.": [
+  {
+   "he": "משנה עדויות ה, ז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Eduyot.5.7"
+  }
+ ],
+ "akavya::said::חס ושלום שעקביא נתנדה, שאין עזרה ננעלת ב": [
+  {
+   "he": "משנה עדויות ה, ו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Eduyot.5.6"
+  }
+ ],
+ "bava_buta::הוא כבה אורו של עולם… ילך ויעסוק באורו ש": [
+  {
+   "he": "בבא בתרא ד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.4a.3"
+  }
+ ],
+ "beit_hillel::כלה נאה וחסודה.": [
+  {
+   "he": "כתובות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.17a.1"
+  }
+ ],
+ "beit_hillel::said::אלו ואלו דברי אלהים חיים הן, והלכה כבית ": [
+  {
+   "he": "עירובין יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.13b.10"
+  }
+ ],
+ "beit_hillel::said::מפני מה זכו בית הלל לקבוע הלכה כמותן? מפ": [
+  {
+   "he": "עירובין יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.13b.11"
+  }
+ ],
+ "beit_shammai::כלה כמות שהיא.": [
+  {
+   "he": "כתובות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.17a.1"
+  }
+ ],
+ "rg_zaken::עשה לך רב, והסתלק מן הספק, ואל תרבה לעשר": [
+  {
+   "he": "פרקי אבות א, ו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.6"
+  }
+ ],
+ "rg_zaken::לאחנא בני גלוותא בבל… מהודעין אנחנא לכון": [
+  {
+   "he": "סנהדרין יא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.11b.4"
+  }
+ ],
+ "rg_zaken::said::משמת רבן גמליאל הזקן, בטל כבוד התורה ומת": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "rg_zaken::said::התקין רבן גמליאל הזקן… מפני תקון העולם.": [
+  {
+   "he": "משנה גיטין ד, ב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Gittin.4.2"
+  }
+ ],
+ "rashbag1::כל ימי גדלתי בין החכמים, ולא מצאתי לגוף ": [
+  {
+   "he": "פרקי אבות א, יז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.17"
+  }
+ ],
+ "rashbag1::המעון הזה, לא אלין הלילה עד שיהו בדינרין": [
+  {
+   "he": "משנה כריתות א, ז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Keritot.1.7"
   }
  ],
  "ribaz::אם למדת תורה הרבה, אל תחזיק טובה לעצמך, ": [
@@ -181,102 +468,123 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.2.8"
   }
  ],
- "eliezer::יהי כבוד חברך חביב עליך כשלך, ואל תהי נו": [
+ "ribaz::צאו וראו איזוהי דרך ישרה שידבק בה האדם… ": [
   {
-   "he": "פרקי אבות ב, י",
+   "he": "פרקי אבות ב, ט",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.10"
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.9"
   }
  ],
- "yehoshua::עין הרע, ויצר הרע, ושנאת הבריות, מוציאין": [
+ "ribaz::תן לי יבנה וחכמיה, ושושילתא דרבן גמליאל,": [
   {
-   "he": "פרקי אבות ב, יא",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.11"
+   "he": "גיטין נו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.56b.5"
   }
  ],
- "yose_kohen::יהי ממון חברך חביב עליך כשלך, והתקן עצמך": [
+ "ribaz::בני, אל ירע לך. יש לנו כפרה אחת שהיא כמו": [
   {
-   "he": "פרקי אבות ב, יב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.12"
+   "he": "אבות דרבי נתן ד, ה",
+   "cat": "אבות דרבי נתן",
+   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.4.5"
   }
  ],
- "shimon_netanel::הוי זהיר בקריאת שמע ובתפלה. וכשאתה מתפלל": [
+ "ribaz::יהי רצון שתהא מורא שמים עליכם כמורא בשר ": [
   {
-   "he": "פרקי אבות ב, יג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.13"
+   "he": "ברכות כח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.28b.10"
   }
  ],
- "elazar_arach::הוי שקוד ללמד תורה, ודע מה שתשיב לאפיקור": [
+ "ribaz::ועכשיו שמוליכים אותי לפני מלך מלכי המלכי": [
   {
-   "he": "פרקי אבות ב, יד",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.14"
+   "he": "ברכות כח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.28b.9"
   }
  ],
- "tarfon::היום קצר והמלאכה מרבה, והפועלים עצלים, ו": [
+ "ribaz::חייכם, לא המת מטמא ולא המים מטהרים, אלא ": [
   {
-   "he": "פרקי אבות ב, טו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.15"
+   "he": "פסיקתא דרב כהנא ד, ז",
+   "cat": "פסיקתא דרב כהנא",
+   "url": "https://www.sefaria.org.il/Pesikta_DeRav_Kahana.4.7"
   }
  ],
- "tarfon::לא עליך המלאכה לגמר, ולא אתה בן חורין לב": [
+ "ribaz::זה השוה כבוד עבד לכבוד קונו, וזה לא השוה": [
   {
-   "he": "פרקי אבות ב, טז",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.16"
+   "he": "בבא קמא עט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.79b.7"
   }
  ],
- "akavya::הסתכל בשלשה דברים ואי אתה בא לידי עברה. ": [
+ "ribaz::אזן ששמעה קולי על הר סיני בשעה שאמרתי \"כ": [
   {
-   "he": "פרקי אבות ב, א",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.1"
+   "he": "קידושין כב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.22b.4"
   }
  ],
- "chanina_segan::הוי מתפלל בשלומה של מלכות, שאלמלא מוראה,": [
+ "ribaz::כשם שהחטאת מכפרת על ישראל, כך צדקה מכפרת": [
   {
-   "he": "פרקי אבות ג, ב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.2"
+   "he": "בבא בתרא י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.10b.12"
   }
  ],
- "chanina_teradyon::שנים שיושבין ואין ביניהן דברי תורה, הרי ": [
+ "ribaz::גליל, גליל, שנאת התורה – סופך לעשות במסי": [
   {
-   "he": "פרקי אבות ג, ב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.2"
+   "he": "ירושלמי שבת טז, ח",
+   "cat": "ירושלמי",
+   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Shabbat.16.8.4"
   }
  ],
- "rashbi::שלשה שאכלו על שלחן אחד ולא אמרו עליו דבר": [
+ "ribaz::שוטה, ולא תהא תורה שלמה שלנו כשיחה בטילה": [
   {
-   "he": "פרקי אבות ג, ג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.3"
+   "he": "מנחות סה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Menachot.65b.1"
   }
  ],
- "chananya_chachinai::הנעור בלילה והמהלך בדרך יחידי והמפנה לבו": [
+ "ribaz::היכל, היכל, מפני מה אתה מבעית עצמך? יודע": [
   {
-   "he": "פרקי אבות ג, ד",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.4"
+   "he": "יומא לט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.39b.6"
   }
  ],
- "nechunya::כל המקבל עליו על תורה, מעבירין ממנו על מ": [
+ "ribaz::said::אמרו עליו על רבן יוחנן בן זכאי שלא הקדימ": [
   {
-   "he": "פרקי אבות ג, ה",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.5"
+   "he": "ברכות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17a.10"
   }
  ],
- "chalafta::עשרה שיושבין ועוסקין בתורה, שכינה שרויה ": [
+ "ribaz::said::אמרו עליו על רבן יוחנן בן זכאי שלא הניח ": [
   {
-   "he": "פרקי אבות ג, ו",
+   "he": "סוכה כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.28a.6"
+  }
+ ],
+ "ribaz::said::משמת רבן יוחנן בן זכאי, בטל זיו החכמה.": [
+  {
+   "he": "משנה סוטה ט, טו",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.6"
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "yonatan_uziel::אני הוא שגליתי סתריך לבני אדם. גלוי וידו": [
+  {
+   "he": "מגילה ג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.3a.5"
+  }
+ ],
+ "yonatan_uziel::said::אמרו עליו על יונתן בן עוזיאל: בשעה שיושב": [
+  {
+   "he": "סוכה כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.28a.7"
   }
  ],
  "chanina_dosa::כל שיראת חטאו קודמת לחכמתו, חכמתו מתקימת": [
@@ -293,81 +601,74 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.3.10"
   }
  ],
- "dosa_hurkinas::שנה של שחרית, ויין של צהרים, ושיחת הילדי": [
+ "chanina_dosa::ראו, בני: אין ערוד ממית, אלא החטא ממית.": [
   {
-   "he": "פרקי אבות ג, י",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.10"
+   "he": "ברכות לג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.33a.9"
   }
  ],
- "elazar_modai::המחלל את הקדשים, והמבזה את המועדות, והמל": [
+ "chanina_dosa::בתי, מאי אכפת לך? מי שאמר לשמן וידלוק, ה": [
   {
-   "he": "פרקי אבות ג, יא",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.11"
+   "he": "תענית כה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.25a.5"
   }
  ],
- "yishmael::הוי קל לראש, ונוח לתשחרת, והוי מקבל את כ": [
+ "chanina_dosa::אם שגורה תפלתי בפי, יודע אני שהוא מקובל;": [
   {
-   "he": "פרקי אבות ג, יב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.12"
+   "he": "ברכות לד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.34b.12"
   }
  ],
- "akiva::שחוק וקלות ראש, מרגילין לערוה. מסרת, סיג": [
+ "chanina_dosa::said::כל העולם כולו נזונין בשביל חנינא בני, וח": [
   {
-   "he": "פרקי אבות ג, יג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.13"
+   "he": "ברכות יז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17b.3"
   }
  ],
- "akiva::חביב אדם שנברא בצלם. חבה יתרה נודעת לו ש": [
+ "chanina_dosa::said::הוא דומה כעבד לפני המלך, ואני דומה כשר ל": [
   {
-   "he": "פרקי אבות ג, יד",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.14"
+   "he": "ברכות לד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.34b.28"
   }
  ],
- "akiva::הכל צפוי, והרשות נתונה, ובטוב העולם נדון": [
+ "chanina_dosa::said::משמת רבי חנינא בן דוסא, בטלו אנשי מעשה.": [
   {
-   "he": "פרקי אבות ג, טו",
+   "he": "משנה סוטה ט, טו",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.15"
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
   }
  ],
- "raba::אם אין תורה, אין דרך ארץ. אם אין דרך ארץ": [
+ "chanina_segan::הוי מתפלל בשלומה של מלכות, שאלמלא מוראה,": [
   {
-   "he": "פרקי אבות ג, יז",
+   "he": "פרקי אבות ג, ב",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.17"
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.2"
   }
  ],
- "ben_zoma::איזהו חכם, הלומד מכל אדם, שנאמר מכל מלמד": [
+ "nechunya::כל המקבל עליו על תורה, מעבירין ממנו על מ": [
   {
-   "he": "פרקי אבות ד, א",
+   "he": "פרקי אבות ג, ה",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.1"
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.5"
   }
  ],
- "ben_azai::הוי רץ למצוה קלה כבחמורה, ובורח מן העברה": [
+ "nechunya::בכניסתי אני מתפלל שלא תארע תקלה על ידי, ": [
   {
-   "he": "פרקי אבות ד, ב",
+   "he": "משנה ברכות ד, ב",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.2"
+   "url": "https://www.sefaria.org.il/Mishnah_Berakhot.4.2"
   }
  ],
- "ben_azai::אל תהי בז לכל אדם, ואל תהי מפליג לכל דבר": [
+ "nechunya::מימי לא נתכבדתי בקלון חברי, ולא עלתה על ": [
   {
-   "he": "פרקי אבות ד, ג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.3"
-  }
- ],
- "yochanan_beroka::כל המחלל שם שמים בסתר, נפרעין ממנו בגלוי": [
-  {
-   "he": "פרקי אבות ד, ד",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.4"
+   "he": "מגילה כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.28a.6"
   }
  ],
  "r_tzadok::אל תעשם עטרה להתגדל בהם, ולא קרדם לחפר ב": [
@@ -377,151 +678,11 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.4.5"
   }
  ],
- "yose_chalafta::כל המכבד את התורה, גופו מכבד על הבריות. ": [
+ "r_tzadok::said::רבי צדוק יתיב ארבעין שנין בתעניתא דלא לי": [
   {
-   "he": "פרקי אבות ד, ו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.6"
-  }
- ],
- "yishmael_ry::החושך עצמו מן הדין, פורק ממנו איבה וגזל ": [
-  {
-   "he": "פרקי אבות ד, ז",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.7"
-  }
- ],
- "yishmael_ry::אל תהי דן יחידי, שאין דן יחידי אלא אחד. ": [
-  {
-   "he": "פרקי אבות ד, ח",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.8"
-  }
- ],
- "yonatan::כל המקים את התורה מעני, סופו לקימה מעשר.": [
-  {
-   "he": "פרקי אבות ד, ט",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.9"
-  }
- ],
- "meir::הוי ממעט בעסק, ועסק בתורה. והוי שפל רוח ": [
-  {
-   "he": "פרקי אבות ד, י",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.10"
-  }
- ],
- "eliezer_yaakov2::העושה מצוה אחת, קונה לו פרקליט אחד. והעו": [
-  {
-   "he": "פרקי אבות ד, יא",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.11"
-  }
- ],
- "yochanan_sandlar::כל כנסיה שהיא לשם שמים, סופה להתקים. ושא": [
-  {
-   "he": "פרקי אבות ד, יא",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.11"
-  }
- ],
- "elazar_shamua::יהי כבוד תלמידך חביב עליך כשלך, וכבוד חב": [
-  {
-   "he": "פרקי אבות ד, יב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.12"
-  }
- ],
- "yehuda_ilai::הוי זהיר בתלמוד, ששגגת תלמוד עולה זדון.": [
-  {
-   "he": "פרקי אבות ד, יג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.13"
-  }
- ],
- "rashbi::שלשה כתרים הם, כתר תורה וכתר כהנה וכתר מ": [
-  {
-   "he": "פרקי אבות ד, יג",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.13"
-  }
- ],
- "nehorai::הוי גולה למקום תורה, ואל תאמר שהיא תבא א": [
-  {
-   "he": "פרקי אבות ד, יד",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.14"
-  }
- ],
- "r_yannai::אין בידינו לא משלות הרשעים ואף לא מיסורי": [
-  {
-   "he": "פרקי אבות ד, טו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.15"
-  }
- ],
- "matya_charash::הוי מקדים בשלום כל אדם. והוי זנב לאריות,": [
-  {
-   "he": "פרקי אבות ד, טו",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.15"
-  }
- ],
- "yaakov_korshai::העולם הזה דומה לפרוזדור בפני העולם הבא. ": [
-  {
-   "he": "פרקי אבות ד, טז",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.16"
-  }
- ],
- "yaakov_korshai::יפה שעה אחת בתשובה ומעשים טובים בעולם הז": [
-  {
-   "he": "פרקי אבות ד, יז",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.17"
-  }
- ],
- "shimon_elazar::אל תרצה את חברך בשעת כעסו, ואל תנחמנו בש": [
-  {
-   "he": "פרקי אבות ד, יח",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.18"
-  }
- ],
- "shmuel_katan::בנפל אויבך אל תשמח ובכשלו אל יגל לבך, פן": [
-  {
-   "he": "פרקי אבות ד, יט",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.19"
-  }
- ],
- "acher::הלומד ילד למה הוא דומה, לדיו כתובה על ני": [
-  {
-   "he": "פרקי אבות ד, כ",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.20"
-  }
- ],
- "rebbi::אל תסתכל בקנקן, אלא במה שיש בו. יש קנקן ": [
-  {
-   "he": "פרקי אבות ד, כ",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.20"
-  }
- ],
- "elazar_hakapar::הקנאה והתאוה והכבוד, מוציאין את האדם מן ": [
-  {
-   "he": "פרקי אבות ד, כא",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.21"
-  }
- ],
- "elazar_hakapar::הילודים למות, והמתים להחיות, והחיים לדון": [
-  {
-   "he": "פרקי אבות ד, כב",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.22"
+   "he": "גיטין נו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.56a.13"
   }
  ],
  "ben_bagbag::הפך בה והפך בה, דכלא בה. ובה תחזי, וסיב ": [
@@ -538,1614 +699,256 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.5.23"
   }
  ],
- "ryb_levi::בכל יום ויום בת קול יוצאת מהר חורב ומכרז": [
+ "abba_chilkiya::משום דאיתתא שכיחא בביתא, ויהבא ריפתא לענ": [
   {
-   "he": "פרקי אבות ו, ב",
+   "he": "תענית כג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.23b.7"
+  }
+ ],
+ "abba_chilkiya::שכיר יום הואי, ואמינא לא איפגר.": [
+  {
+   "he": "תענית כג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.23b.3"
+  }
+ ],
+ "chanan_nechba::רבונו של עולם, עשה בשביל אלו שאין מכירין": [
+  {
+   "he": "תענית כג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.23b.8"
+  }
+ ],
+ "rg_yavne::רבונו של עולם, גלוי וידוע לפניך שלא לכבו": [
+  {
+   "he": "בבא מציעא נט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59b.9"
+  }
+ ],
+ "rg_yavne::כל תלמיד שאין תוכו כברו – לא יכנס לבית ה": [
+  {
+   "he": "ברכות כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.28a.2"
+  }
+ ],
+ "rg_yavne::אני לא באתי בגבולה, היא באתה בגבולי. אין": [
+  {
+   "he": "משנה עבודה זרה ג, ד",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.6.2"
+   "url": "https://www.sefaria.org.il/Mishnah_Avodah_Zarah.3.4"
   }
  ],
- "hillel::דעלך סני לחברך לא תעביד – זו היא כל התור": [
+ "rg_yavne::said::אוי לו לדור שאתה פרנסו, שאי אתה יודע בצע": [
   {
-   "he": "שבת לא.",
+   "he": "ברכות כח.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.31a.6"
+   "url": "https://www.sefaria.org.il/Berakhot.28a.9"
   }
  ],
- "chanina_chama::הכל בידי שמים, חוץ מיראת שמים.": [
+ "rg_yavne::said::והיתה הוצאת המת קשה לקרוביו יותר ממיתתו…": [
   {
-   "he": "ברכות לג:",
+   "he": "מועד קטן כז:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.33b.23"
+   "url": "https://www.sefaria.org.il/Moed_Katan.27b.4"
   }
  ],
- "chanina_chama::הרבה למדתי מרבותי, ומחבירי יותר מרבותי, ": [
+ "eliezer::יהי כבוד חברך חביב עליך כשלך, ואל תהי נו": [
   {
-   "he": "תענית ז.",
+   "he": "פרקי אבות ב, י",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.10"
+  }
+ ],
+ "eliezer::וכל שכן ישוב היום, שמא ימות למחר, ונמצא ": [
+  {
+   "he": "שבת קנג.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.7a.12"
+   "url": "https://www.sefaria.org.il/Shabbat.153a.5"
   }
  ],
- "chanina_chama::חותמו של הקדוש ברוך הוא – אמת.": [
+ "eliezer::אם הלכה כמותי – חרוב זה יוכיח.": [
   {
-   "he": "שבת נה.",
+   "he": "בבא מציעא נט:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.55a.12"
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59b.2"
   }
  ],
- "chanina_chama::כל האומר דבר בשם אומרו – מביא גאולה לעול": [
+ "eliezer::הזהרו בכבוד חבריכם, ומנעו בניכם מן ההגיו": [
   {
-   "he": "מגילה טו.",
+   "he": "ברכות כח:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.15a.20"
+   "url": "https://www.sefaria.org.il/Berakhot.28b.7"
   }
  ],
- "shmuel::אין בין העולם הזה לימות המשיח אלא שעבוד ": [
+ "eliezer::אוי לכם, שתי זרועותיי, שהן כשתי ספרי תור": [
   {
-   "he": "ברכות לד:",
+   "he": "סנהדרין סח.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.34b.20"
+   "url": "https://www.sefaria.org.il/Sanhedrin.68a.5"
   }
  ],
- "shmuel::דינא דמלכותא דינא.": [
+ "eliezer::כל מי שיש לו פת בסלו, ואומר \"מה אוכל למח": [
   {
-   "he": "גיטין י:",
+   "he": "סוטה מח:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Gittin.10b.12"
+   "url": "https://www.sefaria.org.il/Sotah.48b.19"
   }
  ],
- "rav::לעולם יעסוק אדם בתורה ובמצוה אף על פי של": [
+ "eliezer::כל המלמד את בתו תורה – כאילו מלמדה תפלות": [
   {
-   "he": "פסחים נ:",
+   "he": "משנה סוטה ג, ד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.3.4"
+  }
+ ],
+ "eliezer::said::רבי אליעזר בן הורקנוס – בור סוד שאינו מא": [
+  {
+   "he": "פרקי אבות ב, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.8"
+  }
+ ],
+ "eliezer::said::לא אמר דבר שלא שמע מפי רבו לעולם.": [
+  {
+   "he": "סוכה כז:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.50b.5"
+   "url": "https://www.sefaria.org.il/Sukkah.27b.11"
   }
  ],
- "rav::תלמידי חכמים אין להם מנוחה, לא בעולם הזה": [
+ "eliezer::said::אבי אבי, רכב ישראל ופרשיו! הרבה מעות יש ": [
   {
-   "he": "ברכות סד.",
+   "he": "סנהדרין סח.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.64a.12"
+   "url": "https://www.sefaria.org.il/Sanhedrin.68a.10"
   }
  ],
- "rava::תכלית חכמה – תשובה ומעשים טובים.": [
+ "yehoshua::עין הרע, ויצר הרע, ושנאת הבריות, מוציאין": [
   {
-   "he": "ברכות יז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.17a.11"
+   "he": "פרקי אבות ב, יא",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.11"
   }
  ],
- "rava::בשעה שמכניסין אדם לדין אומרים לו: נשאת ו": [
-  {
-   "he": "שבת לא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.31a.11"
-  }
- ],
- "rava::היינו דאמרי אינשי: או חברותא או מיתותא.": [
-  {
-   "he": "תענית כג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.23a.17"
-  }
- ],
- "rava::קנאת סופרים תרבה חכמה.": [
-  {
-   "he": "בבא בתרא כא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.21a.11"
-  }
- ],
- "abaye::לעולם יהא אדם ערום ביראה, \"מענה רך משיב ": [
-  {
-   "he": "ברכות יז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.17a.9"
-  }
- ],
- "reish_lakish::אין אדם עובר עבירה אלא אם כן נכנס בו רוח": [
-  {
-   "he": "סוטה ג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.3a.4"
-  }
- ],
- "reish_lakish::אין דברי תורה מתקיימין אלא במי שממית עצמ": [
-  {
-   "he": "ברכות סג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.63b.14"
-  }
- ],
- "reish_lakish::כל המלמד את בן חבירו תורה – מעלה עליו הכ": [
-  {
-   "he": "סנהדרין צט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.99b.12"
-  }
- ],
- "yochanan::כל מקום שאתה מוצא גבורתו של הקדוש ברוך ה": [
-  {
-   "he": "מגילה לא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.31a.12"
-  }
- ],
- "yochanan::אין מזל לישראל.": [
-  {
-   "he": "שבת קנו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.156a.12"
-  }
- ],
- "yochanan::גדולה הכנסת אורחין כהשכמת בית המדרש.": [
-  {
-   "he": "שבת קכז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.127a.13"
-  }
- ],
- "yochanan::כל אדם שיש בו גסות הרוח – לבסוף נכשל באש": [
-  {
-   "he": "סוטה ד:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.4b.8"
-  }
- ],
- "elazar_pedat::גדול העושה צדקה יותר מכל הקרבנות, שנאמר:": [
-  {
-   "he": "סוכה מט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sukkah.49b.9"
-  }
- ],
- "elazar_pedat::גדולה תפלה יותר ממעשים טובים.": [
-  {
-   "he": "ברכות לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.32b.1"
-  }
- ],
- "elazar_pedat::בדרך שאדם רוצה לילך בה – מוליכין אותו.": [
-  {
-   "he": "מכות י:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Makkot.10b.5"
-  }
- ],
- "akiva::לעולם יהא אדם רגיל לומר: כל דעביד רחמנא ": [
-  {
-   "he": "ברכות ס:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.60b.12"
-  }
- ],
- "akiva::\"ואהבת לרעך כמוך\" – זה כלל גדול בתורה.": [
-  {
-   "he": "ירושלמי נדרים ט, ד",
-   "cat": "ירושלמי",
-   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Nedarim.9.4.3"
-  }
- ],
- "ben_azai::\"זה ספר תולדות אדם\" – זה כלל גדול מזה.": [
-  {
-   "he": "ירושלמי נדרים ט, ד",
-   "cat": "ירושלמי",
-   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Nedarim.9.4.3"
-  }
- ],
- "akiva::תלמוד גדול – שהתלמוד מביא לידי מעשה.": [
-  {
-   "he": "קידושין מ:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.40b.8"
-  }
- ],
- "tarfon::מעשה גדול.": [
-  {
-   "he": "קידושין מ:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.40b.8"
-  }
- ],
- "yehoshua::\"לא בשמים היא\".": [
+ "yehoshua::לא בשמים היא.": [
   {
    "he": "בבא מציעא נט:",
    "cat": "בבלי",
    "url": "https://www.sefaria.org.il/Bava_Metzia.59b.5"
   }
  ],
- "ulla::גדול הנהנה מיגיעו יותר מירא שמים.": [
+ "yehoshua::אי אפשר לבית המדרש בלא חידוש.": [
   {
-   "he": "ברכות ח.",
+   "he": "חגיגה ג.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.8a.21"
+   "url": "https://www.sefaria.org.il/Chagigah.3a.15"
   }
  ],
- "ulla::מיום שחרב בית המקדש אין לו להקדוש ברוך ה": [
+ "yehoshua::שלא להתאבל כל עיקר – אי אפשר, שכבר נגזרה": [
   {
-   "he": "ברכות ח.",
+   "he": "בבא בתרא ס:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.8a.18"
+   "url": "https://www.sefaria.org.il/Bava_Batra.60b.13"
   }
  ],
- "ribaz::יהי רצון שתהא מורא שמים עליכם כמורא בשר ": [
+ "yehoshua::דיינו שנכנסנו לאמה זו בשלום ויצאנו בשלום": [
   {
-   "he": "ברכות כח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.28b.10"
-  }
- ],
- "chama_chanina::מה הוא מלביש ערומים – אף אתה הלבש ערומים": [
-  {
-   "he": "סוטה יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.14a.4"
-  }
- ],
- "rebbi::אין אדם לומד תורה אלא ממקום שלבו חפץ.": [
-  {
-   "he": "עבודה זרה יט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.19a.5"
-  }
- ],
- "rebbi::יש קונה עולמו בשעה אחת, ויש קונה עולמו ב": [
-  {
-   "he": "עבודה זרה י:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.10b.15"
-  }
- ],
- "ameimar::וחכם עדיף מנביא.": [
-  {
-   "he": "בבא בתרא יב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.12a.14"
-  }
- ],
- "yitzchak_nafcha::אין הברכה מצויה אלא בדבר הסמוי מן העין.": [
-  {
-   "he": "בבא מציעא מב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.42a.4"
-  }
- ],
- "elazar_rashbi::כשם שמצוה על אדם לומר דבר הנשמע, כך מצוה": [
-  {
-   "he": "יבמות סה:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yevamot.65b.6"
-  }
- ],
- "abbahu::גדול יום הגשמים מתחיית המתים, דאילו תחיי": [
-  {
-   "he": "תענית ז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.7a.2"
-  }
- ],
- "nachman_yitzchak::למה נמשלו דברי תורה כעץ? לומר לך: מה עץ ": [
-  {
-   "he": "תענית ז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.7a.12"
-  }
- ],
- "rav::לא ניתנו המצות אלא לצרף בהן את הבריות.": [
-  {
-   "he": "בראשית רבה מד, א",
+   "he": "בראשית רבה סד, י",
    "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Bereshit_Rabbah.44.1"
+   "url": "https://www.sefaria.org.il/Bereshit_Rabbah.64.10"
   }
  ],
- "hamnuna::אין הקדוש ברוך הוא נפרע מן האדם עד שתתמל": [
+ "yehoshua::מימי לא נצחני אדם, חוץ מאשה, תינוק ותינו": [
   {
-   "he": "ערכין טו.",
+   "he": "עירובין נג:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Arakhin.15a.9"
+   "url": "https://www.sefaria.org.il/Eruvin.53b.18"
   }
  ],
- "reish_lakish::כל המספר לשון הרע מגדיל עונות עד לשמים.": [
+ "yehoshua::אוי לו לדור שאתה פרנסו, שאי אתה יודע בצע": [
   {
-   "he": "ערכין טו:",
+   "he": "ברכות כח.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Arakhin.15b.11"
+   "url": "https://www.sefaria.org.il/Berakhot.28a.9"
   }
  ],
- "chanina_chama::גדול המצווה ועושה יותר משאינו מצווה ועוש": [
+ "yehoshua::said::רבי יהושע בן חנניה – אשרי יולדתו.": [
   {
-   "he": "עבודה זרה ג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.3a.3"
-  }
- ],
- "levi_aggada::כל הפוסק מדברי תורה ועוסק בדברי שיחה מאכ": [
-  {
-   "he": "עבודה זרה ג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.3b.14"
-  }
- ],
- "reish_lakish::כל העוסק בתורה בלילה הקדוש ברוך הוא מושך": [
-  {
-   "he": "עבודה זרה ג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.3b.14"
-  }
- ],
- "reish_lakish::כל העוסק בתורה בעולם הזה הדומה ללילה — ה": [
-  {
-   "he": "עבודה זרה ג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.3b.15"
-  }
- ],
- "rav_huna::כל העוסק בתורה בלבד דומה כמי שאין לו אלו": [
-  {
-   "he": "עבודה זרה יז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.17b.6"
-  }
- ],
- "eliezer::כל המתלוצץ יסורין באין עליו.": [
-  {
-   "he": "עבודה זרה יח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.18b.13"
-  }
- ],
- "reish_lakish::כל המתלוצץ נופל בגיהנם.": [
-  {
-   "he": "עבודה זרה יח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.18b.14"
-  }
- ],
- "oshaya::כל המתייהר נופל בגיהנם.": [
-  {
-   "he": "עבודה זרה יח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.18b.15"
-  }
- ],
- "rava::לעולם ילמוד אדם תורה במקום שלבו חפץ.": [
-  {
-   "he": "עבודה זרה יט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.19a.7"
-  }
- ],
- "rava::לעולם ילמד אדם תורה, ואחר כך יהגה.": [
-  {
-   "he": "עבודה זרה יט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.19a.9"
-  }
- ],
- "reish_lakish::כל המעמיד דיין שאינו הגון — כאילו נוטע א": [
-  {
-   "he": "עבודה זרה נב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.52a.14"
-  }
- ],
- "elazar_pedat::גדול המעשה יותר מן העושה.": [
-  {
-   "he": "בבא בתרא ט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.9a.13"
-  }
- ],
- "yitzchak_nafcha::כל הנותן פרוטה לעני – מתברך בשש ברכות, ו": [
-  {
-   "he": "בבא בתרא ט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.9b.8"
-  }
- ],
- "yochanan::מיום שחרב בית המקדש, ניטלה נבואה מן הנבי": [
-  {
-   "he": "בבא בתרא יב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.12a.13"
-  }
- ],
- "rav_chisda::מיום שחרב בית המקדש לא הוגשמה רוח דרומית": [
-  {
-   "he": "בבא בתרא כה:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.25b.6"
-  }
- ],
- "rav::כל הפורש מדברי תורה – אש אוכלתו.": [
-  {
-   "he": "בבא בתרא עט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.79a.2"
-  }
- ],
- "rav::כל המתגאה בטלית של תלמיד חכם, ואינו תלמי": [
-  {
-   "he": "בבא בתרא צח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.98a.8"
-  }
- ],
- "elazar_pedat::לעולם ידבק אדם בטובים, שהרי משה שנשא בת ": [
-  {
-   "he": "בבא בתרא קט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.109b.11"
-  }
- ],
- "yochanan::אין הקדוש ברוך הוא מקפח שכר כל בריה, אפי": [
-  {
-   "he": "בבא קמא לח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.38b.4"
-  }
- ],
- "meir::בא וראה כמה גדול כח של מלאכה.": [
-  {
-   "he": "בבא קמא עט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.79b.10"
-  }
- ],
- "ribaz::בא וראה כמה גדול כבוד הבריות.": [
-  {
-   "he": "בבא קמא עט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.79b.11"
-  }
- ],
- "yitzchak_nafcha::אוי לו לצועק יותר מן הנצעק.": [
-  {
-   "he": "בבא קמא צג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.93a.4"
-  }
- ],
- "abbahu::לעולם יהא אדם מן הנרדפין, ולא מן הרודפין": [
-  {
-   "he": "בבא קמא צג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.93a.6"
-  }
- ],
- "yochanan::כל הגוזל את חבירו שוה פרוטה – כאילו נוטל": [
-  {
-   "he": "בבא קמא קיט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.119a.13"
-  }
- ],
- "yitzchak_nafcha::לעולם יהא כספו של אדם מצוי בידו.": [
-  {
-   "he": "בבא מציעא מב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.42a.3"
-  }
- ],
- "rashbi::גדול אונאת דברים מאונאת ממון, שזה נאמר ב": [
-  {
-   "he": "בבא מציעא נח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.58b.11"
-  }
- ],
- "rav::לעולם יהא אדם זהיר באונאת אשתו, שמתוך שד": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.4"
-  }
- ],
- "elazar_pedat::מיום שנחרב בית המקדש, ננעלו שערי תפילה.": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.5"
-  }
- ],
- "rav::כל ההולך בעצת אשתו נופל בגיהנם.": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.6"
-  }
- ],
- "rav_chisda::כל השערים ננעלים, חוץ משערי אונאה.": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.7"
-  }
- ],
- "rav_yehuda::לעולם יהא אדם זהיר בתבואה בתוך ביתו, שאי": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.9"
-  }
- ],
- "chelbo::לעולם יהא אדם זהיר בכבוד אשתו, שאין ברכה": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.11"
-  }
- ],
- "rav::כל המצפה על שלחן אחרים — עולם חשך בעדו.": [
-  {
-   "he": "ביצה לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Beitzah.32b.5"
-  }
- ],
- "reish_lakish::לעולם ירגיז אדם יצר טוב על יצר הרע.": [
-  {
-   "he": "ברכות ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.5a.2"
-  }
- ],
- "yitzchak_nafcha::כל הקורא קריאת שמע על מטתו, כאלו אוחז חר": [
-  {
-   "he": "ברכות ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.5a.4"
-  }
- ],
- "reish_lakish::כל העוסק בתורה — יסורין בדילין הימנו.": [
-  {
-   "he": "ברכות ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.5a.6"
-  }
- ],
- "yitzchak_nafcha::כל הרגיל לבא לבית הכנסת ולא בא יום אחד, ": [
-  {
-   "he": "ברכות ו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6b.2"
-  }
- ],
- "rav_huna::כל הקובע מקום לתפלתו — אלהי אברהם בעזרו.": [
-  {
-   "he": "ברכות ו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6b.6"
-  }
- ],
- "rav_huna::כל המתפלל אחורי בית הכנסת נקרא \"רשע\".": [
-  {
-   "he": "ברכות ו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6b.18"
-  }
- ],
- "rav_huna::לעולם יהא אדם זהיר בתפלת המנחה, שהרי אלי": [
-  {
-   "he": "ברכות ו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6b.26"
-  }
- ],
- "rav_huna::כל אדם שיש בו יראת שמים — דבריו נשמעין.": [
-  {
-   "he": "ברכות ו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6b.34"
-  }
- ],
- "reish_lakish::כל מי שיש לו בית הכנסת בעירו, ואינו נכנס": [
-  {
-   "he": "ברכות ח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.8a.5"
-  }
- ],
- "rav_chisda::לעולם יכנס אדם שני פתחים בבית הכנסת.": [
-  {
-   "he": "ברכות ח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.8a.8"
-  }
- ],
- "ulla::לעולם ידור אדם במקום רבו, שכל זמן ששמעי ": [
-  {
-   "he": "ברכות ח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.8a.22"
-  }
- ],
- "yochanan::לעולם ישתדל אדם לרוץ לקראת מלכי ישראל.": [
-  {
-   "he": "ברכות ט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.9b.17"
-  }
- ],
- "rav::כל העושה דבר עבירה ומתבייש בו — מוחלין ל": [
-  {
-   "he": "ברכות יב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.12b.9"
-  }
- ],
- "rav::כל הנותן שלום לחבירו קודם שיתפלל כאילו ע": [
-  {
-   "he": "ברכות יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.14a.11"
-  }
- ],
- "zeira::כל העושה חפציו קודם שיתפלל — כאלו בנה במ": [
-  {
-   "he": "ברכות יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.14a.15"
-  }
- ],
- "zeira::כל הלן שבעת ימים בלא חלום נקרא \"רע\".": [
-  {
-   "he": "ברכות יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.14a.18"
-  }
- ],
- "yochanan::כל המשביע עצמו מדברי תורה ולן — אין מבשר": [
-  {
-   "he": "ברכות יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.14a.19"
-  }
- ],
- "chama_chanina::כל הקורא קריאת שמע ומדקדק באותיותיה מצננ": [
-  {
-   "he": "ברכות טו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.15b.29"
-  }
- ],
- "rav_yehuda::כל הרואה המת ואינו מלוהו עובר משום \"לעג ": [
-  {
-   "he": "ברכות יח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.18a.12"
-  }
- ],
- "yitzchak_nafcha::כל המספר אחרי המת, כאלו מספר אחרי האבן.": [
-  {
-   "he": "ברכות יט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.19a.2"
-  }
- ],
- "ryb_levi::כל המספר אחר מטתן של תלמידי חכמים נופל ב": [
-  {
-   "he": "ברכות יט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.19a.5"
-  }
- ],
- "ryb_levi::כל המלמד לבנו תורה מעלה עליו הכתוב כאלו ": [
-  {
-   "he": "ברכות כא:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.21b.15"
-  }
- ],
- "rav_yehuda::כל העולה מבבל לארץ ישראל — עובר בעשה.": [
-  {
-   "he": "ברכות כד:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.24b.8"
-  }
- ],
- "rav_chisda::כל היוצא לדרך צריך להתפלל תפלת הדרך.": [
-  {
-   "he": "ברכות כט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.29b.16"
-  }
- ],
- "rashbi::אסור לאדם שימלא שחוק פיו בעולם הזה.": [
-  {
-   "he": "ברכות לא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.31a.4"
-  }
- ],
- "chiya_abba::לעולם יתפלל אדם בבית שיש בו חלונות.": [
-  {
-   "he": "ברכות לא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.31a.19"
-  }
- ],
- "elazar_pedat::מיום שברא הקדוש ברוך הוא את עולמו, לא הי": [
-  {
-   "he": "ברכות ז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.7b.1"
-  }
- ],
- "elazar_pedat::גדולה תענית יותר מן הצדקה.": [
-  {
-   "he": "ברכות לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.32b.2"
-  }
- ],
- "elazar_pedat::גדולה תפלה יותר מן הקרבנות.": [
-  {
-   "he": "ברכות לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.32b.3"
-  }
- ],
- "elazar_pedat::מיום שחרב בית המקדש נפסקה חומת ברזל בין ": [
-  {
-   "he": "ברכות לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.32b.7"
-  }
- ],
- "chanina_chama::כל המאריך בתפלתו, אין תפלתו חוזרת ריקם.": [
-  {
-   "he": "ברכות לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.32b.8"
-  }
- ],
- "yochanan::כל המאריך בתפילתו ומעיין בה — סוף בא ליד": [
-  {
-   "he": "ברכות לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.32b.9"
-  }
- ],
- "elazar_pedat::כל אדם שיש בו דעה כאילו נבנה בית המקדש ב": [
-  {
-   "he": "ברכות לג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.33a.21"
-  }
- ],
- "rav_chisda::כל המבקש רחמים על חבירו — אין צריך להזכי": [
-  {
-   "he": "ברכות לד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.34a.13"
-  }
- ],
- "yochanan::כל הנביאים כולן לא נתנבאו אלא למשיא בתו ": [
-  {
-   "he": "ברכות לד:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.34b.18"
-  }
- ],
- "shmuel::כל הנהנה מן העולם הזה בלא ברכה כאילו נהנ": [
-  {
-   "he": "ברכות לה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.35a.19"
-  }
- ],
- "rav::אסור לאדם שיאכל קודם שיתן מאכל לבהמתו.": [
-  {
-   "he": "ברכות מ.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.40a.1"
-  }
- ],
- "yochanan::כל המברך על כוס מלא — נותנין לו נחלה בלי": [
-  {
-   "he": "ברכות נא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.51a.18"
-  }
- ],
- "yochanan::אין הקדוש ברוך הוא נותן חכמה אלא למי שיש": [
-  {
-   "he": "ברכות נה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.55a.14"
-  }
- ],
- "meir::לעולם יהיו דבריו של אדם מועטין לפני הקדו": [
-  {
-   "he": "ברכות סא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.61a.2"
-  }
- ],
- "ryb_levi::כל הרוקק בהר הבית בזמן הזה, כאילו רוקק ב": [
-  {
-   "he": "ברכות סב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.62b.20"
-  }
- ],
- "elazar_hakapar::כל המשתף שם שמים בצערו — כופלין לו פרנסת": [
-  {
-   "he": "ברכות סג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.63a.20"
-  }
- ],
- "rava::לעולם ילמוד אדם תורה, ואחר כך יהגה.": [
-  {
-   "he": "ברכות סג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.63b.15"
-  }
- ],
- "chanina_chama::תלמידי חכמים מרבים שלום בעולם.": [
-  {
-   "he": "ברכות סד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.64a.13"
-  }
- ],
- "reish_lakish::כל המטה דינו של גר — כאילו מטה דינו של מ": [
-  {
-   "he": "חגיגה ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chagigah.5a.9"
-  }
- ],
- "yitzchak_nafcha::כל העובר עבירה בסתר, כאילו דוחק רגלי שכי": [
-  {
-   "he": "חגיגה טז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chagigah.16a.12"
-  }
- ],
- "elazar_pedat::תלמידי חכמים אין אור של גיהנם שולטת בהן,": [
-  {
-   "he": "חגיגה כז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chagigah.27a.7"
-  }
- ],
- "chama_chanina::גדולים צדיקים במיתתן יותר מבחייהן.": [
-  {
-   "he": "חולין ז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chullin.7b.10"
-  }
- ],
- "chanina_chama::אין אדם נוקף אצבעו מלמטה, אלא אם כן מכרי": [
-  {
-   "he": "חולין ז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chullin.7b.15"
-  }
- ],
- "reish_lakish::הרבה מקראות שראויין לשרוף כספרי מינין, ו": [
-  {
-   "he": "חולין ס:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chullin.60b.11"
-  }
- ],
- "meir::לעולם ישנה אדם לתלמידו דרך קצרה.": [
-  {
-   "he": "חולין סג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chullin.63b.10"
-  }
- ],
- "rav::כל השונה לתלמיד שאינו הגון – נופל בגיהנם": [
-  {
-   "he": "חולין קלג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chullin.133a.15"
-  }
- ],
- "shimon_pazi::אוי לי מיצרי, אוי לי מיוצרי.": [
-  {
-   "he": "עירובין יח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.18a.21"
-  }
- ],
- "reish_lakish::רשעים אפילו על פתחו של גיהנם אינם חוזרין": [
-  {
-   "he": "עירובין יט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.19a.6"
-  }
- ],
- "chanina_chama::כל המפיק מגן בשעת גאוה, סוגרין וחותמין צ": [
-  {
-   "he": "עירובין סה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.65a.5"
-  }
- ],
- "chanina_chama::כל המתפתה ביינו — יש בו מדעת קונו.": [
-  {
-   "he": "עירובין סה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.65a.18"
-  }
- ],
- "chiya::כל המתיישב ביינו — יש בו דעת שבעים זקנים": [
-  {
-   "he": "עירובין סה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.65a.19"
-  }
- ],
- "elazar_pedat::כל המגרש אשתו ראשונה – אפילו מזבח מוריד ": [
-  {
-   "he": "גיטין צ:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Gittin.90b.7"
-  }
- ],
- "nachman_yitzchak::גדולה עבירה לשמה ממצוה שלא לשמה.": [
-  {
-   "he": "הוריות י:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Horayot.10b.15"
-  }
- ],
- "yochanan::כל המונע תלמידו מלשמשו — כאילו מונע ממנו": [
-  {
-   "he": "כתובות צו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.96a.6"
-  }
- ],
- "abbahu::בא וראה כמה סמויות עיניהן של מקבלי שוחד.": [
-  {
-   "he": "כתובות קה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.105a.15"
-  }
- ],
- "elazar_pedat::כל הדר בארץ ישראל שרוי בלא עון.": [
-  {
-   "he": "כתובות קיא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.111a.8"
-  }
- ],
- "rav_yehuda::כל הדר בבבל כאילו דר בארץ ישראל.": [
-  {
-   "he": "כתובות קיא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.111a.15"
-  }
- ],
- "yochanan::כל המהלך ארבע אמות בארץ ישראל מובטח לו ש": [
-  {
-   "he": "כתובות קיא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.111a.20"
-  }
- ],
- "ryb_levi::כל המלמד את בן בנו תורה מעלה עליו הכתוב ": [
-  {
-   "he": "קידושין ל.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.30a.7"
-  }
- ],
- "ryb_levi::אסור לאדם שיהלך ארבע אמות בקומה זקופה.": [
-  {
-   "he": "קידושין לא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.31a.3"
-  }
- ],
- "elazar_pedat::כל תלמיד חכם שאין עומד מפני רבו נקרא רשע": [
-  {
-   "he": "קידושין לג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.33b.3"
-  }
- ],
- "rbbh::כל הנושא אשה שאינה הוגנת לו, מעלה עליו ה": [
-  {
-   "he": "קידושין ע.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.70a.7"
-  }
- ],
- "rebbi::הרבה תורה למדתי מרבותי, ומחבירי יותר מהם": [
-  {
-   "he": "מכות י.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Makkot.10a.21"
-  }
- ],
- "raba::כל המבזה את המועדים כאילו עובד עבודה זרה": [
-  {
-   "he": "מכות כג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Makkot.23a.4"
-  }
- ],
- "raba::כל המספר לשון הרע, וכן המקבל לשון הרע, ו": [
-  {
-   "he": "מכות כג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Makkot.23a.5"
-  }
- ],
- "reish_lakish::אין הקדוש ברוך הוא מכה את ישראל אלא אם כ": [
-  {
-   "he": "מגילה יג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.13b.13"
-  }
- ],
- "abba_kahana::גדולה הסרת טבעת יותר מארבעים ושמונה נביא": [
-  {
-   "he": "מגילה יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.14a.3"
-  }
- ],
- "chanina_chama::אל תהי קללת הדיוט קלה בעיניך, שהרי אבימל": [
-  {
-   "he": "מגילה טו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.15a.18"
-  }
- ],
- "chanina_chama::בא וראה שלא כמדת הקדוש ברוך הוא מדת בשר ": [
-  {
-   "he": "מגילה טו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.15a.19"
-  }
- ],
- "rav_yosef::גדול תלמוד תורה יותר מהצלת נפשות, דמעיקר": [
-  {
-   "he": "מגילה טז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.16b.18"
-  }
- ],
- "elazar_pedat::אין אדם חשוב רשאי ליפול על פניו אלא אם כ": [
-  {
-   "he": "מגילה כב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.22b.15"
-  }
- ],
- "rava::כל המעביר על מדותיו — מעבירין ממנו כל פש": [
-  {
-   "he": "מגילה כח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.28a.14"
-  }
- ],
- "yochanan::אסור לאדם להסתכל בצלם דמות אדם רשע.": [
-  {
-   "he": "מגילה כח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.28a.15"
-  }
- ],
- "yochanan::כל האוחז ספר תורה ערום, נקבר ערום.": [
-  {
-   "he": "מגילה לב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.32a.14"
+   "he": "פרקי אבות ב, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.8"
   }
  ],
- "r_yannai::לעולם תהא אימת מלכות עליך.": [
+ "yehoshua::said::משמת רבי יהושע, פסקה טובה מן העולם.": [
   {
-   "he": "מנחות צח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Menachot.98a.11"
-  }
- ],
- "reish_lakish::כל המשכח דבר אחד מתלמודו עובר בלאו.": [
-  {
-   "he": "מנחות צט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Menachot.99b.3"
-  }
- ],
- "rava::כל העוסק בתורה אינו צריך לא עולה (ולא חט": [
-  {
-   "he": "מנחות קי.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Menachot.110a.12"
-  }
- ],
- "ryb_levi::כל השם אורחותיו — זוכה ורואה בישועתו של ": [
-  {
-   "he": "מועד קטן ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Moed_Katan.5a.23"
-  }
- ],
- "rava::כל העוסק בתורה מבפנים, תורתו מכרזת עליו ": [
-  {
-   "he": "מועד קטן טז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Moed_Katan.16b.7"
-  }
- ],
- "levi_aggada::כל היוצא מבית הכנסת לבית המדרש, ומבית המ": [
-  {
-   "he": "מועד קטן כט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Moed_Katan.29a.5"
-  }
- ],
- "rabba_bar_huna::כל הכועס, אפילו שכינה אינה חשובה כנגדו.": [
-  {
-   "he": "נדרים כב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.22b.2"
-  }
- ],
- "eliezer::גדולה תורה, שאילמלא תורה לא נתקיימו שמים": [
-  {
-   "he": "נדרים לב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.32a.7"
-  }
- ],
- "yitzchak_nafcha::כל המתמים עצמו — הקדוש ברוך הוא מתמים עמ": [
-  {
-   "he": "נדרים לב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.32a.10"
-  }
- ],
- "chiya_abba::גדול נס שנעשה לחולה יותר מן הנס שנעשה לח": [
-  {
-   "he": "נדרים מא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.41a.6"
-  }
- ],
- "natan::כל הנודר — כאילו בנה במה, והמקיימו — כאי": [
-  {
-   "he": "נדרים נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.59a.7"
-  }
- ],
- "yochanan::כל המשתמש בכתרה של תורה נעקר מן העולם.": [
-  {
-   "he": "נדרים סב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.62a.5"
-  }
- ],
- "ryb_levi::כל אדם שאין לו בנים — חשוב כמת.": [
-  {
-   "he": "נדרים סד:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.64b.6"
-  }
- ],
- "ami::כל המביא עצמו לידי הרהור — אין מכניסין א": [
-  {
-   "he": "נדה יג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Niddah.13b.3"
-  }
- ],
- "yitzchak_nafcha::כל הנהנה מסעודת הרשות לסוף גולה.": [
-  {
-   "he": "פסחים מט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.49a.18"
-  }
- ],
- "yochanan::כל המטיל מלאי לכיס תלמידי חכמים זוכה ויו": [
-  {
-   "he": "פסחים נג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.53b.9"
-  }
- ],
- "yochanan::אוי לה לרבנות שמקברת את בעליה.": [
-  {
-   "he": "פסחים פז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.87b.9"
-  }
- ],
- "yochanan::גדול קבוץ גליות כיום שנבראו בו שמים וארץ": [
-  {
-   "he": "פסחים פח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.88a.5"
-  }
- ],
- "yochanan::גדולה תשובה שמקרעת גזר דינו של אדם.": [
-  {
-   "he": "ראש השנה יז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Rosh_Hashanah.17b.8"
-  }
- ],
- "elazar_pedat::אין אדם עולה לגדולה אלא אם כן מוחלין לו ": [
-  {
-   "he": "סנהדרין יד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.14a.10"
-  }
- ],
- "simlai::הרבה טענות היה לו לנחש לטעון, ולא טען.": [
-  {
-   "he": "סנהדרין כט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.29a.32"
-  }
- ],
- "ryb_levi::כל הזובח את יצרו ומתודה עליו, מעלה עליו ": [
-  {
-   "he": "סנהדרין מג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.43b.1"
-  }
- ],
- "elazar_pedat::לעולם יקדים אדם תפלה לצרה, שאילמלא לא הק": [
-  {
-   "he": "סנהדרין מד:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.44b.7"
-  }
- ],
- "zeira::כל הישן בבית המדרש תורתו נעשית לו קרעים ": [
-  {
-   "he": "סנהדרין עא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.71a.3"
-  }
- ],
- "rav_sheshet::כל המלמד תורה בעולם הזה, זוכה ומלמדה לעו": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.4"
-  }
- ],
- "elazar_pedat::גדולה דעה, שניתנה בין שתי אותיות.": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.7"
-  }
- ],
- "elazar_pedat::גדול מקדש שניתן בין שתי אותיות.": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.8"
-  }
- ],
- "elazar_pedat::כל אדם שיש בו דעה, לסוף מתעשר.": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.11"
-  }
- ],
- "elazar_pedat::כל הנותן פיתו למי שאין בו דעה, יסורין בא": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.13"
-  }
- ],
- "elazar_pedat::כל אדם שאין בו דעה, לסוף גולה.": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.14"
-  }
- ],
- "elazar_pedat::כל המשייר פתיתים על שלחנו כאילו עובד עבו": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.18"
-  }
- ],
- "elazar_pedat::כל המחליף בדיבורו כאילו עובד עבודה זרה.": [
-  {
-   "he": "סנהדרין צב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.92a.19"
-  }
- ],
- "abbahu::כל המעשה את חבירו לדבר מצוה, מעלה עליו ה": [
-  {
-   "he": "סנהדרין צט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.99b.13"
-  }
- ],
- "rav_chisda::כל החולק על רבו כחולק על השכינה.": [
-  {
-   "he": "סנהדרין קי.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.110a.9"
-  }
- ],
- "chama_chanina::כל העושה מריבה עם רבו כעושה עם שכינה.": [
-  {
-   "he": "סנהדרין קי.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.110a.9"
-  }
- ],
- "abbahu::כל המהרהר אחר רבו כאילו מהרהר אחר שכינה.": [
-  {
-   "he": "סנהדרין קי.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.110a.10"
-  }
- ],
- "reish_lakish::כל הזהיר בציצית זוכה ומשמשין לו שני אלפי": [
-  {
-   "he": "שבת לב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.32b.6"
-  }
- ],
- "rav_chisda::כל המנבל את פיו — מעמיקין לו גיהנם.": [
-  {
-   "he": "שבת לג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.33a.9"
-  }
- ],
- "rav_papa::בא וראה כמה מחבבין זה את זה.": [
-  {
-   "he": "שבת נא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.51a.6"
-  }
- ],
- "rav_yosef::בא וראה כמה גדול אדם זה שנעשה לו נס כזה!": [
-  {
-   "he": "שבת נג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.53b.18"
-  }
- ],
- "rav_yehuda::בא וראה כמה קשים מזונותיו של אדם, שנשתנו": [
-  {
-   "he": "שבת נג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.53b.19"
-  }
- ],
- "reish_lakish::גדול המלוה יותר מן העושה צדקה.": [
-  {
-   "he": "שבת סג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.63a.26"
-  }
- ],
- "reish_lakish::כל המגדל כלב רע בתוך ביתו מונע חסד מתוך ": [
-  {
-   "he": "שבת סג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.63a.28"
-  }
- ],
- "ami::כל האוכל מעפרה של בבל — כאילו אוכל מבשר ": [
-  {
-   "he": "שבת קיג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.113b.3"
-  }
- ],
- "bar_kappara::כל המקיים שלש סעודות בשבת ניצול משלש פור": [
-  {
-   "he": "שבת קיח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.118a.7"
-  }
- ],
- "reish_lakish::כל העונה \"אמן\" בכל כחו פותחין לו שערי גן": [
-  {
-   "he": "שבת קיט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.119b.5"
-  }
- ],
- "rav_yosef::לעולם ילמד אדם מדעת קונו, שהרי הקדוש ברו": [
-  {
-   "he": "סוטה ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.5a.9"
-  }
- ],
- "ryb_levi::בא וראה כמה גדולים נמוכי הרוח לפני הקדוש": [
-  {
-   "he": "סוטה ה:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.5b.2"
-  }
- ],
- "ryb_levi::כל השם אורחותיו בעולם הזה — זוכה ורואה ב": [
-  {
-   "he": "סוטה ה:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.5b.3"
-  }
- ],
- "chama_chanina::כל העושה דבר ולא גמרו, ובא אחר וגמרו — מ": [
-  {
-   "he": "סוטה יג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.13b.6"
-  }
- ],
- "ryb_levi::כל הנהנה מצרי העין עובר בלאו.": [
-  {
-   "he": "סוטה לח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.38b.12"
-  }
- ],
- "yitzchak_nafcha::לעולם תהא אימת צבור עליך, שהרי כהנים פני": [
-  {
-   "he": "סוטה מ.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.40a.13"
-  }
- ],
- "abaye::אוי לרשע אוי לשכינו, טוב לצדיק טוב לשכינ": [
-  {
-   "he": "סוכה נו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sukkah.56b.8"
-  }
- ],
- "rav_ashi::כל תלמיד חכם שאינו קשה כברזל — אינו תלמי": [
-  {
-   "he": "תענית ד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.4a.2"
-  }
- ],
- "rav_yehuda::גדול יום הגשמים כיום שניתנה בו תורה.": [
-  {
-   "he": "תענית ז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.7a.3"
-  }
- ],
- "hamnuna::כל אדם שיש לו עזות פנים — סוף נכשל בעביר": [
-  {
-   "he": "תענית ז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.7b.8"
-  }
- ],
- "ami::בא וראה כמה גדולים בעלי אמנה, מניין — מח": [
-  {
-   "he": "תענית ח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.8a.15"
-  }
- ],
- "ryb_levi::כל השמח ביסורין שבאין עליו — מביא ישועה ": [
-  {
-   "he": "תענית ח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.8a.17"
-  }
- ],
- "yitzchak_nafcha::גדול יום הגשמים, שאפילו פרוטה שבכיס מתבר": [
-  {
-   "he": "תענית ח:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.8b.12"
-  }
- ],
- "ryb_levi::כל העולם כולו מתמצית גן עדן הוא שותה.": [
-  {
-   "he": "תענית י.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.10a.8"
-  }
- ],
- "shmuel::כל היושב בתענית נקרא חוטא.": [
-  {
-   "he": "תענית יא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.11a.14"
-  }
- ],
- "abaye::כל המקיים דברי חכמים נקרא קדוש.": [
-  {
-   "he": "יבמות כ.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yevamot.20a.15"
-  }
- ],
- "rava::בא וראה כמה טובה אשה טובה, וכמה רעה אשה ": [
-  {
-   "he": "יבמות סג:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yevamot.63b.6"
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
   }
  ],
- "ryb_levi::כל החושד בכשרים לוקה בגופו.": [
+ "yose_kohen::יהי ממון חברך חביב עליך כשלך, והתקן עצמך": [
   {
-   "he": "יומא יט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.19b.2"
+   "he": "פרקי אבות ב, יב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.12"
   }
  ],
- "rava::כל תלמיד חכם שאין תוכו כברו — אינו תלמיד": [
+ "yose_kohen::said::רבי יוסי הכהן – חסיד.": [
   {
-   "he": "יומא עב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.72b.9"
+   "he": "פרקי אבות ב, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.8"
   }
  ],
- "levi_aggada::גדולה תשובה שמגעת עד כסא הכבוד.": [
+ "shimon_netanel::הוי זהיר בקריאת שמע ובתפלה. וכשאתה מתפלל": [
   {
-   "he": "יומא פו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.86a.16"
+   "he": "פרקי אבות ב, יג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.13"
   }
  ],
- "reish_lakish::גדולה תשובה שזדונות נעשות לו כשגגות.": [
+ "shimon_netanel::said::רבי שמעון בן נתנאל – ירא חטא.": [
   {
-   "he": "יומא פו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.86b.3"
+   "he": "פרקי אבות ב, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.8"
   }
  ],
- "yitzchak_nafcha::כל המקניט את חבירו, אפילו בדברים — צריך ": [
+ "elazar_arach::הוי שקוד ללמד תורה, ודע מה שתשיב לאפיקור": [
   {
-   "he": "יומא פז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.87a.11"
+   "he": "פרקי אבות ב, יד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.14"
   }
  ],
- "yose_chanina::כל המבקש מטו מחבירו אל יבקש ממנו יותר מש": [
+ "elazar_arach::לב טוב… לב רע.": [
   {
-   "he": "יומא פז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.87a.13"
+   "he": "פרקי אבות ב, ט",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.9"
   }
  ],
- "abaye::הרבה עשו כרבי ישמעאל ועלתה בידן, כרבי שמ": [
+ "elazar_arach::said::אשריך אברהם אבינו שאלעזר בן ערך יצא מחלצ": [
   {
-   "he": "ברכות לה:",
+   "he": "חגיגה יד:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.35b.8"
+   "url": "https://www.sefaria.org.il/Chagigah.14b.4"
   }
  ],
- "abaye::כל התורה נמי מפני דרכי שלום היא, דכתיב: ": [
+ "elazar_arach::said::ורבי אלעזר בן ערך – מעין המתגבר.": [
   {
-   "he": "גיטין נט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Gittin.59b.11"
+   "he": "פרקי אבות ב, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.8"
   }
  ],
- "abaye::גמירי: אין עני אלא בדעה.": [
+ "raba::אם אין תורה, אין דרך ארץ. אם אין דרך ארץ": [
   {
-   "he": "נדרים מא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.41a.2"
+   "he": "פרקי אבות ג, יז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.17"
   }
  ],
  "raba::כל שחכמתו מרבה ממעשיו, למה הוא דומה? לאי": [
@@ -2153,6 +956,20 @@
    "he": "פרקי אבות ג, יז",
    "cat": "משנה",
    "url": "https://www.sefaria.org.il/Pirkei_Avot.3.17"
+  }
+ ],
+ "raba::הרי אני כבן שבעים שנה.": [
+  {
+   "he": "משנה ברכות א, ה",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Berakhot.1.5"
+  }
+ ],
+ "raba::לא יאמר אדם \"אי אפשי ללבוש שעטנז, אי אפש": [
+  {
+   "he": "ספרא, קדושים פרק ט, יב",
+   "cat": "מדרש הלכה",
+   "url": "https://www.sefaria.org.il/Sifra,_Kedoshim,_Chapter_9.12"
   }
  ],
  "raba::עקיבא, מה לך אצל אגדה? כלך אצל נגעים ואה": [
@@ -2190,151 +1007,95 @@
    "url": "https://www.sefaria.org.il/Bereshit_Rabbah.32.3"
   }
  ],
- "elazar_pedat::כל אדם שאין לו אשה אינו אדם, שנאמר: \"זכר": [
+ "raba::תמיהני אם יש בדור הזה שיודע להוכיח.": [
   {
-   "he": "יבמות סב:",
+   "he": "ערכין טז:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yevamot.62b.13"
+   "url": "https://www.sefaria.org.il/Arakhin.16b.6"
   }
  ],
- "elazar_pedat::יהי רצון מלפניך ה' אלהינו, שתשכן בפורינו": [
+ "raba::said::אין דור יתום שרבי אלעזר בן עזריה שרוי בת": [
   {
-   "he": "ברכות טז:",
+   "he": "חגיגה ג:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.16b.18"
+   "url": "https://www.sefaria.org.il/Chagigah.3b.5"
   }
  ],
- "elazar_pedat::גדול המעשה יותר מן העושה, שנאמר: \"והיה מ": [
+ "raba::said::משמת רבי אלעזר בן עזריה, פסק העשר מן החכ": [
   {
-   "he": "בבא בתרא ט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.9a.13"
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
   }
  ],
- "elazar_pedat::בואו ונחזיק טובה לרמאין, שאלמלא הן היינו": [
+ "dosa_hurkinas::שנה של שחרית, ויין של צהרים, ושיחת הילדי": [
   {
-   "he": "כתובות סח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.68a.1"
+   "he": "פרקי אבות ג, י",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.10"
   }
  ],
- "elazar_pedat::כיון שנצטרך אדם לבריות, פניו משתנות ככרו": [
+ "nachum_gamzu::גם זו לטובה.": [
   {
-   "he": "ברכות ו:",
+   "he": "תענית כא.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6b.23"
+   "url": "https://www.sefaria.org.il/Taanit.21a.11"
   }
  ],
- "elazar_pedat::אמרה יונה לפני הקדוש ברוך הוא: רבונו של ": [
+ "nachum_gamzu::אוי לי אם לא ראיתוני בכך.": [
   {
-   "he": "סנהדרין קח:",
+   "he": "תענית כא.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.108b.17"
+   "url": "https://www.sefaria.org.il/Taanit.21a.10"
   }
  ],
- "chanina_teradyon::אילמלי אני נשרפתי לבדי, היה הדבר קשה לי.": [
+ "shmuel_katan::בנפל אויבך אל תשמח ובכשלו אל יגל לבך, פן": [
   {
-   "he": "עבודה זרה יח.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Avodah_Zarah.18a.10"
+   "he": "פרקי אבות ד, יט",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.19"
   }
  ],
- "rebbi::כל העוסק בתורה מותר לאכול בשר בהמה ועוף,": [
+ "shmuel_katan::שמעון וישמעאל לחרבא, וחברוהי לקטלא, ושאר": [
   {
-   "he": "פסחים מט:",
+   "he": "סנהדרין יא.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.49b.3"
+   "url": "https://www.sefaria.org.il/Sanhedrin.11a.8"
   }
  ],
- "rebbi::רבונו של עולם, גלוי וידוע לפניך שיגעתי ב": [
+ "shmuel_katan::said::הי חסיד, הי עניו, תלמידו של הלל.": [
   {
-   "he": "כתובות קד.",
+   "he": "סנהדרין יא.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.104a.6"
+   "url": "https://www.sefaria.org.il/Sanhedrin.11a.8"
   }
  ],
- "yehoshua_perachya::בתחלה, כל האומר לי \"עלה\" – כופתו ונותנו ": [
+ "tarfon::היום קצר והמלאכה מרבה, והפועלים עצלים, ו": [
   {
-   "he": "מנחות קט:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Menachot.109b.18"
+   "he": "פרקי אבות ב, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.15"
   }
  ],
- "rav_ashi::חשב אדם לעשות מצוה ונאנס ולא עשאה, מעלה ": [
+ "tarfon::לא עליך המלאכה לגמר, ולא אתה בן חורין לב": [
   {
-   "he": "ברכות ו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.6a.12"
+   "he": "פרקי אבות ב, טז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.16"
   }
  ],
- "rava::לא מחוו ליה לאינש אלא מהרהורי דליביה... ": [
+ "tarfon::מעשה גדול.": [
   {
-   "he": "ברכות נה:",
+   "he": "קידושין מ:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.55b.21"
+   "url": "https://www.sefaria.org.il/Kiddushin.40b.8"
   }
  ],
- "rava::מאי חזית דדמא דידך סומק טפי? דילמא דמא ד": [
+ "tarfon::תמיהני אני אם יש בדור הזה שמקבל תוכחה. א": [
   {
-   "he": "פסחים כה:",
+   "he": "ערכין טז:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.25b.4"
-  }
- ],
- "rava::כל המעביר על מדותיו, מעבירין לו על כל פש": [
-  {
-   "he": "ראש השנה יז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Rosh_Hashanah.17a.14"
-  }
- ],
- "rava::פרצה קוראה לגנב.": [
-  {
-   "he": "סוכה כו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sukkah.26a.6"
-  }
- ],
- "rava::בתחלה קראו \"הלך\", ולבסוף קראו \"אורח\", ול": [
-  {
-   "he": "סוכה נב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sukkah.52b.5"
-  }
- ],
- "rava::אוקירו לנשייכו, כי היכי דתתעתרו.": [
-  {
-   "he": "בבא מציעא נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.11"
-  }
- ],
- "rava::אין אדם נתפס בשעת צערו.": [
-  {
-   "he": "בבא בתרא טז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Batra.16b.3"
-  }
- ],
- "rabba::במקום גילה, שם תהא רעדה.": [
-  {
-   "he": "ברכות ל:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.30b.20"
-  }
- ],
- "rabba::חזקה: אין אדם מעיז פניו בפני בעל חובו.": [
-  {
-   "he": "בבא קמא קז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.107a.2"
-  }
- ],
- "rabba::אני יחיד בנגעים, אני יחיד באהלות.": [
-  {
-   "he": "בבא מציעא פו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.86a.7"
+   "url": "https://www.sefaria.org.il/Arakhin.16b.6"
   }
  ],
  "tarfon::אקפח את בני, שזו הלכה מקופחת, ששמע השומע": [
@@ -2351,284 +1112,109 @@
    "url": "https://www.sefaria.org.il/Bereshit_Rabbah.91.9"
   }
  ],
- "yehuda_ilai::כל שאינו מלמד את בנו אומנות, כאילו מלמדו": [
+ "chalafta::עשרה שיושבין ועוסקין בתורה, שכינה שרויה ": [
   {
-   "he": "קידושין כט.",
+   "he": "פרקי אבות ג, ו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.6"
+  }
+ ],
+ "yishmael::הוי קל לראש, ונוח לתשחרת, והוי מקבל את כ": [
+  {
+   "he": "פרקי אבות ג, יב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.12"
+  }
+ ],
+ "yishmael::\"ואספת דגנך\" – הנהג בהם מנהג דרך ארץ.": [
+  {
+   "he": "ברכות לה:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.29a.10"
+   "url": "https://www.sefaria.org.il/Berakhot.35b.6"
   }
  ],
- "ryb_levi::לעולם אל יוציא אדם דבר מגונה מפיו, שהרי ": [
+ "yishmael::אשריך בן דמא, שגופך טהור ויצתה נשמתך בטה": [
   {
-   "he": "פסחים ג.",
+   "he": "עבודה זרה כז:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.3a.10"
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.27b.7"
   }
  ],
- "ryb_levi::\"אל תתן את פיך לחטיא את בשרך\" – באלו שפו": [
+ "yishmael::דברה תורה כלשון בני אדם.": [
   {
-   "he": "ויקרא רבה טז, ה",
-   "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Vayikra_Rabbah.16.5"
+   "he": "ספרי במדבר קיב, ב",
+   "cat": "מדרש הלכה",
+   "url": "https://www.sefaria.org.il/Sifrei_Bamidbar.112.2"
   }
  ],
- "ryb_levi::\"בורא ניב שפתים\" – אם הניבו שפתיו של אדם": [
+ "akiva::חביב אדם שנברא בצלם. חבה יתרה נודעת לו ש": [
   {
-   "he": "ויקרא רבה טז, ט",
-   "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Vayikra_Rabbah.16.9"
+   "he": "פרקי אבות ג, יד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.14"
   }
  ],
- "ryb_levi::לעולם ישכים אדם לבית הכנסת, כדי שיזכה וי": [
+ "akiva::הכל צפוי, והרשות נתונה, ובטוב העולם נדון": [
   {
-   "he": "ברכות מז:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.47b.18"
+   "he": "פרקי אבות ג, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.15"
   }
  ],
- "ryb_levi::המהלך בדרך ואין עמו לויה, יעסוק בתורה, ש": [
+ "akiva::\"ואהבת לרעך כמוך\" – זה כלל גדול בתורה.": [
   {
-   "he": "עירובין נד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.54a.6"
+   "he": "ספרא, קדושים פרק ד, יב",
+   "cat": "מדרש הלכה",
+   "url": "https://www.sefaria.org.il/Sifra,_Kedoshim,_Chapter_4.12"
   }
  ],
- "ryb_levi::\"עומדות היו רגלינו בשעריך ירושלם\" – מי ג": [
+ "akiva::מה רך פסל את הקשה – דברי תורה שקשה כברזל": [
   {
-   "he": "מכות י.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Makkot.10a.22"
-  }
- ],
- "ryb_levi::ארץ ארץ, הכניסי פירותייך! למי את מוציאה ": [
-  {
-   "he": "כתובות קיב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Ketubot.112a.4"
-  }
- ],
- "yochanan::לבן של ראשונים כפתחו של אולם, ושל אחרוני": [
-  {
-   "he": "עירובין נג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Eruvin.53a.17"
-  }
- ],
- "yochanan::\"כי שפתי כהן ישמרו דעת ותורה יבקשו מפיהו": [
-  {
-   "he": "חגיגה טו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chagigah.15b.6"
-  }
- ],
- "yochanan::כל הקורא בלא נעימה ושונה בלא זמרה, עליו ": [
-  {
-   "he": "מגילה לב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.32a.12"
-  }
- ],
- "yochanan::כל האומר דבר חכמה, אפילו באומות העולם, נ": [
-  {
-   "he": "מגילה טז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.16a.13"
-  }
- ],
- "yochanan::מפני מה זכה עמרי למלכות? מפני שהוסיף כרך": [
-  {
-   "he": "סנהדרין קב:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.102b.8"
-  }
- ],
- "yochanan::אמר הקדוש ברוך הוא: לא אבוא בירושלים של ": [
-  {
-   "he": "תענית ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Taanit.5a.11"
-  }
- ],
- "yochanan::כל תלמיד חכם שנמצא רבב על בגדו, חייב מית": [
-  {
-   "he": "שבת קיד.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.114a.3"
-  }
- ],
- "yochanan::ולואי שיתפלל אדם כל היום כולו.": [
-  {
-   "he": "ברכות כא.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.21a.13"
-  }
- ],
- "yochanan::כל שאינו אומר דבר בשם אומרו, עליו הכתוב ": [
-  {
-   "he": "מדרש תנחומא כב, א",
-   "cat": "תנחומא",
-   "url": "https://www.sefaria.org.il/Midrash_Tanchuma.22.1"
-  }
- ],
- "yochanan::כל אדם שמתה אשתו ראשונה, כאילו חרב בית ה": [
-  {
-   "he": "סנהדרין כב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.22a.18"
-  }
- ],
- "yochanan::שלשה הקדוש ברוך הוא מכריז עליהן בכל יום:": [
-  {
-   "he": "פסחים קיג.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.113a.13"
-  }
- ],
- "yochanan::אני אין לי אלא משנה.": [
-  {
-   "he": "ירושלמי תרומות ב, א",
-   "cat": "ירושלמי",
-   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Terumot.2.1.19"
-  }
- ],
- "yose_chalafta::מעולם לא ירדה שכינה למטה, ולא עלו משה וא": [
-  {
-   "he": "סוכה ה.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sukkah.5a.1"
-  }
- ],
- "yitzchak_nafcha::אמשול לכם משל: לאדם שיש לו שתי נשים, אחת": [
-  {
-   "he": "בבא קמא ס:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.60b.12"
-  }
- ],
- "yitzchak_nafcha::לעולם ישליש אדם את מעותיו: שליש בקרקע, ו": [
-  {
-   "he": "בבא מציעא מב.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.42a.3"
-  }
- ],
- "yitzchak_nafcha::מה חמור זה, כיון שאין לו מאכל באבוסו מיד": [
-  {
-   "he": "תמורה טז.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Temurah.16a.10"
-  }
- ],
- "yitzchak_nafcha::לשעבר היתה התורה כלל, והיו מבקשין לשמוע ": [
-  {
-   "he": "שיר השירים רבה ב, ה, א",
-   "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Shir_HaShirim_Rabbah.2.5.1"
-  }
- ],
- "yitzchak_nafcha::לא דייך מה שאסרה לך התורה, אלא שאתה מבקש": [
-  {
-   "he": "ירושלמי נדרים ט, א",
-   "cat": "ירושלמי",
-   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Nedarim.9.1.5"
-  }
- ],
- "yitzchak_nafcha::\"אל תתן ה' מאויי רשע זממו אל תפק\" – אמר ": [
-  {
-   "he": "מגילה ו.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.6a.19"
-  }
- ],
- "yitzchak_nafcha::אמר הקדוש ברוך הוא: עלי לשלם את הבערה שה": [
-  {
-   "he": "בבא קמא ס:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Kamma.60b.13"
-  }
- ],
- "yitzchak_nafcha::מלכות נכנסת ומלכות יוצאת, וישראל עומד לע": [
-  {
-   "he": "קהלת רבה א, ד, ה",
-   "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Kohelet_Rabbah.1.4.5"
-  }
- ],
- "meir::יש לך חברים, מקצתן מוכיחין אותך ומקצתן מ": [
-  {
-   "he": "אבות דרבי נתן כט, א",
+   "he": "אבות דרבי נתן ו, ב",
    "cat": "אבות דרבי נתן",
-   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.29.1"
+   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.6.2"
   }
  ],
- "meir::כשאדם בא לעולם ידיו קפוצות, כלומר: כל הע": [
-  {
-   "he": "קהלת רבה ה, יד, א",
-   "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Kohelet_Rabbah.5.14.1"
-  }
- ],
- "meir::מנין שאפילו נכרי ועוסק בתורה שהוא ככהן ג": [
-  {
-   "he": "סנהדרין נט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.59a.4"
-  }
- ],
- "meir::הלומד תורה ואינו מלמדה – זהו \"דבר ה' בזה": [
-  {
-   "he": "סנהדרין צט.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.99a.20"
-  }
- ],
- "meir::כל המשיא בתו לעם הארץ, כאילו כופתה ומניח": [
+ "akiva::כשהייתי עם הארץ, אמרתי: מי יתן לי תלמיד ": [
   {
    "he": "פסחים מט:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.49b.8"
+   "url": "https://www.sefaria.org.il/Pesachim.49b.7"
   }
  ],
- "meir::לעולם ילמד אדם את בנו אומנות נקיה וקלה, ": [
+ "akiva::שלי ושלכם – שלה הוא.": [
   {
-   "he": "קידושין פב.",
+   "he": "כתובות סג.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Kiddushin.82a.6"
+   "url": "https://www.sefaria.org.il/Ketubot.63a.1"
   }
  ],
- "meir::ללמדך שאין ארץ ישראל חסרה כלום, שנאמר: \"": [
+ "akiva::תלמוד גדול – שהתלמוד מביא לידי מעשה.": [
   {
-   "he": "ברכות לו:",
+   "he": "קידושין מ:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.36b.15"
+   "url": "https://www.sefaria.org.il/Kiddushin.40b.8"
   }
  ],
- "meir::גמור בכל לבבך ובכל נפשך לדעת את דרכי ולש": [
+ "akiva::לעולם יהא אדם רגיל לומר: כל דעביד רחמנא ": [
   {
-   "he": "ברכות יז.",
+   "he": "ברכות ס:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.17a.7"
+   "url": "https://www.sefaria.org.il/Berakhot.60b.12"
   }
  ],
- "meir::אל יסרהב אדם בחבירו לסעוד אצלו ויודע בו ": [
+ "akiva::ומה במקום חיותנו אנו מתיראין, במקום מיתת": [
   {
-   "he": "חולין צד.",
+   "he": "ברכות סא:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Chullin.94a.10"
+   "url": "https://www.sefaria.org.il/Berakhot.61b.7"
   }
  ],
- "meir::אדם עובר עבירה בסתר, והקדוש ברוך הוא מכר": [
+ "akiva::כל ימי הייתי מצטער על פסוק זה \"בכל נפשך\"": [
   {
-   "he": "סוטה ג.",
+   "he": "ברכות סא:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.3a.3"
-  }
- ],
- "meir::גדולה תשובה, שבשביל יחיד שעשה תשובה מוחל": [
-  {
-   "he": "יומא פו:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Yoma.86b.7"
+   "url": "https://www.sefaria.org.il/Berakhot.61b.9"
   }
  ],
  "akiva::הכל נתון בערבון, ומצודה פרוסה על כל החיי": [
@@ -2638,11 +1224,11 @@
    "url": "https://www.sefaria.org.il/Pirkei_Avot.3.16"
   }
  ],
- "akiva::החנות פתוחה, והחנוני מקיף, והפנקס פתוח, ": [
+ "akiva::שחוק וקלות ראש, מרגילין לערוה. מסרת, סיג": [
   {
-   "he": "פרקי אבות ג, טז",
+   "he": "פרקי אבות ג, יג",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.16"
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.13"
   }
  ],
  "akiva::עשה שבתך חול ואל תצטרך לבריות, והוי משתד": [
@@ -2694,25 +1280,11 @@
    "url": "https://www.sefaria.org.il/Makkot.7a.3"
   }
  ],
- "akiva::שאל טורנוסרופוס הרשע את רבי עקיבא: אם אל": [
+ "akiva::כדי שניצול אנו בהן מדינה של גיהנם.": [
   {
    "he": "בבא בתרא י.",
    "cat": "בבלי",
    "url": "https://www.sefaria.org.il/Bava_Batra.10a.2"
-  }
- ],
- "akiva::שלי ושלכם – שלה הוא.": [
-  {
-   "he": "נדרים נ.",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Nedarim.50a.5"
-  }
- ],
- "akiva::כל דעביד רחמנא – לטב עביד.": [
-  {
-   "he": "ברכות ס:",
-   "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Berakhot.60b.12"
   }
  ],
  "akiva::כשאתם מגיעין אצל אבני שיש טהור, אל תאמרו": [
@@ -2722,46 +1294,1362 @@
    "url": "https://www.sefaria.org.il/Chagigah.14b.8"
   }
  ],
- "simlai::תורה תחלתה גמילות חסדים וסופה גמילות חסד": [
+ "akiva::said::עקיבא, כל הפורש ממך כפורש מן החיים.": [
   {
-   "he": "סוטה יד.",
+   "he": "קידושין סו:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.14a.6"
+   "url": "https://www.sefaria.org.il/Kiddushin.66b.6"
   }
  ],
- "simlai::מפני מה נתאוה משה רבינו ליכנס לארץ ישראל": [
+ "akiva::said::כל חכמי ישראל דומין עלי כקליפת השום, חוץ": [
   {
-   "he": "סוטה יד.",
+   "he": "בכורות נח.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sotah.14a.7"
+   "url": "https://www.sefaria.org.il/Bekhorot.58a.15"
   }
  ],
- "simlai::בזמן שאין עושין רצונו של מקום, יש להם מס": [
+ "akiva::said::אדם אחד יש שעתיד להיות בסוף כמה דורות, ו": [
   {
-   "he": "במדבר רבה ב, יח",
-   "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Bamidbar_Rabbah.2.18"
+   "he": "מנחות כט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Menachot.29b.3"
   }
  ],
- "ribaz::צאו וראו איזוהי דרך ישרה שידבק בה האדם..": [
+ "akiva::said::ארבעה נכנסו לפרדס… רבי עקיבא יצא בשלום.": [
   {
-   "he": "פרקי אבות ב, ט",
+   "he": "חגיגה יד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.14b.9"
+  }
+ ],
+ "akiva::said::משמת רבי עקיבא, בטל כבוד התורה.": [
+  {
+   "he": "משנה סוטה ט, טו",
    "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.9"
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
   }
  ],
- "ribaz::בני, אל ירע לך. יש לנו כפרה אחת שהיא כמו": [
+ "ben_azai::הוי רץ למצוה קלה כבחמורה, ובורח מן העברה": [
   {
-   "he": "אבות דרבי נתן ד, ה",
-   "cat": "אבות דרבי נתן",
-   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.4.5"
+   "he": "פרקי אבות ד, ב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.2"
   }
  ],
- "ribaz::בני אדם ששולקין תבן ושותין מימיו, יכולים": [
+ "ben_azai::אל תהי בז לכל אדם, ואל תהי מפליג לכל דבר": [
   {
-   "he": "איכה רבה א, לא",
+   "he": "פרקי אבות ד, ג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.3"
+  }
+ ],
+ "ben_azai::\"זה ספר תולדות אדם\" – זה כלל גדול מזה.": [
+  {
+   "he": "ספרא, קדושים פרק ד, יב",
+   "cat": "מדרש הלכה",
+   "url": "https://www.sefaria.org.il/Sifra,_Kedoshim,_Chapter_4.12"
+  }
+ ],
+ "ben_azai::חייב אדם ללמד את בתו תורה.": [
+  {
+   "he": "משנה סוטה ג, ד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.3.4"
+  }
+ ],
+ "ben_azai::ומה אעשה, שנפשי חשקה בתורה; אפשר לעולם ש": [
+  {
+   "he": "יבמות סג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yevamot.63b.18"
+  }
+ ],
+ "ben_azai::בשמך יקראוך, ובמקומך יושיבוך, ומשלך יתנו": [
+  {
+   "he": "יומא לח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.38a.16"
+  }
+ ],
+ "ben_azai::said::משמת בן עזאי, בטלו השקדנים.": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "ben_zoma::איזהו חכם? הלומד מכל אדם. איזהו גבור? הכ": [
+  {
+   "he": "פרקי אבות ד, א",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.1"
+  }
+ ],
+ "ben_zoma::כמה יגיעות יגע אדם הראשון עד שמצא פת לאכ": [
+  {
+   "he": "ברכות נח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.58a.4"
+  }
+ ],
+ "ben_zoma::אורח טוב מהו אומר? כמה טרחות טרח בעל הבי": [
+  {
+   "he": "ברכות נח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.58a.5"
+  }
+ ],
+ "ben_zoma::said::עדיין בן זומא מבחוץ.": [
+  {
+   "he": "חגיגה טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.15a.3"
+  }
+ ],
+ "ben_zoma::said::משמת בן זומא, בטלו הדרשנים.": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "acher::הלומד ילד למה הוא דומה? לדיו כתובה על ני": [
+  {
+   "he": "פרקי אבות ד, כ",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.20"
+  }
+ ],
+ "acher::said::שובו בנים שובבים – חוץ מאחר.": [
+  {
+   "he": "חגיגה טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.15a.6"
+  }
+ ],
+ "acher::said::רבי מאיר רמון מצא – תוכו אכל, קליפתו זרק": [
+  {
+   "he": "חגיגה טו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.15b.11"
+  }
+ ],
+ "yehuda_bava::בניי, רוצו… הריני מוטל לפניהם כאבן שאין ": [
+  {
+   "he": "סנהדרין יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.14a.3"
+  }
+ ],
+ "chanina_teradyon::שנים שיושבין ואין ביניהן דברי תורה, הרי ": [
+  {
+   "he": "פרקי אבות ג, ב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.2"
+  }
+ ],
+ "chanina_teradyon::אילמלי אני נשרפתי לבדי, היה הדבר קשה לי.": [
+  {
+   "he": "עבודה זרה יח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.18a.10"
+  }
+ ],
+ "chanina_teradyon::גליון נשרפין, ואותיות פורחות.": [
+  {
+   "he": "עבודה זרה יח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.18a.11"
+  }
+ ],
+ "chanina_teradyon::מוטב שיטלנה מי שנתנה, ואל יחבל הוא בעצמו": [
+  {
+   "he": "עבודה זרה יח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.18a.11"
+  }
+ ],
+ "chanina_teradyon::said::לא יתן אדם מעותיו לארנקי של צדקה אלא אם ": [
+  {
+   "he": "עבודה זרה יז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.17b.7"
+  }
+ ],
+ "elazar_modai::המחלל את הקדשים, והמבזה את המועדות, והמל": [
+  {
+   "he": "פרקי אבות ג, יא",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.11"
+  }
+ ],
+ "yose_kisma::בני, אם אתה נותן לי כל כסף וזהב ואבנים ט": [
+  {
+   "he": "פרקי אבות ו, ט",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.6.9"
+  }
+ ],
+ "yose_kisma::חנינא אחי, אי אתה יודע שאומה זו מן השמים": [
+  {
+   "he": "עבודה זרה יח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.18a.6"
+  }
+ ],
+ "matya_charash::הוי מקדים בשלום כל אדם. והוי זנב לאריות,": [
+  {
+   "he": "פרקי אבות ד, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.15"
+  }
+ ],
+ "chananya_chachinai::הנעור בלילה והמהלך בדרך יחידי והמפנה לבו": [
+  {
+   "he": "פרקי אבות ג, ד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.4"
+  }
+ ],
+ "yochanan_beroka::כל המחלל שם שמים בסתר, נפרעין ממנו בגלוי": [
+  {
+   "he": "פרקי אבות ד, ד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.4"
+  }
+ ],
+ "yonatan::כל המקים את התורה מעני, סופו לקימה מעשר.": [
+  {
+   "he": "פרקי אבות ד, ט",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.9"
+  }
+ ],
+ "yochanan_sandlar::כל כנסיה שהיא לשם שמים, סופה להתקים. ושא": [
+  {
+   "he": "פרקי אבות ד, יא",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.11"
+  }
+ ],
+ "rashbag2::על שלשה דברים העולם עומד: על הדין ועל הא": [
+  {
+   "he": "פרקי אבות א, ב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.1.2"
+  }
+ ],
+ "rashbag2::לא היו ימים טובים לישראל כחמשה עשר באב ו": [
+  {
+   "he": "משנה תענית ד, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Ta'anit.4.8"
+  }
+ ],
+ "rashbag2::כל מצוה שקיבלו עליהם בשמחה… עדיין עושין ": [
+  {
+   "he": "שבת קל.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.130a.13"
+  }
+ ],
+ "meir::הוי ממעט בעסק, ועסק בתורה. והוי שפל רוח ": [
+  {
+   "he": "פרקי אבות ד, י",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.10"
+  }
+ ],
+ "meir::לא דיו למאיר להיות שוה לקונו?": [
+  {
+   "he": "ויקרא רבה ט, ט",
    "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Eikhah_Rabbah.1.31"
+   "url": "https://www.sefaria.org.il/Vayikra_Rabbah.9.9"
+  }
+ ],
+ "meir::יש לך חברים, מקצתן מוכיחין אותך ומקצתן מ": [
+  {
+   "he": "אבות דרבי נתן כט, א",
+   "cat": "אבות דרבי נתן",
+   "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.29.1"
+  }
+ ],
+ "meir::כשאדם בא לעולם ידיו קפוצות, כלומר: כל הע": [
+  {
+   "he": "קהלת רבה ה, יד, א",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Kohelet_Rabbah.5.14.1"
+  }
+ ],
+ "meir::מנין שאפילו נכרי ועוסק בתורה שהוא ככהן ג": [
+  {
+   "he": "סנהדרין נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.59a.4"
+  }
+ ],
+ "meir::הלומד תורה ואינו מלמדה – זהו \"דבר ה' בזה": [
+  {
+   "he": "סנהדרין צט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.99a.20"
+  }
+ ],
+ "meir::לעולם ילמד אדם את בנו אומנות נקיה וקלה, ": [
+  {
+   "he": "קידושין פב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.82a.6"
+  }
+ ],
+ "meir::גמור בכל לבבך ובכל נפשך לדעת את דרכי ולש": [
+  {
+   "he": "ברכות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17a.7"
+  }
+ ],
+ "meir::לעולם יהיו דבריו של אדם מועטין לפני הקדו": [
+  {
+   "he": "ברכות סא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.61a.2"
+  }
+ ],
+ "meir::לעולם ישנה אדם לתלמידו דרך קצרה.": [
+  {
+   "he": "חולין סג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.63b.10"
+  }
+ ],
+ "meir::אל יסרהב אדם בחבירו לסעוד אצלו ויודע בו ": [
+  {
+   "he": "חולין צד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.94a.10"
+  }
+ ],
+ "meir::אדם עובר עבירה בסתר, והקדוש ברוך הוא מכר": [
+  {
+   "he": "סוטה ג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.3a.3"
+  }
+ ],
+ "meir::גדולה תשובה, שבשביל יחיד שעשה תשובה מוחל": [
+  {
+   "he": "יומא פו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.86b.7"
+  }
+ ],
+ "meir::said::גלוי וידוע לפני מי שאמר והיה העולם שאין ": [
+  {
+   "he": "עירובין יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.13b.3"
+  }
+ ],
+ "meir::said::לא רבי מאיר שמו אלא רבי נהוראי שמו. ולמה": [
+  {
+   "he": "עירובין יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.13b.4"
+  }
+ ],
+ "meir::said::כל הרואה רבי מאיר בבית המדרש, כאילו עוקר": [
+  {
+   "he": "סנהדרין כד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.24a.8"
+  }
+ ],
+ "meir::said::משמת רבי מאיר, בטלו מושלי משלים.": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "bruria::מי כתיב \"חוטאים\"? \"חטאים\" כתיב!": [
+  {
+   "he": "ברכות י.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.10a.2"
+  }
+ ],
+ "bruria::רבי, קודם היום בא אדם אחד ונתן לי פקדון,": [
+  {
+   "he": "מדרש משלי לא, ב",
+   "cat": "מדרש משלי",
+   "url": "https://www.sefaria.org.il/Midrash_Mishlei.31.2"
+  }
+ ],
+ "bruria::גלילי שוטה, לא כך אמרו חכמים \"אל תרבה שי": [
+  {
+   "he": "עירובין נג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.53b.24"
+  }
+ ],
+ "yehuda_ilai::הוי זהיר בתלמוד, ששגגת תלמוד עולה זדון.": [
+  {
+   "he": "פרקי אבות ד, יג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.13"
+  }
+ ],
+ "yehuda_ilai::כמה נאים מעשיהן של אומה זו: תקנו שווקים,": [
+  {
+   "he": "שבת לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33b.5"
+  }
+ ],
+ "yehuda_ilai::גדולה מלאכה שמכבדת את בעליה.": [
+  {
+   "he": "נדרים מט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.49b.11"
+  }
+ ],
+ "yehuda_ilai::כל שאינו מלמד את בנו אומנות – כאילו מלמד": [
+  {
+   "he": "קידושין כט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.29a.10"
+  }
+ ],
+ "yose_chalafta::שמעתי בת קול שמנהמת כיונה ואומרת: אוי לב": [
+  {
+   "he": "ברכות ג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.3a.14"
+  }
+ ],
+ "yose_chalafta::מימי לא קריתי לאשתי \"אשתי\" ולשורי \"שורי\"": [
+  {
+   "he": "שבת קיח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.118b.10"
+  }
+ ],
+ "yose_chalafta::כל המכבד את התורה, גופו מכבד על הבריות. ": [
+  {
+   "he": "פרקי אבות ד, ו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.6"
+  }
+ ],
+ "yose_chalafta::מעולם לא ירדה שכינה למטה, ולא עלו משה וא": [
+  {
+   "he": "סוכה ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.5a.1"
+  }
+ ],
+ "yose_chalafta::said::יוסי ששתק – יגלה לציפורי.": [
+  {
+   "he": "שבת לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33b.5"
+  }
+ ],
+ "rashbi::שלשה שאכלו על שלחן אחד ולא אמרו עליו דבר": [
+  {
+   "he": "פרקי אבות ג, ג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.3.3"
+  }
+ ],
+ "rashbi::שלשה כתרים הם: כתר תורה וכתר כהנה וכתר מ": [
+  {
+   "he": "פרקי אבות ד, יג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.13"
+  }
+ ],
+ "rashbi::כל מה שתקנו – לא תקנו אלא לצורך עצמן: תק": [
+  {
+   "he": "שבת לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33b.5"
+  }
+ ],
+ "rashbi::מניחין חיי עולם, ועוסקין בחיי שעה!": [
+  {
+   "he": "שבת לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33b.7"
+  }
+ ],
+ "rashbi::אשריך שראיתני בכך, שאילמלא לא ראיתני בכך": [
+  {
+   "he": "שבת לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33b.9"
+  }
+ ],
+ "rashbi::אפשר אדם חורש בשעת חרישה, וזורע בשעת זרי": [
+  {
+   "he": "ברכות לה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.35b.7"
+  }
+ ],
+ "rashbi::שלש מתנות טובות נתן הקדוש ברוך הוא לישרא": [
+  {
+   "he": "ברכות ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5a.20"
+  }
+ ],
+ "rashbi::נוח לו לאדם שיפיל עצמו לכבשן האש, ואל יל": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.3"
+  }
+ ],
+ "rashbi::גדול אונאת דברים מאונאת ממון, שזה נאמר ב": [
+  {
+   "he": "בבא מציעא נח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.58b.11"
+  }
+ ],
+ "rashbi::בכל מקום שגלו ישראל – שכינה עמהן.": [
+  {
+   "he": "מגילה כט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.29a.4"
+  }
+ ],
+ "rashbi::אסור לאדם שימלא שחוק פיו בעולם הזה.": [
+  {
+   "he": "ברכות לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.31a.4"
+  }
+ ],
+ "rashbi::said::הרבה עשו כרבי ישמעאל – ועלתה בידן; כרבי ": [
+  {
+   "he": "ברכות לה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.35b.8"
+  }
+ ],
+ "elazar_shamua::יהי כבוד תלמידך חביב עליך כשלך, וכבוד חב": [
+  {
+   "he": "פרקי אבות ד, יב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.12"
+  }
+ ],
+ "natan::כל הנודר — כאילו בנה במה, והמקיימו — כאי": [
+  {
+   "he": "נדרים נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.59a.7"
+  }
+ ],
+ "yaakov_korshai::העולם הזה דומה לפרוזדור בפני העולם הבא. ": [
+  {
+   "he": "פרקי אבות ד, טז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.16"
+  }
+ ],
+ "yaakov_korshai::יפה שעה אחת בתשובה ומעשים טובים בעולם הז": [
+  {
+   "he": "פרקי אבות ד, יז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.17"
+  }
+ ],
+ "abba_shaul::\"זה אלי ואנוהו\" – הוי דומה לו: מה הוא חנ": [
+  {
+   "he": "שבת קלג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.133b.6"
+  }
+ ],
+ "yehoshua_korcha::מימי לא נסתכלתי בדמות אדם רשע.": [
+  {
+   "he": "מגילה כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.28a.15"
+  }
+ ],
+ "eliezer_yaakov2::העושה מצוה אחת, קונה לו פרקליט אחד. והעו": [
+  {
+   "he": "פרקי אבות ד, יא",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.11"
+  }
+ ],
+ "chanina_akavya::רצה הקדוש ברוך הוא לזכות את ישראל, לפיכך": [
+  {
+   "he": "משנה מכות ג, טז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Makkot.3.16"
+  }
+ ],
+ "nehorai::הוי גולה למקום תורה, ואל תאמר שהיא תבא א": [
+  {
+   "he": "פרקי אבות ד, יד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.14"
+  }
+ ],
+ "elazar_rashbi::כשם שמצוה על אדם לומר דבר הנשמע, כך מצוה": [
+  {
+   "he": "יבמות סה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yevamot.65b.6"
+  }
+ ],
+ "pinchas_yair::זריזות מביאה לידי נקיות, ונקיות מביאה לי": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "pinchas_yair::משחרב בית המקדש, בושו חברים ובני חורין ו": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "pinchas_yair::said::אמרו עליו על רבי פנחס בן יאיר: מימיו לא ": [
+  {
+   "he": "חולין ז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.7b.16"
+  }
+ ],
+ "shimon_elazar::אל תרצה את חברך בשעת כעסו, ואל תנחמנו בש": [
+  {
+   "he": "פרקי אבות ד, יח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.18"
+  }
+ ],
+ "yishmael_ry::החושך עצמו מן הדין, פורק ממנו איבה וגזל ": [
+  {
+   "he": "פרקי אבות ד, ז",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.7"
+  }
+ ],
+ "yishmael_ry::אל תהי דן יחידי, שאין דן יחידי אלא אחד. ": [
+  {
+   "he": "פרקי אבות ד, ח",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.8"
+  }
+ ],
+ "elazar_hakapar::הקנאה והתאוה והכבוד, מוציאין את האדם מן ": [
+  {
+   "he": "פרקי אבות ד, כא",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.21"
+  }
+ ],
+ "elazar_hakapar::הילודים למות, והמתים להחיות, והחיים לדון": [
+  {
+   "he": "פרקי אבות ד, כב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.22"
+  }
+ ],
+ "elazar_hakapar::כל המשתף שם שמים בצערו — כופלין לו פרנסת": [
+  {
+   "he": "ברכות סג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.63a.20"
+  }
+ ],
+ "rebbi::איזוהי דרך ישרה שיבר לו האדם? כל שהיא תפ": [
+  {
+   "he": "פרקי אבות ב, א",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.1"
+  }
+ ],
+ "rebbi::אל תסתכל בקנקן, אלא במה שיש בו. יש קנקן ": [
+  {
+   "he": "פרקי אבות ד, כ",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.20"
+  }
+ ],
+ "rebbi::יש קונה עולמו בשעה אחת, ויש קונה עולמו ב": [
+  {
+   "he": "עבודה זרה י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.10b.15"
+  }
+ ],
+ "rebbi::זיל, לכך נוצרת.": [
+  {
+   "he": "בבא מציעא פה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.85a.6"
+  }
+ ],
+ "rebbi::אף הקדוש ברוך הוא מביא נשמה וזורקה בגוף,": [
+  {
+   "he": "סנהדרין צא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.91b.3"
+  }
+ ],
+ "rebbi::הרבה תורה למדתי מרבותי, ומחבירי יותר מהם": [
+  {
+   "he": "מכות י.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Makkot.10a.21"
+  }
+ ],
+ "rebbi::אין אדם לומד תורה אלא ממקום שלבו חפץ.": [
+  {
+   "he": "עבודה זרה יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.19a.5"
+  }
+ ],
+ "rebbi::רבונו של עולם, גלוי וידוע לפניך שיגעתי ב": [
+  {
+   "he": "כתובות קד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.104a.6"
+  }
+ ],
+ "rebbi::said::מימות משה ועד רבי לא מצינו תורה וגדולה ב": [
+  {
+   "he": "גיטין נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.59a.4"
+  }
+ ],
+ "rebbi::said::כשמת רבי עקיבא נולד רבי… ללמדך שאין צדיק": [
+  {
+   "he": "קידושין עב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.72b.2"
+  }
+ ],
+ "rebbi::said::עליונים מבקשין את רבי, והתחתונים מבקשין ": [
+  {
+   "he": "כתובות קד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.104a.3"
+  }
+ ],
+ "rebbi::said::אראלים ומצוקים אחזו בארון הקדש. נצחו ארא": [
+  {
+   "he": "כתובות קד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.104a.5"
+  }
+ ],
+ "rebbi::said::משמת רבי, בטלה ענוה ויראת חטא.": [
+  {
+   "he": "משנה סוטה ט, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Mishnah_Sotah.9.15"
+  }
+ ],
+ "rg3::יפה תלמוד תורה עם דרך ארץ.": [
+  {
+   "he": "פרקי אבות ב, ב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.2"
+  }
+ ],
+ "rg3::הוו זהירין ברשות, שאין מקרבין לו לאדם אל": [
+  {
+   "he": "פרקי אבות ב, ג",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.3"
+  }
+ ],
+ "rg3::עשה רצונו כרצונך, כדי שיעשה רצונך כרצונו": [
+  {
+   "he": "פרקי אבות ב, ד",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.2.4"
+  }
+ ],
+ "chiya::אנא עבידנא דלא משתכחא תורה מישראל: דאזלי": [
+  {
+   "he": "בבא מציעא פה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.85b.6"
+  }
+ ],
+ "chiya::דיינו שמגדלות בנינו ומצילות אותנו מן החט": [
+  {
+   "he": "יבמות סג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yevamot.63a.14"
+  }
+ ],
+ "chiya::כל המתיישב ביינו – יש בו דעת שבעים זקנים": [
+  {
+   "he": "עירובין סה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.65a.19"
+  }
+ ],
+ "chiya::said::כשנשתכחה תורה מישראל, עלה עזרא מבבל ויסד": [
+  {
+   "he": "סוכה כ.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.20a.11"
+  }
+ ],
+ "chiya::said::כמה גדולים מעשי חייא!": [
+  {
+   "he": "בבא מציעא פה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.85b.7"
+  }
+ ],
+ "bar_kappara::איזוהי פרשה קטנה שכל גופי תורה תלוין בה?": [
+  {
+   "he": "ברכות סג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.63a.13"
+  }
+ ],
+ "bar_kappara::אראלים ומצוקים אחזו בארון הקדש. נצחו ארא": [
+  {
+   "he": "כתובות קד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.104a.5"
+  }
+ ],
+ "chanina_chama::הכל בידי שמים, חוץ מיראת שמים.": [
+  {
+   "he": "ברכות לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.33b.23"
+  }
+ ],
+ "chanina_chama::הרבה למדתי מרבותי, ומחבירי יותר מרבותי, ": [
+  {
+   "he": "תענית ז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.7a.12"
+  }
+ ],
+ "chanina_chama::חותמו של הקדוש ברוך הוא – אמת.": [
+  {
+   "he": "שבת נה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.55a.12"
+  }
+ ],
+ "chanina_chama::כל האומר דבר בשם אומרו – מביא גאולה לעול": [
+  {
+   "he": "מגילה טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.15a.20"
+  }
+ ],
+ "chanina_chama::גדול המצווה ועושה יותר משאינו מצווה ועוש": [
+  {
+   "he": "עבודה זרה ג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.3a.3"
+  }
+ ],
+ "chanina_chama::כל המאריך בתפלתו, אין תפלתו חוזרת ריקם.": [
+  {
+   "he": "ברכות לב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.32b.8"
+  }
+ ],
+ "chanina_chama::תלמידי חכמים מרבים שלום בעולם.": [
+  {
+   "he": "ברכות סד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.64a.13"
+  }
+ ],
+ "chanina_chama::אין אדם נוקף אצבעו מלמטה, אלא אם כן מכרי": [
+  {
+   "he": "חולין ז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.7b.15"
+  }
+ ],
+ "chanina_chama::כל המפיק מגן בשעת גאוה, סוגרין וחותמין צ": [
+  {
+   "he": "עירובין סה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.65a.5"
+  }
+ ],
+ "chanina_chama::אל תהי קללת הדיוט קלה בעיניך, שהרי אבימל": [
+  {
+   "he": "מגילה טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.15a.18"
+  }
+ ],
+ "chanina_chama::בא וראה שלא כמדת הקדוש ברוך הוא מדת בשר ": [
+  {
+   "he": "מגילה טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.15a.19"
+  }
+ ],
+ "chanina_chama::בואו ונצא לקראת שבת המלכה.": [
+  {
+   "he": "שבת קיט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.119a.2"
+  }
+ ],
+ "ryb_levi::בכל יום ויום בת קול יוצאת מהר חורב ומכרז": [
+  {
+   "he": "פרקי אבות ו, ב",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.6.2"
+  }
+ ],
+ "ryb_levi::כל המספר אחר מטתן של תלמידי חכמים נופל ב": [
+  {
+   "he": "ברכות יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.19a.5"
+  }
+ ],
+ "ryb_levi::כל המלמד את בן בנו תורה מעלה עליו הכתוב ": [
+  {
+   "he": "קידושין ל.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.30a.7"
+  }
+ ],
+ "ryb_levi::כל השם אורחותיו — זוכה ורואה בישועתו של ": [
+  {
+   "he": "מועד קטן ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Moed_Katan.5a.23"
+  }
+ ],
+ "ryb_levi::כל הזובח את יצרו ומתודה עליו, מעלה עליו ": [
+  {
+   "he": "סנהדרין מג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.43b.1"
+  }
+ ],
+ "ryb_levi::בא וראה כמה גדולים נמוכי הרוח לפני הקדוש": [
+  {
+   "he": "סוטה ה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.5b.2"
+  }
+ ],
+ "ryb_levi::כל השמח ביסורין שבאין עליו — מביא ישועה ": [
+  {
+   "he": "תענית ח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.8a.17"
+  }
+ ],
+ "ryb_levi::כל החושד בכשרים לוקה בגופו.": [
+  {
+   "he": "יומא יט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.19b.2"
+  }
+ ],
+ "ryb_levi::לעולם אל יוציא אדם דבר מגונה מפיו, שהרי ": [
+  {
+   "he": "פסחים ג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.3a.10"
+  }
+ ],
+ "ryb_levi::\"אל תתן את פיך לחטיא את בשרך\" – באלו שפו": [
+  {
+   "he": "ויקרא רבה טז, ה",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Vayikra_Rabbah.16.5"
+  }
+ ],
+ "ryb_levi::המהלך בדרך ואין עמו לויה, יעסוק בתורה, ש": [
+  {
+   "he": "עירובין נד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.54a.6"
+  }
+ ],
+ "ryb_levi::\"עומדות היו רגלינו בשעריך ירושלם\" – מי ג": [
+  {
+   "he": "מכות י.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Makkot.10a.22"
+  }
+ ],
+ "ryb_levi::ארץ ארץ, הכניסי פירותייך! למי את מוציאה ": [
+  {
+   "he": "כתובות קיב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.112a.4"
+  }
+ ],
+ "ryb_levi::שקורי קא שקר בי, דאמר לי \"היום אתינא\" – ": [
+  {
+   "he": "סנהדרין צח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.98a.17"
+  }
+ ],
+ "ryb_levi::בני, עולם ברור ראית.": [
+  {
+   "he": "פסחים נ.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.50a.6"
+  }
+ ],
+ "r_yannai::אין בידינו לא משלות הרשעים ואף לא מיסורי": [
+  {
+   "he": "פרקי אבות ד, טו",
+   "cat": "משנה",
+   "url": "https://www.sefaria.org.il/Pirkei_Avot.4.15"
+  }
+ ],
+ "r_yannai::לעולם תהא אימת מלכות עליך.": [
+  {
+   "he": "מנחות צח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Menachot.98a.11"
+  }
+ ],
+ "r_yannai::בואי כלה, בואי כלה.": [
+  {
+   "he": "שבת קיט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.119a.2"
+  }
+ ],
+ "oshaya::כל המתייהר נופל בגיהנם.": [
+  {
+   "he": "עבודה זרה יח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.18b.15"
+  }
+ ],
+ "yochanan::כל מקום שאתה מוצא גבורתו של הקדוש ברוך ה": [
+  {
+   "he": "מגילה לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.31a.12"
+  }
+ ],
+ "yochanan::אין מזל לישראל.": [
+  {
+   "he": "שבת קנו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.156a.12"
+  }
+ ],
+ "yochanan::גדולה הכנסת אורחין כהשכמת בית המדרש.": [
+  {
+   "he": "שבת קכז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.127a.13"
+  }
+ ],
+ "yochanan::מיום שחרב בית המקדש, ניטלה נבואה מן הנבי": [
+  {
+   "he": "בבא בתרא יב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.12a.13"
+  }
+ ],
+ "yochanan::אין הקדוש ברוך הוא מקפח שכר כל בריה, אפי": [
+  {
+   "he": "בבא קמא לח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.38b.4"
+  }
+ ],
+ "yochanan::כל הגוזל את חבירו שוה פרוטה – כאילו נוטל": [
+  {
+   "he": "בבא קמא קיט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.119a.13"
+  }
+ ],
+ "yochanan::כל הנביאים כולן לא נתנבאו אלא למשיא בתו ": [
+  {
+   "he": "ברכות לד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.34b.18"
+  }
+ ],
+ "yochanan::אין הקדוש ברוך הוא נותן חכמה אלא למי שיש": [
+  {
+   "he": "ברכות נה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.55a.14"
+  }
+ ],
+ "yochanan::כל המונע תלמידו מלשמשו — כאילו מונע ממנו": [
+  {
+   "he": "כתובות צו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.96a.6"
+  }
+ ],
+ "yochanan::כל המהלך ארבע אמות בארץ ישראל מובטח לו ש": [
+  {
+   "he": "כתובות קיא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.111a.20"
+  }
+ ],
+ "yochanan::כל המשתמש בכתרה של תורה נעקר מן העולם.": [
+  {
+   "he": "נדרים סב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.62a.5"
+  }
+ ],
+ "yochanan::כל המטיל מלאי לכיס תלמידי חכמים זוכה ויו": [
+  {
+   "he": "פסחים נג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.53b.9"
+  }
+ ],
+ "yochanan::אוי לה לרבנות שמקברת את בעליה.": [
+  {
+   "he": "פסחים פז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.87b.9"
+  }
+ ],
+ "yochanan::גדול קבוץ גליות כיום שנבראו בו שמים וארץ": [
+  {
+   "he": "פסחים פח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.88a.5"
+  }
+ ],
+ "yochanan::גדולה תשובה שמקרעת גזר דינו של אדם.": [
+  {
+   "he": "ראש השנה יז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Rosh_Hashanah.17b.8"
+  }
+ ],
+ "yochanan::לבן של ראשונים כפתחו של אולם, ושל אחרוני": [
+  {
+   "he": "עירובין נג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.53a.17"
+  }
+ ],
+ "yochanan::\"כי שפתי כהן ישמרו דעת ותורה יבקשו מפיהו": [
+  {
+   "he": "חגיגה טו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.15b.6"
+  }
+ ],
+ "yochanan::כל הקורא בלא נעימה ושונה בלא זמרה, עליו ": [
+  {
+   "he": "מגילה לב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.32a.12"
+  }
+ ],
+ "yochanan::כל האומר דבר חכמה, אפילו באומות העולם, נ": [
+  {
+   "he": "מגילה טז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.16a.13"
+  }
+ ],
+ "yochanan::אמר הקדוש ברוך הוא: לא אבוא בירושלים של ": [
+  {
+   "he": "תענית ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.5a.11"
+  }
+ ],
+ "yochanan::כל שאינו אומר דבר בשם אומרו, עליו הכתוב ": [
+  {
+   "he": "מדרש תנחומא, Bamidbar, כב, א",
+   "cat": "תנחומא",
+   "url": "https://www.sefaria.org.il/Midrash_Tanchuma,_Bamidbar.22.1"
+  }
+ ],
+ "yochanan::כל אדם שמתה אשתו ראשונה, כאילו חרב בית ה": [
+  {
+   "he": "סנהדרין כב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.22a.18"
+  }
+ ],
+ "yochanan::שלשה הקדוש ברוך הוא מכריז עליהן בכל יום:": [
+  {
+   "he": "פסחים קיג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.113a.13"
+  }
+ ],
+ "yochanan::אני אין לי אלא משנה.": [
+  {
+   "he": "ירושלמי תרומות ב, א",
+   "cat": "ירושלמי",
+   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Terumot.2.1.19"
+  }
+ ],
+ "yochanan::חילך לאורייתא.": [
+  {
+   "he": "בבא מציעא פד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.84a.12"
+  }
+ ],
+ "yochanan::את כבר לקישא? בר לקישא, כי הוה אמינא מיל": [
+  {
+   "he": "בבא מציעא פד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.84a.17"
+  }
+ ],
+ "yochanan::דין גרמא דעשיראה ביר.": [
+  {
+   "he": "ברכות ה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5b.9"
+  }
+ ],
+ "yochanan::אין חבוש מתיר עצמו מבית האסורים.": [
+  {
+   "he": "ברכות ה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5b.13"
+  }
+ ],
+ "yochanan::לא חרבה ירושלים אלא על שדנו בה דין תורה…": [
+  {
+   "he": "בבא מציעא ל:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.30b.14"
+  }
+ ],
+ "yochanan::said::שופרך לנשי.": [
+  {
+   "he": "בבא מציעא פד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.84a.12"
+  }
+ ],
+ "reish_lakish::אין אדם עובר עבירה אלא אם כן נכנס בו רוח": [
+  {
+   "he": "סוטה ג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.3a.4"
+  }
+ ],
+ "reish_lakish::אין דברי תורה מתקיימין אלא במי שממית עצמ": [
+  {
+   "he": "ברכות סג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.63b.14"
+  }
+ ],
+ "reish_lakish::כל המלמד את בן חבירו תורה – מעלה עליו הכ": [
+  {
+   "he": "סנהדרין צט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.99b.12"
+  }
+ ],
+ "reish_lakish::כל המספר לשון הרע מגדיל עונות עד לשמים.": [
+  {
+   "he": "ערכין טו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Arakhin.15b.11"
+  }
+ ],
+ "reish_lakish::כל העוסק בתורה בעולם הזה הדומה ללילה — ה": [
+  {
+   "he": "עבודה זרה ג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.3b.15"
+  }
+ ],
+ "reish_lakish::כל המעמיד דיין שאינו הגון — כאילו נוטע א": [
+  {
+   "he": "עבודה זרה נב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.52a.14"
+  }
+ ],
+ "reish_lakish::לעולם ירגיז אדם יצר טוב על יצר הרע.": [
+  {
+   "he": "ברכות ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5a.2"
+  }
+ ],
+ "reish_lakish::כל העוסק בתורה — יסורין בדילין הימנו.": [
+  {
+   "he": "ברכות ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5a.6"
+  }
+ ],
+ "reish_lakish::כל המטה דינו של גר — כאילו מטה דינו של מ": [
+  {
+   "he": "חגיגה ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.5a.9"
+  }
+ ],
+ "reish_lakish::הרבה מקראות שראויין לשרוף כספרי מינין, ו": [
+  {
+   "he": "חולין ס:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.60b.11"
+  }
+ ],
+ "reish_lakish::רשעים אפילו על פתחו של גיהנם אינם חוזרין": [
+  {
+   "he": "עירובין יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.19a.6"
+  }
+ ],
+ "reish_lakish::אין הקדוש ברוך הוא מכה את ישראל אלא אם כ": [
+  {
+   "he": "מגילה יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.13b.13"
+  }
+ ],
+ "reish_lakish::גדול המלוה יותר מן העושה צדקה.": [
+  {
+   "he": "שבת סג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.63a.26"
   }
  ],
  "reish_lakish::לא איברי סיהרא אלא לגירסא.": [
@@ -2785,46 +2673,452 @@
    "url": "https://www.sefaria.org.il/Bava_Batra.60b.3"
   }
  ],
- "reish_lakish::כל העוסק בתורה, כאילו הקריב עולה מנחה חט": [
+ "reish_lakish::המגביה ידו על חבירו, אף על פי שלא הכהו, ": [
   {
-   "he": "מנחות קי.",
+   "he": "סנהדרין נח:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Menachot.110a.11"
+   "url": "https://www.sefaria.org.il/Sanhedrin.58b.19"
   }
  ],
- "reish_lakish::נשיא שחטא, מלקין אותו בבית דין של שלשה.": [
+ "reish_lakish::שופרך לנשי.": [
   {
-   "he": "ירושלמי הוריות ג, א",
-   "cat": "ירושלמי",
-   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Horayot.3.1.2"
-  }
- ],
- "rashbi::בכל מקום שגלו ישראל – שכינה עמהן.": [
-  {
-   "he": "מגילה כט.",
+   "he": "בבא מציעא פד.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Megillah.29a.4"
+   "url": "https://www.sefaria.org.il/Bava_Metzia.84a.12"
   }
  ],
- "rashbi::ארבעה דברים הקדוש ברוך הוא שונאן, ואף אנ": [
+ "reish_lakish::לסטאה בלסטיותיה ידע.": [
   {
-   "he": "ויקרא רבה כא, ח",
+   "he": "בבא מציעא פד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.84a.14"
+  }
+ ],
+ "reish_lakish::אם עשיתם עצמכם כחומה ועליתם כולכם בימי ע": [
+  {
+   "he": "יומא ט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.9b.15"
+  }
+ ],
+ "reish_lakish::בא ליטמא – פותחין לו; בא ליטהר – מסייעים": [
+  {
+   "he": "שבת קד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.104a.8"
+  }
+ ],
+ "reish_lakish::גדולה תשובה שזדונות נעשות לו כזכיות.": [
+  {
+   "he": "יומא פו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.86b.3"
+  }
+ ],
+ "reish_lakish::said::בר לקישא, כי הוה אמינא מילתא, הוה מקשי ל": [
+  {
+   "he": "בבא מציעא פד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.84a.17"
+  }
+ ],
+ "elazar_pedat::גדול העושה צדקה יותר מכל הקרבנות, שנאמר:": [
+  {
+   "he": "סוכה מט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.49b.9"
+  }
+ ],
+ "elazar_pedat::גדולה תפלה יותר ממעשים טובים.": [
+  {
+   "he": "ברכות לב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.32b.1"
+  }
+ ],
+ "elazar_pedat::בדרך שאדם רוצה לילך בה – מוליכין אותו.": [
+  {
+   "he": "מכות י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Makkot.10b.5"
+  }
+ ],
+ "elazar_pedat::לעולם ידבק אדם בטובים, שהרי משה שנשא בת ": [
+  {
+   "he": "בבא בתרא קט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.109b.11"
+  }
+ ],
+ "elazar_pedat::מיום שנחרב בית המקדש, ננעלו שערי תפילה.": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.5"
+  }
+ ],
+ "elazar_pedat::מיום שחרב בית המקדש נפסקה חומת ברזל בין ": [
+  {
+   "he": "ברכות לב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.32b.7"
+  }
+ ],
+ "elazar_pedat::כל אדם שיש בו דעה כאילו נבנה בית המקדש ב": [
+  {
+   "he": "ברכות לג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.33a.21"
+  }
+ ],
+ "elazar_pedat::כל המגרש אשתו ראשונה – אפילו מזבח מוריד ": [
+  {
+   "he": "גיטין צ:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.90b.7"
+  }
+ ],
+ "elazar_pedat::אין אדם עולה לגדולה אלא אם כן מוחלין לו ": [
+  {
+   "he": "סנהדרין יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.14a.10"
+  }
+ ],
+ "elazar_pedat::לעולם יקדים אדם תפלה לצרה, שאילמלא לא הק": [
+  {
+   "he": "סנהדרין מד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.44b.7"
+  }
+ ],
+ "elazar_pedat::גדולה דעה, שניתנה בין שתי אותיות.": [
+  {
+   "he": "סנהדרין צב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.92a.7"
+  }
+ ],
+ "elazar_pedat::כל המחליף בדיבורו כאילו עובד עבודה זרה.": [
+  {
+   "he": "סנהדרין צב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.92a.19"
+  }
+ ],
+ "elazar_pedat::כל אדם שאין לו אשה אינו אדם, שנאמר: \"זכר": [
+  {
+   "he": "יבמות סב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yevamot.62b.13"
+  }
+ ],
+ "elazar_pedat::יהי רצון מלפניך ה' אלהינו, שתשכן בפורינו": [
+  {
+   "he": "ברכות טז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.16b.18"
+  }
+ ],
+ "elazar_pedat::גדול המעשה יותר מן העושה, שנאמר: \"והיה מ": [
+  {
+   "he": "בבא בתרא ט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.9a.13"
+  }
+ ],
+ "elazar_pedat::בואו ונחזיק טובה לרמאין, שאלמלא הן היינו": [
+  {
+   "he": "כתובות סח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.68a.1"
+  }
+ ],
+ "elazar_pedat::כיון שנצטרך אדם לבריות, פניו משתנות ככרו": [
+  {
+   "he": "ברכות ו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.6b.23"
+  }
+ ],
+ "elazar_pedat::אמרה יונה לפני הקדוש ברוך הוא: רבונו של ": [
+  {
+   "he": "סנהדרין קח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.108b.17"
+  }
+ ],
+ "elazar_pedat::להאי שופרא דבלי בעפרא קא בכינא.": [
+  {
+   "he": "ברכות ה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5b.15"
+  }
+ ],
+ "elazar_pedat::לא הגלה הקדוש ברוך הוא את ישראל לבין האו": [
+  {
+   "he": "פסחים פז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.87b.14"
+  }
+ ],
+ "yose_chanina::כל המבקש מטו מחבירו אל יבקש ממנו יותר מש": [
+  {
+   "he": "יומא פז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.87a.13"
+  }
+ ],
+ "chama_chanina::מה הוא מלביש ערומים – אף אתה הלבש ערומים": [
+  {
+   "he": "סוטה יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.14a.4"
+  }
+ ],
+ "chama_chanina::כל הקורא קריאת שמע ומדקדק באותיותיה מצננ": [
+  {
+   "he": "ברכות טו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.15b.29"
+  }
+ ],
+ "chama_chanina::גדולים צדיקים במיתתן יותר מבחייהן.": [
+  {
+   "he": "חולין ז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.7b.10"
+  }
+ ],
+ "chama_chanina::כל העושה מריבה עם רבו כעושה עם שכינה.": [
+  {
+   "he": "סנהדרין קי.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.110a.9"
+  }
+ ],
+ "chama_chanina::כל העושה דבר ולא גמרו, ובא אחר וגמרו — מ": [
+  {
+   "he": "סוטה יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.13b.6"
+  }
+ ],
+ "simlai::הרבה טענות היה לו לנחש לטעון, ולא טען.": [
+  {
+   "he": "סנהדרין כט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.29a.32"
+  }
+ ],
+ "simlai::תורה תחלתה גמילות חסדים וסופה גמילות חסד": [
+  {
+   "he": "סוטה יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.14a.6"
+  }
+ ],
+ "simlai::מפני מה נתאוה משה רבינו ליכנס לארץ ישראל": [
+  {
+   "he": "סוטה יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.14a.7"
+  }
+ ],
+ "simlai::בזמן שאין עושין רצונו של מקום, יש להם מס": [
+  {
+   "he": "במדבר רבה ב, יח",
    "cat": "מדרש רבה",
-   "url": "https://www.sefaria.org.il/Vayikra_Rabbah.21.8"
+   "url": "https://www.sefaria.org.il/Bamidbar_Rabbah.2.18"
   }
  ],
- "rav::לעולם אל ישנה אדם בנו בין הבנים, שבשביל ": [
+ "simlai::שש מאות ושלש עשרה מצות נאמרו לו למשה… בא": [
   {
-   "he": "שבת י:",
+   "he": "מכות כד.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Shabbat.10b.7"
+   "url": "https://www.sefaria.org.il/Makkot.24a.3"
   }
  ],
- "akavya::בני, חזור בך בארבעה דברים שהייתי אומר...": [
+ "abbahu::גדול יום הגשמים מתחיית המתים, דאילו תחיי": [
   {
-   "he": "משנה עדויות ה, ז",
-   "cat": "משנה",
-   "url": "https://www.sefaria.org.il/Mishnah_Eduyot.5.7"
+   "he": "תענית ז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.7a.2"
+  }
+ ],
+ "abbahu::לעולם יהא אדם מן הנרדפין, ולא מן הרודפין": [
+  {
+   "he": "בבא קמא צג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.93a.6"
+  }
+ ],
+ "abbahu::בא וראה כמה סמויות עיניהן של מקבלי שוחד.": [
+  {
+   "he": "כתובות קה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.105a.15"
+  }
+ ],
+ "abbahu::כל המעשה את חבירו לדבר מצוה, מעלה עליו ה": [
+  {
+   "he": "סנהדרין צט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.99b.13"
+  }
+ ],
+ "abbahu::כל המהרהר אחר רבו כאילו מהרהר אחר שכינה.": [
+  {
+   "he": "סנהדרין קי.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.110a.10"
+  }
+ ],
+ "abbahu::מקום שבעלי תשובה עומדין, צדיקים גמורים א": [
+  {
+   "he": "ברכות לד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.34b.22"
+  }
+ ],
+ "abbahu::אמשול לך משל למה הדבר דומה: לשני בני אדם": [
+  {
+   "he": "סוטה מ.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.40a.9"
+  }
+ ],
+ "ami::כל המביא עצמו לידי הרהור — אין מכניסין א": [
+  {
+   "he": "נדה יג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Niddah.13b.3"
+  }
+ ],
+ "ami::כל האוכל מעפרה של בבל — כאילו אוכל מבשר ": [
+  {
+   "he": "שבת קיג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.113b.3"
+  }
+ ],
+ "ami::בא וראה כמה גדולים בעלי אמנה, מניין — מח": [
+  {
+   "he": "תענית ח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.8a.15"
+  }
+ ],
+ "chiya_abba::לעולם יתפלל אדם בבית שיש בו חלונות.": [
+  {
+   "he": "ברכות לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.31a.19"
+  }
+ ],
+ "chiya_abba::גדול נס שנעשה לחולה יותר מן הנס שנעשה לח": [
+  {
+   "he": "נדרים מא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.41a.6"
+  }
+ ],
+ "yitzchak_nafcha::אין הברכה מצויה אלא בדבר הסמוי מן העין.": [
+  {
+   "he": "בבא מציעא מב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.42a.4"
+  }
+ ],
+ "yitzchak_nafcha::כל הנותן פרוטה לעני – מתברך בשש ברכות, ו": [
+  {
+   "he": "בבא בתרא ט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.9b.8"
+  }
+ ],
+ "yitzchak_nafcha::אוי לו לצועק יותר מן הנצעק.": [
+  {
+   "he": "בבא קמא צג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.93a.4"
+  }
+ ],
+ "yitzchak_nafcha::כל המספר אחרי המת, כאלו מספר אחרי האבן.": [
+  {
+   "he": "ברכות יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.19a.2"
+  }
+ ],
+ "yitzchak_nafcha::כל העובר עבירה בסתר, כאילו דוחק רגלי שכי": [
+  {
+   "he": "חגיגה טז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chagigah.16a.12"
+  }
+ ],
+ "yitzchak_nafcha::כל המתמים עצמו — הקדוש ברוך הוא מתמים עמ": [
+  {
+   "he": "נדרים לב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.32a.10"
+  }
+ ],
+ "yitzchak_nafcha::לעולם תהא אימת צבור עליך, שהרי כהנים פני": [
+  {
+   "he": "סוטה מ.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.40a.13"
+  }
+ ],
+ "yitzchak_nafcha::כל המקניט את חבירו, אפילו בדברים — צריך ": [
+  {
+   "he": "יומא פז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.87a.11"
+  }
+ ],
+ "yitzchak_nafcha::אמשול לכם משל: לאדם שיש לו שתי נשים, אחת": [
+  {
+   "he": "בבא קמא ס:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.60b.12"
+  }
+ ],
+ "yitzchak_nafcha::לשעבר היתה התורה כלל, והיו מבקשין לשמוע ": [
+  {
+   "he": "שיר השירים רבה ב, ה, א",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Shir_HaShirim_Rabbah.2.5.1"
+  }
+ ],
+ "yitzchak_nafcha::לא דייך מה שאסרה לך התורה, אלא שאתה מבקש": [
+  {
+   "he": "ירושלמי נדרים ט, א",
+   "cat": "ירושלמי",
+   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Nedarim.9.1.5"
+  }
+ ],
+ "yitzchak_nafcha::\"אל תתן ה' מאויי רשע זממו אל תפק\" – אמר ": [
+  {
+   "he": "מגילה ו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.6a.19"
+  }
+ ],
+ "yitzchak_nafcha::אמר הקדוש ברוך הוא: עלי לשלם את הבערה שה": [
+  {
+   "he": "בבא קמא ס:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.60b.13"
+  }
+ ],
+ "yitzchak_nafcha::מלכות נכנסת ומלכות יוצאת, וישראל עומד לע": [
+  {
+   "he": "קהלת רבה א, ד, ה",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Kohelet_Rabbah.1.4.5"
   }
  ],
  "yitzchak_nafcha::יגעת ולא מצאת – אל תאמין. לא יגעת ומצאת ": [
@@ -2834,25 +3128,711 @@
    "url": "https://www.sefaria.org.il/Megillah.6b.3"
   }
  ],
- "rg_yavne::כל שלא אמר שלשה דברים אלו בפסח לא יצא יד": [
+ "yitzchak_nafcha::אילן, אילן, במה אברכך?… אלא יהי רצון שכל": [
   {
-   "he": "פסחים קטז:",
+   "he": "תענית ה:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Pesachim.116b.1"
+   "url": "https://www.sefaria.org.il/Taanit.5b.12"
   }
  ],
- "rg_yavne::רבונו של עולם, גלוי וידוע לפניך שלא לכבו": [
+ "levi_aggada::כל הפוסק מדברי תורה ועוסק בדברי שיחה מאכ": [
   {
-   "he": "בבא מציעא נט:",
+   "he": "עבודה זרה ג:",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Bava_Metzia.59b.9"
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.3b.14"
   }
  ],
- "reish_lakish::המגביה ידו על חבירו, אף על פי שלא הכהו, ": [
+ "levi_aggada::כל היוצא מבית הכנסת לבית המדרש, ומבית המ": [
   {
-   "he": "סנהדרין נח:",
+   "he": "מועד קטן כט.",
    "cat": "בבלי",
-   "url": "https://www.sefaria.org.il/Sanhedrin.58b.19"
+   "url": "https://www.sefaria.org.il/Moed_Katan.29a.5"
+  }
+ ],
+ "levi_aggada::גדולה תשובה שמגעת עד כסא הכבוד.": [
+  {
+   "he": "יומא פו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.86a.16"
+  }
+ ],
+ "abba_kahana::גדולה הסרת טבעת יותר מארבעים ושמונה נביא": [
+  {
+   "he": "מגילה יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.14a.3"
+  }
+ ],
+ "shimon_pazi::אוי לי מיצרי, אוי לי מיוצרי.": [
+  {
+   "he": "עירובין יח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.18a.21"
+  }
+ ],
+ "zeira::כל העושה חפציו קודם שיתפלל — כאלו בנה במ": [
+  {
+   "he": "ברכות יד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.14a.15"
+  }
+ ],
+ "zeira::כל הישן בבית המדרש תורתו נעשית לו קרעים ": [
+  {
+   "he": "סנהדרין עא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.71a.3"
+  }
+ ],
+ "zeira::מימי לא הקפדתי בתוך ביתי, ולא צעדתי בפני": [
+  {
+   "he": "מגילה כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.28a.21"
+  }
+ ],
+ "ulla::גדול הנהנה מיגיעו יותר מירא שמים.": [
+  {
+   "he": "ברכות ח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.8a.21"
+  }
+ ],
+ "ulla::מיום שחרב בית המקדש אין לו להקדוש ברוך ה": [
+  {
+   "he": "ברכות ח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.8a.18"
+  }
+ ],
+ "ulla::לעולם ידור אדם במקום רבו, שכל זמן ששמעי ": [
+  {
+   "he": "ברכות ח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.8a.22"
+  }
+ ],
+ "ulla::ייתי, ולא איחמיניה.": [
+  {
+   "he": "סנהדרין צח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.98b.3"
+  }
+ ],
+ "chelbo::לעולם יהא אדם זהיר בכבוד אשתו, שאין ברכה": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.11"
+  }
+ ],
+ "rav::לא כעולם הזה העולם הבא. העולם הבא אין בו": [
+  {
+   "he": "ברכות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17a.12"
+  }
+ ],
+ "rav::עתיד אדם ליתן דין וחשבון על כל מה שראת ע": [
+  {
+   "he": "ירושלמי קידושין ד, יב",
+   "cat": "ירושלמי",
+   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Kiddushin.4.12.3"
+  }
+ ],
+ "rav::פשוט נבילתא בשוקא ושקיל אגרא, ולא תימא \"": [
+  {
+   "he": "פסחים קיג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.113a.3"
+  }
+ ],
+ "rav::בני, אם יש לך – היטב לך, שאין בשאול תענו": [
+  {
+   "he": "עירובין נד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.54a.5"
+  }
+ ],
+ "rav::יהי רצון מלפניך ה' אלהינו שתתן לנו חיים ": [
+  {
+   "he": "ברכות טז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.16b.22"
+  }
+ ],
+ "rav::לעולם יעסוק אדם בתורה ובמצות אף על פי של": [
+  {
+   "he": "פסחים נ:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.50b.5"
+  }
+ ],
+ "rav::לא ניתנו המצות אלא לצרף בהן את הבריות.": [
+  {
+   "he": "בראשית רבה מד, א",
+   "cat": "מדרש רבה",
+   "url": "https://www.sefaria.org.il/Bereshit_Rabbah.44.1"
+  }
+ ],
+ "rav::לעולם יהא אדם זהיר באונאת אשתו, שמתוך שד": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.4"
+  }
+ ],
+ "rav::כל העושה דבר עבירה ומתבייש בו – מוחלין ל": [
+  {
+   "he": "ברכות יב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.12b.9"
+  }
+ ],
+ "rav::אסור לאדם שיאכל קודם שיתן מאכל לבהמתו.": [
+  {
+   "he": "ברכות מ.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.40a.1"
+  }
+ ],
+ "rav::לעולם אל ישנה אדם בנו בין הבנים, שבשביל ": [
+  {
+   "he": "שבת י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.10b.7"
+  }
+ ],
+ "rav::תלמידי חכמים אין להם מנוחה, לא בעולם הזה": [
+  {
+   "he": "ברכות סד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.64a.12"
+  }
+ ],
+ "rav::said::לקדם רבינו שבבבל.": [
+  {
+   "he": "חולין צה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.95b.10"
+  }
+ ],
+ "shmuel::שיננא, חטוף ואכול חטוף ואישתי, דעלמא דאז": [
+  {
+   "he": "עירובין נד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.54a.4"
+  }
+ ],
+ "shmuel::נהירין לי שבילי דשמיא כשבילי דנהרדעא, לב": [
+  {
+   "he": "ברכות נח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.58b.11"
+  }
+ ],
+ "shmuel::דינא דמלכותא דינא.": [
+  {
+   "he": "גיטין י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.10b.12"
+  }
+ ],
+ "shmuel::אסור לגנוב דעת הבריות, ואפילו דעתו של גו": [
+  {
+   "he": "חולין צד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.94a.5"
+  }
+ ],
+ "shmuel::כל היושב בתענית נקרא חוטא.": [
+  {
+   "he": "תענית יא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.11a.14"
+  }
+ ],
+ "shmuel::אין בין העולם הזה לימות המשיח אלא שעבוד ": [
+  {
+   "he": "ברכות לד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.34b.20"
+  }
+ ],
+ "shmuel::כל הנהנה מן העולם הזה בלא ברכה כאילו נהנ": [
+  {
+   "he": "ברכות לה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.35a.21"
+  }
+ ],
+ "rav_huna::כל מאן דצריך – ליתי וליכול.": [
+  {
+   "he": "תענית כ:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.20b.15"
+  }
+ ],
+ "rav_huna::כל העוסק בתורה בלבד, דומה כמי שאין לו אל": [
+  {
+   "he": "עבודה זרה יז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.17b.6"
+  }
+ ],
+ "rav_huna::כל אדם שיש בו יראת שמים – דבריו נשמעין.": [
+  {
+   "he": "ברכות ו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.6b.34"
+  }
+ ],
+ "rav_huna::כל הקובע מקום לתפלתו – אלהי אברהם בעזרו.": [
+  {
+   "he": "ברכות ו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.6b.6"
+  }
+ ],
+ "rav_huna::said::מי חשיד קודשא בריך הוא דעביד דינא בלא די": [
+  {
+   "he": "ברכות ה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.5b.17"
+  }
+ ],
+ "rav_yehuda::האי מאן דבעי למהוי חסידא – לקיים מילי דנ": [
+  {
+   "he": "בבא קמא ל.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Kamma.30a.18"
+  }
+ ],
+ "rav_yehuda::כל העולה מבבל לארץ ישראל – עובר בעשה, שנ": [
+  {
+   "he": "ברכות כד:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.24b.8"
+  }
+ ],
+ "rav_yehuda::לעולם יהא אדם זהיר בתבואה בתוך ביתו, שאי": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.9"
+  }
+ ],
+ "rav_yehuda::בא וראה כמה קשים מזונותיו של אדם, שנשתנו": [
+  {
+   "he": "שבת נג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.53b.19"
+  }
+ ],
+ "rav_yehuda::כל הרואה המת ואינו מלוהו – עובר משום \"לו": [
+  {
+   "he": "ברכות יח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.18a.12"
+  }
+ ],
+ "rav_yehuda::said::שיננא, חטוף ואכול חטוף ואישתי.": [
+  {
+   "he": "עירובין נד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Eruvin.54a.4"
+  }
+ ],
+ "rav_nachman::חוצפא, אפילו כלפי שמיא מהני.": [
+  {
+   "he": "סנהדרין קה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.105a.15"
+  }
+ ],
+ "yalta::מכדי, כל דאסר לן רחמנא – שרא לן כוותיה.": [
+  {
+   "he": "חולין קט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Chullin.109b.12"
+  }
+ ],
+ "yalta::ממהדורי מילי, ומסמרטוטי כלמי.": [
+  {
+   "he": "ברכות נא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.51b.7"
+  }
+ ],
+ "rav_sheshet::חדאי נפשאי, חדאי נפשאי, לך קראי, לך תנאי": [
+  {
+   "he": "פסחים סח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.68b.13"
+  }
+ ],
+ "rav_sheshet::רבונו של עולם, גלוי לפניך… ועכשיו ישבתי ": [
+  {
+   "he": "ברכות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17a.5"
+  }
+ ],
+ "rav_sheshet::חוצפא – מלכותא בלא תאגא היא.": [
+  {
+   "he": "סנהדרין קה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.105a.15"
+  }
+ ],
+ "rav_sheshet::כל המלמד תורה בעולם הזה – זוכה ומלמדה לע": [
+  {
+   "he": "סנהדרין צב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.92a.4"
+  }
+ ],
+ "rav_chisda::כל השערים ננעלים, חוץ משערי אונאה.": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.7"
+  }
+ ],
+ "rav_chisda::כל המנבל את פיו – מעמיקין לו גיהנם.": [
+  {
+   "he": "שבת לג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33a.9"
+  }
+ ],
+ "rav_chisda::כל החולק על רבו – כחולק על השכינה.": [
+  {
+   "he": "סנהדרין קי.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.110a.9"
+  }
+ ],
+ "rabba::במקום גילה – שם תהא רעדה.": [
+  {
+   "he": "ברכות ל:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.30b.20"
+  }
+ ],
+ "rabba::אני יחיד בנגעים, אני יחיד באהלות.": [
+  {
+   "he": "בבא מציעא פו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.86a.7"
+  }
+ ],
+ "rabba::said::רב יוסף – סיני, ורבה – עוקר הרים.": [
+  {
+   "he": "ברכות סד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.64a.3"
+  }
+ ],
+ "rav_yosef::אי לאו האי יומא דקא גרים, כמה יוסף איכא ": [
+  {
+   "he": "פסחים סח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.68b.12"
+  }
+ ],
+ "rav_yosef::מריש הוה אמינא: מאן דהוה אמר לי הלכה כרב": [
+  {
+   "he": "קידושין לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.31a.12"
+  }
+ ],
+ "rav_yosef::בא וראה כמה גדול אדם זה שנעשה לו נס כזה!": [
+  {
+   "he": "שבת נג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.53b.18"
+  }
+ ],
+ "rav_yosef::ייתי, ואזכי דאיתיב בטולא דכופיתא דחמריה.": [
+  {
+   "he": "סנהדרין צח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.98b.3"
+  }
+ ],
+ "rav_yosef::לעולם ילמד אדם מדעת קונו, שהרי הקדוש ברו": [
+  {
+   "he": "סוטה ה.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.5a.9"
+  }
+ ],
+ "rav_yosef::said::רב יוסף – סיני, ורבה – עוקר הרים.": [
+  {
+   "he": "ברכות סד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.64a.3"
+  }
+ ],
+ "rabba_bar_huna::כל הכועס, אפילו שכינה אינה חשובה כנגדו.": [
+  {
+   "he": "נדרים כב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.22b.2"
+  }
+ ],
+ "rbbh::כל הנושא אשה שאינה הוגנת לו, מעלה עליו ה": [
+  {
+   "he": "קידושין ע.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.70a.7"
+  }
+ ],
+ "hamnuna::אין הקדוש ברוך הוא נפרע מן האדם עד שתתמל": [
+  {
+   "he": "ערכין טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Arakhin.15a.9"
+  }
+ ],
+ "hamnuna::כל אדם שיש לו עזות פנים – סוף נכשל בעביר": [
+  {
+   "he": "תענית ז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.7b.8"
+  }
+ ],
+ "abaye::\"ואהבת את ה' אלהיך\" – שיהא שם שמים מתאהב": [
+  {
+   "he": "יומא פו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.86a.12"
+  }
+ ],
+ "abaye::לעולם יהא אדם ערום ביראה, \"מענה רך משיב ": [
+  {
+   "he": "ברכות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17a.9"
+  }
+ ],
+ "abaye::קמאי הוו קא מסרי נפשייהו אקדושת השם, אנן": [
+  {
+   "he": "ברכות כ.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.20a.5"
+  }
+ ],
+ "abaye::כל התורה כולה נמי מפני דרכי שלום היא, דכ": [
+  {
+   "he": "גיטין נט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.59b.11"
+  }
+ ],
+ "abaye::הרבה עשו כרבי ישמעאל ועלתה בידן, כרבי שמ": [
+  {
+   "he": "ברכות לה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.35b.8"
+  }
+ ],
+ "abaye::אוי לרשע אוי לשכינו, טוב לצדיק טוב לשכינ": [
+  {
+   "he": "סוכה נו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.56b.8"
+  }
+ ],
+ "abaye::נקטינן: אין עני אלא בדעה.": [
+  {
+   "he": "נדרים מא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Nedarim.41a.2"
+  }
+ ],
+ "rava::תכלית חכמה – תשובה ומעשים טובים, שלא יהא": [
+  {
+   "he": "ברכות יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.17a.11"
+  }
+ ],
+ "rava::בשעה שמכניסין אדם לדין אומרים לו: נשאת ו": [
+  {
+   "he": "שבת לא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.31a.11"
+  }
+ ],
+ "rava::מאי חזית דדמא דידך סומק טפי? דילמא דמא ד": [
+  {
+   "he": "פסחים כה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Pesachim.25b.4"
+  }
+ ],
+ "rava::חיי, בני ומזוני – לא בזכותא תליא מילתא, ": [
+  {
+   "he": "מועד קטן כח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Moed_Katan.28a.13"
+  }
+ ],
+ "rava::כל המעביר על מדותיו – מעבירין לו על כל פ": [
+  {
+   "he": "ראש השנה יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Rosh_Hashanah.17a.14"
+  }
+ ],
+ "rava::כל תלמיד חכם שאין תוכו כברו – אינו תלמיד": [
+  {
+   "he": "יומא עב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.72b.9"
+  }
+ ],
+ "rava::אוקירו לנשייכו, כי היכי דתתעתרו.": [
+  {
+   "he": "בבא מציעא נט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.59a.11"
+  }
+ ],
+ "rava::בתחלה קראו \"הלך\", ולבסוף קראו \"אורח\", ול": [
+  {
+   "he": "סוכה נב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.52b.5"
+  }
+ ],
+ "rava::אין אדם נתפס בשעת צערו.": [
+  {
+   "he": "בבא בתרא טז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.16b.3"
+  }
+ ],
+ "rava::דרחים רבנן – הוו ליה בנין רבנן; דמוקיר ר": [
+  {
+   "he": "שבת כג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.23b.6"
+  }
+ ],
+ "rava::לעולם ילמוד אדם תורה במקום שלבו חפץ.": [
+  {
+   "he": "עבודה זרה יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.19a.7"
+  }
+ ],
+ "rava::לא מחוו ליה לאינש… לא דקלא דדהבא, ולא פי": [
+  {
+   "he": "ברכות נה:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.55b.21"
+  }
+ ],
+ "rava::כל העוסק בתורה מבפנים – תורתו מכרזת עליו": [
+  {
+   "he": "מועד קטן טז:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Moed_Katan.16b.7"
+  }
+ ],
+ "rava::פרצה קוראה לגנב.": [
+  {
+   "he": "סוכה כו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.26a.6"
+  }
+ ],
+ "rava::היינו דאמרי אינשי: או חברותא או מיתותא.": [
+  {
+   "he": "תענית כג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.23a.17"
+  }
+ ],
+ "nachman_yitzchak::למה נמשלו דברי תורה כעץ? לומר לך: מה עץ ": [
+  {
+   "he": "תענית ז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.7a.12"
+  }
+ ],
+ "nachman_yitzchak::גדולה עבירה לשמה ממצוה שלא לשמה.": [
+  {
+   "he": "הוריות י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Horayot.10b.15"
+  }
+ ],
+ "rav_papa::בא וראה כמה מחבבין זה את זה.": [
+  {
+   "he": "שבת נא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.51a.6"
+  }
+ ],
+ "dimi_nehardea::קנאת סופרים תרבה חכמה.": [
+  {
+   "he": "בבא בתרא כא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.21a.11"
+  }
+ ],
+ "rav_ashi::כל תלמיד חכם שאינו קשה כברזל – אינו תלמי": [
+  {
+   "he": "תענית ד.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.4a.2"
+  }
+ ],
+ "rav_ashi::חשב אדם לעשות מצוה ונאנס ולא עשאה – מעלה": [
+  {
+   "he": "ברכות ו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.6a.12"
+  }
+ ],
+ "rav_ashi::said::רב אשי ורבינא – סוף הוראה.": [
+  {
+   "he": "בבא מציעא פו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.86a.1"
+  }
+ ],
+ "ravina1::said::רב אשי ורבינא – סוף הוראה.": [
+  {
+   "he": "בבא מציעא פו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Metzia.86a.1"
+  }
+ ],
+ "ameimar::וחכם עדיף מנביא.": [
+  {
+   "he": "בבא בתרא יב.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.12a.14"
+  }
+ ],
+ "rachel::אי לדידי ציית – יתיב תרי סרי שני אחריני.": [
+  {
+   "he": "כתובות סב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.62b.15-63a.1"
+  }
+ ],
+ "rachel::יודע צדיק נפש בהמתו.": [
+  {
+   "he": "כתובות סג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Ketubot.63a.1"
   }
  ]
 }

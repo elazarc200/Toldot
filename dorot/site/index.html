@@ -118,9 +118,9 @@
     <div class="stv-head">
       <p class="map-kicker">מכל הדורות, עם מקור לכל אחד</p>
       <h2 id="stv-title">מדור סיפורים</h2>
-      <div class="seg stv-mode" id="stv-mode" role="group" aria-label="סיפורים או אמרות">
+      <div class="seg stv-mode" id="stv-mode" role="group" aria-label="סיפורים או ציטוטים">
         <button type="button" data-m="stories" aria-pressed="true">סיפורים <b id="stv-n-s"></b></button>
-        <button type="button" data-m="quotes" aria-pressed="false">אמרות <b id="stv-n-q"></b></button>
+        <button type="button" data-m="quotes" aria-pressed="false">ציטוטים <b id="stv-n-q"></b></button>
       </div>
       <p class="stv-sub" id="stv-sub"></p>
     </div>
@@ -259,6 +259,15 @@
       <p class="story-ref sv-ref" id="sv-ref"></p>
       <nav class="sv-more" id="sv-more" aria-label="סיפורים נוספים"></nav>
     </div>
+  </div>
+</article>
+
+<article id="quotes-view" class="story-view qv" hidden role="dialog" aria-modal="true" aria-labelledby="qv-title">
+  <div class="sv-bar">
+    <button type="button" class="sv-back" id="qv-back"><span aria-hidden="true">→</span> חזרה ל<span id="qv-who"></span></button>
+  </div>
+  <div class="sv-scroll" id="qv-scroll">
+    <div class="sv-inner qv-inner" id="qv-inner"></div>
   </div>
 </article>
 

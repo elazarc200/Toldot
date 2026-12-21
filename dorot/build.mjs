@@ -255,25 +255,36 @@ function readStories() {
   return out;
 }
 
-// Sayings: data/quotes.txt ("## id", "> quote", "מקור: …", "= explanation"), sources from data/quote-sources.json.
+// Sayings: data/quotes.txt ("## id", "> quote", "הקשר: …", "מקור: …", "= explanation").
+// After "### נאמר עליו" under a person, the quotes are said about that person: "אומר: id or name".
+// Sources come from data/quote-sources.json.
+const said = {};
 function readQuotes() {
   const path = join(here, "data", "quotes.txt");
   if (!existsSync(path)) return {};
   const qsrc = existsSync(join(here, "data", "quote-sources.json")) ? JSON.parse(readFileSync(join(here, "data", "quote-sources.json"), "utf8")) : {};
   const ids = new Set(people.map((p) => p.id));
   const out = {};
-  let pid = null, cur = null;
+  let pid = null, cur = null, about = false;
   for (const raw of readFileSync(path, "utf8").split("\n")) {
     const line = raw.trim();
     if (!line || line.startsWith("#!")) continue;
-    if (line.startsWith("## ")) { pid = line.slice(3).trim(); if (!ids.has(pid)) errors.push(`quotes: unknown person ${pid}`); cur = null; }
+    if (line.startsWith("## ")) { pid = line.slice(3).trim(); about = false; if (!ids.has(pid)) errors.push(`quotes: unknown person ${pid}`); cur = null; }
+    else if (line.startsWith("### ")) { about = line.slice(4).trim().startsWith("נאמר"); cur = null; }
     else if (line.startsWith("> ")) {
       const text = line.slice(2).trim();
-      cur = { text, src: qsrc[`${pid}::${text.slice(0, 40)}`] || [] };
-      if (!cur.src.length) errors.push(`quotes: no source for ${pid}::${text.slice(0, 40)} (run tools/sources.py)`);
-      (out[pid] ||= []).push(cur);
+      const key = `${pid}::${about ? "said::" : ""}${text.slice(0, 40)}`;
+      cur = { text, src: qsrc[key] || [] };
+      if (!cur.src.length) errors.push(`quotes: no source for ${key} (run tools/sources.py)`);
+      ((about ? said : out)[pid] ||= []).push(cur);
     } else if (line.startsWith("= ") && cur) cur.note = line.slice(2).trim();
+    else if (line.startsWith("הקשר:") && cur) cur.ctx = line.slice(5).trim();
+    else if (line.startsWith("אומר:") && cur) {
+      const by = line.slice(5).trim();
+      if (ids.has(by)) cur.byId = by; else cur.by = by;
+    }
   }
+  for (const [k, list] of Object.entries(said)) for (const q of list) if (!q.by && !q.byId) errors.push(`quotes: said about ${k} without אומר: ${q.text.slice(0, 30)}`);
   return out;
 }
 const quotes = readQuotes();
@@ -392,6 +403,7 @@ const data = {
     }),
   stories,
   quotes,
+  said,
   visits: VISITS,
   bios,
   people,
