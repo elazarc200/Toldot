@@ -137,6 +137,32 @@
   <div class="sp-inner" id="sp-inner"></div>
 </article>
 
+<article id="story-view" class="story-view" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title">
+  <div class="sv-bar">
+    <button type="button" class="sv-back" id="sv-back"><span aria-hidden="true">→</span> חזרה ל<span id="sv-who"></span></button>
+    <div class="sv-pager">
+      <button type="button" class="sv-pg" id="sv-prev" aria-label="הסיפור הקודם">→</button>
+      <span class="sv-count" id="sv-count" aria-live="polite"></span>
+      <button type="button" class="sv-pg" id="sv-next" aria-label="הסיפור הבא">←</button>
+    </div>
+  </div>
+  <div class="sv-scroll" id="sv-scroll">
+    <div class="sv-inner">
+      <div class="sv-hero" id="sv-hero"></div>
+      <p class="sv-kicker" id="sv-kicker"></p>
+      <h1 class="sv-title" id="sv-title"></h1>
+      <div class="seg sv-seg" role="group" aria-label="שפת הסיפור">
+        <button type="button" data-mode="easy" aria-pressed="true">בשפה פשוטה</button>
+        <button type="button" data-mode="src" aria-pressed="false">לשון המקור</button>
+      </div>
+      <div class="sv-easy" id="sv-easy"></div>
+      <div class="sv-src" id="sv-src" lang="he"></div>
+      <p class="story-ref sv-ref" id="sv-ref"></p>
+      <nav class="sv-more" id="sv-more" aria-label="סיפורים נוספים"></nav>
+    </div>
+  </div>
+</article>
+
 <dialog id="era-dlg" class="era-dlg" aria-labelledby="era-title">
   <form method="dialog">
     <div class="era-dlg-head">

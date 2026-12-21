@@ -1,6 +1,6 @@
 // Builds dorot/site/data.js from dorot/data/sages.txt
 // Usage: node dorot/build.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -233,11 +233,21 @@ function readStories() {
       if (!cur.src.length) errors.push(`stories: no source found for ${pid}::${title} (run tools/sources.py)`);
       (out[pid] ||= []).push(cur);
     } else if (line.startsWith("מקור:")) {
-      continue;
+      // the kind of the first source: Bavli, Yerushalmi, Midrash or Zohar
+      const kind = { Bavli: "בבלי", Yerushalmi: "ירושלמי", Midrash: "מדרש", Zohar: "זוהר" }[line.slice(5).trim().split(" ")[0]];
+      if (cur && kind && !cur.kind) cur.kind = kind;
     } else if (cur && line.trim()) {
       cur.text.push(line.trim());
     }
   }
+  // a story's picture, once generated: site/img/stories/<person>-<n>.{webp,jpg,png} (n from 1)
+  for (const [pid, list] of Object.entries(out))
+    list.forEach((st, i) => {
+      for (const ext of ["webp", "jpg", "png"]) {
+        const rel = `img/stories/${pid}-${i + 1}.${ext}`;
+        if (existsSync(join(here, "site", rel))) { st.img = rel; break; }
+      }
+    });
   return out;
 }
 

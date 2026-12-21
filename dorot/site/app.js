@@ -837,76 +837,219 @@
   }
   // ── stories: a simple retelling, or the original text, with its source ──
   let storyMode = localStorage.getItem("dorot-story-mode") === "src" ? "src" : "easy";
+  // ── stories: a gallery of cards; each card opens the story page ──
+  const KIND = [["בבלי", "בבלי"], ["ירושלמי", "ירושלמי"], ["זוהר", "זוהר"]];
+  function storyKind(st) {
+    if (st.kind) return st.kind;
+    const he = (st.src[0] && st.src[0].he) || "";
+    for (const [k, label] of KIND) if (he.startsWith(k)) return label;
+    return "מדרש";
+  }
+  const storyRef = (st) => (st.src[0] && st.src[0].he) || "";
+  function storyCover(st, p, big = false) {
+    const box = document.createElement("div");
+    box.className = "sg-img" + (big ? " big" : "");
+    const [c, t] = colorOf(p);
+    box.style.setProperty("--c", c);
+    box.style.setProperty("--t", t);
+    if (st.img) {
+      const im = document.createElement("img");
+      im.src = st.img;
+      im.alt = "";
+      im.loading = "lazy";
+      box.appendChild(im);
+    } else {
+      // until the picture exists: a quiet cover with the story's first letter
+      const glyph = document.createElement("span");
+      glyph.className = "sg-glyph";
+      glyph.setAttribute("aria-hidden", "true");
+      glyph.textContent = (st.title.replace(/[^\u05d0-\u05ea]/g, "")[0]) || "ס";
+      box.appendChild(glyph);
+    }
+    const tag = document.createElement("span");
+    tag.className = "sg-tag";
+    tag.textContent = storyKind(st);
+    box.appendChild(tag);
+    return box;
+  }
   function renderStories(p, body, page = false) {
     const list = D.stories[p.id];
     if (!list || !list.length) return;
     const s = document.createElement("section");
-    s.className = "stories";
+    s.className = "sgal" + (page ? " on-page" : "");
     const head = document.createElement("div");
-    head.className = "stories-head";
-    const h = document.createElement("h3");
-    h.textContent = list.length === 1 ? "סיפור" : `${list.length} סיפורים`;
-    const sw = document.createElement("div");
-    sw.className = "seg";
-    sw.setAttribute("role", "group");
-    sw.setAttribute("aria-label", "שפת הסיפורים");
-    const opts = [["easy", "בשפה פשוטה"], ["src", "לשון המקור"]];
-    const btns = opts.map(([m, label]) => {
+    head.className = "sg-head";
+    const h = document.createElement(page ? "h2" : "h3");
+    h.textContent = "מדור סיפורים";
+    const n = document.createElement("span");
+    n.className = "sg-n";
+    n.textContent = list.length === 1 ? "סיפור אחד" : `${list.length} סיפורים`;
+    const nav = document.createElement("div");
+    nav.className = "sg-scroll";
+    const row = document.createElement("div");
+    row.className = "sg-row";
+    row.setAttribute("role", "list");
+    for (const [dir, label, ico] of [[1, "הקודמים", "→"], [-1, "הבאים", "←"]]) {
       const b = document.createElement("button");
       b.type = "button";
-      b.textContent = label;
-      b.dataset.mode = m;
-      b.setAttribute("aria-pressed", String(storyMode === m));
-      b.addEventListener("click", () => {
-        storyMode = m;
-        localStorage.setItem("dorot-story-mode", m);
-        btns.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mode === m)));
-        s.classList.toggle("src", m === "src");
-      });
-      sw.appendChild(b);
-      return b;
-    });
-    head.append(h, sw);
-    s.appendChild(head);
-    s.classList.toggle("src", storyMode === "src");
+      b.className = "sg-arrow";
+      b.textContent = ico;
+      b.setAttribute("aria-label", "לסיפורים " + label);
+      // RTL: the row scrolls with negative scrollLeft, so "next" goes left
+      b.addEventListener("click", () => row.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: "smooth" }));
+      nav.appendChild(b);
+    }
+    head.append(h, n, nav);
     list.forEach((st, i) => {
-      const d = document.createElement(page ? "article" : "details");
-      d.className = "story";
-      if (i === 0 && !page) d.open = true;
-      const sum = document.createElement(page ? "h3" : "summary");
-      sum.textContent = st.title;
-      const easy = document.createElement("div");
-      easy.className = "story-easy";
-      for (const line of st.text) {
-        const para = document.createElement("p");
-        para.textContent = line;
-        easy.appendChild(para);
-      }
-      const orig = document.createElement("div");
-      orig.className = "story-src";
-      orig.lang = "he";
-      for (const src of st.src) {
-        const q = document.createElement("blockquote");
-        q.textContent = src.text;
-        orig.appendChild(q);
-      }
-      const foot = document.createElement("p");
-      foot.className = "story-ref";
-      foot.append("מקור: ");
-      st.src.forEach((src, k) => {
-        if (k) foot.append(" · ");
-        const a = document.createElement("a");
-        a.href = src.url;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = src.he;
-        a.title = "פתיחת המקור בספריא";
-        foot.appendChild(a);
-      });
-      d.append(sum, easy, orig, foot);
-      s.appendChild(d);
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "sg-card";
+      card.setAttribute("role", "listitem");
+      card.setAttribute("aria-label", `${st.title}. סיפור ${i + 1} מתוך ${list.length}`);
+      const cover = storyCover(st, p);
+      const t = document.createElement("span");
+      t.className = "sg-title";
+      t.textContent = st.title;
+      const r = document.createElement("span");
+      r.className = "sg-ref";
+      r.textContent = storyRef(st);
+      card.append(cover, t, r);
+      card.addEventListener("click", () => openStory(p, i, cover));
+      row.appendChild(card);
     });
+    s.append(head, row);
     body.appendChild(s);
+  }
+
+  // the story page: picture, title, simple language or the original, and the way to the next story
+  const sv = $("#story-view");
+  let svOf = null, svIdx = 0, svReturn = null;
+  const vt = (fn) => (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(fn) : fn());
+  function fillStory(p, i) {
+    const list = D.stories[p.id];
+    const st = list[i];
+    svOf = p;
+    svIdx = i;
+    const [c, t] = colorOf(p);
+    sv.style.setProperty("--c", c);
+    sv.style.setProperty("--t", t);
+    $("#sv-who").textContent = p.name;
+    $("#sv-count").textContent = `${i + 1} מתוך ${list.length}`;
+    $("#sv-prev").disabled = i === 0;
+    $("#sv-next").disabled = i === list.length - 1;
+    const hero = $("#sv-hero");
+    hero.textContent = "";
+    hero.appendChild(storyCover(st, p, true));
+    $("#sv-kicker").textContent = `מדור סיפורים · ${p.name}`;
+    $("#sv-title").textContent = st.title;
+    const easy = $("#sv-easy");
+    easy.textContent = "";
+    for (const line of st.text) {
+      const para = document.createElement("p");
+      para.textContent = line;
+      easy.appendChild(para);
+    }
+    const orig = $("#sv-src");
+    orig.textContent = "";
+    for (const src of st.src) {
+      const q = document.createElement("blockquote");
+      q.textContent = src.text;
+      orig.appendChild(q);
+    }
+    const foot = $("#sv-ref");
+    foot.textContent = "";
+    foot.append("מקור: ");
+    st.src.forEach((src, k) => {
+      if (k) foot.append(" · ");
+      const a = document.createElement("a");
+      a.href = src.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = src.he;
+      a.title = "פתיחת המקור בספריא";
+      foot.appendChild(a);
+    });
+    setStoryMode(storyMode);
+    // the neighbours, as cards at the end of the story
+    const more = $("#sv-more");
+    more.textContent = "";
+    for (const [j, label] of [[i - 1, "הסיפור הקודם"], [i + 1, "הסיפור הבא"]]) {
+      if (!list[j]) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sv-near" + (j > i ? " next" : "");
+      const k = document.createElement("span");
+      k.className = "sv-near-k";
+      k.textContent = label;
+      const tt = document.createElement("span");
+      tt.className = "sv-near-t";
+      tt.textContent = list[j].title;
+      b.append(storyCover(list[j], p), k, tt);
+      b.addEventListener("click", () => goStory(j));
+      more.appendChild(b);
+    }
+    $("#sv-scroll").scrollTop = 0;
+    history.replaceState(null, "", `#story/${p.id.replace(/_/g, "-")}/${i + 1}`);
+  }
+  function setStoryMode(m) {
+    storyMode = m;
+    localStorage.setItem("dorot-story-mode", m);
+    sv.classList.toggle("src", m === "src");
+    for (const b of sv.querySelectorAll(".sv-seg button")) b.setAttribute("aria-pressed", String(b.dataset.mode === m));
+  }
+  for (const b of sv.querySelectorAll(".sv-seg button")) b.addEventListener("click", () => setStoryMode(b.dataset.mode));
+  function openStory(p, i, fromCover) {
+    svReturn = document.activeElement;
+    if (fromCover) fromCover.style.viewTransitionName = "story-cover";
+    const t = vt(() => {
+      if (fromCover) fromCover.style.viewTransitionName = "";
+      fillStory(p, i);
+      sv.hidden = false;
+      document.body.classList.add("story-on");
+      const hero = $("#sv-hero .sg-img");
+      if (hero) hero.style.viewTransitionName = "story-cover";
+    });
+    const done = () => {
+      const hero = $("#sv-hero .sg-img");
+      if (hero) hero.style.viewTransitionName = "";
+      $("#sv-back").focus({ preventScroll: true });
+    };
+    if (t && t.finished) t.finished.then(done, done);
+    else done();
+  }
+  function goStory(j) {
+    const list = svOf && D.stories[svOf.id];
+    if (!list || !list[j]) return;
+    sv.dataset.dir = j > svIdx ? "next" : "prev";
+    vt(() => fillStory(svOf, j));
+  }
+  function closeStory(restore = true) {
+    if (sv.hidden) return;
+    vt(() => {
+      sv.hidden = true;
+      document.body.classList.remove("story-on");
+    });
+    if (svOf) history.replaceState(null, "", (pageOf === svOf && !page.hidden ? "#page/" : "#") + svOf.id.replace(/_/g, "-"));
+    if (restore && svReturn && svReturn.focus) svReturn.focus({ preventScroll: true });
+  }
+  $("#sv-back").addEventListener("click", () => closeStory());
+  $("#sv-prev").addEventListener("click", () => goStory(svIdx - 1));
+  $("#sv-next").addEventListener("click", () => goStory(svIdx + 1));
+  sv.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); closeStory(); }
+    else if (e.key === "ArrowLeft" && !e.target.closest("button.seg-b")) goStory(svIdx + 1);
+    else if (e.key === "ArrowRight") goStory(svIdx - 1);
+  });
+  // swipe between stories on touch screens
+  {
+    let x0 = null, y0 = 0;
+    sv.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    sv.addEventListener("touchend", (e) => {
+      if (x0 == null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) goStory(svIdx + (dx > 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   // ── the full page of a sage ──
@@ -2122,6 +2265,19 @@
 
   function fromHash() {
     const h = decodeURIComponent(location.hash.slice(1));
+    if (h.startsWith("story/")) {
+      const [, raw, n] = h.split("/");
+      const id = raw.replace(/-/g, "_");
+      const list = D.stories[id];
+      if (byId.has(id) && list) {
+        select(id, { centre: true, push: false });
+        openPage(byId.get(id), false);
+        const i = Math.min(Math.max((+n || 1) - 1, 0), list.length - 1);
+        if (svOf !== byId.get(id) || svIdx !== i || sv.hidden) openStory(byId.get(id), i);
+      }
+      return;
+    }
+    if (!sv.hidden) closeStory(false);
     if (h.startsWith("page/")) {
       const id = h.slice(5).replace(/-/g, "_");
       if (byId.has(id)) {
