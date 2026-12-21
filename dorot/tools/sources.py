@@ -33,7 +33,7 @@ HE = {
     # Midrash
     "Avot DeRabbi Natan": "אבות דרבי נתן", "Bereshit Rabbah": "בראשית רבה", "Vayikra Rabbah": "ויקרא רבה",
     "Eikhah Rabbah": "איכה רבה", "Kohelet Rabbah": "קהלת רבה", "Midrash Mishlei": "מדרש משלי",
-    "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "משנה אבות", "Ruth Rabbah": "רות רבה",
+    "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "אבות", "Ruth Rabbah": "רות רבה",
     "Esther Rabbah": "אסתר רבה", "Midrash Tanchuma": "מדרש תנחומא", "Shemot Rabbah": "שמות רבה",
     "Devarim Rabbah": "דברים רבה", "Bamidbar Rabbah": "במדבר רבה",
 }
@@ -56,6 +56,30 @@ def clean(t):
     t = re.sub(r"<[^>]+>", "", t)
     t = re.sub(r"\s+", " ", t)
     return t.strip()
+
+
+def plain(t):
+    """Original text with its punctuation but without nikud or cantillation."""
+    t = clean(t)
+    t = t.replace("\u05BE", " ").replace("\u05C3", ":")
+    t = re.sub(r"[\u0591-\u05C7]", "", t)
+    return re.sub(r" +([,.:;?!])", r"\1", re.sub(r"\s+", " ", t)).strip()
+
+
+# The card badge: the kind of book a source comes from.
+CAT = {"Bavli": "בבלי", "Yerushalmi": "ירושלמי", "Zohar": "זוהר"}
+MID_CAT = {"Pirkei Avot": "משנה", "Avot DeRabbi Natan": "אבות דרבי נתן", "Midrash Tanchuma": "תנחומא",
+           "Midrash Mishlei": "מדרש משלי"}
+
+
+def category(kind, title):
+    if kind in CAT:
+        return CAT[kind]
+    if title in MID_CAT:
+        return MID_CAT[title]
+    if title.endswith("Rabbah"):
+        return "מדרש רבה"
+    return HE.get(title, "מדרש")
 
 
 def norm(t):
@@ -94,6 +118,15 @@ def segments(kind, title):
         fname = ("Jerusalem Talmud " + title) if kind == "Yerushalmi" else title
         data = json.load(open(SEF / folder / f"{fname}.json"))["text"]
         _cache[key] = list(flatten(data))
+    return _cache[key]
+
+
+def punctuated(kind, title):
+    """Path -> text of the punctuated (vocalized) edition, where one is downloaded with the same layout."""
+    key = ("p", kind, title)
+    if key not in _cache:
+        f = SEF / "bavli_p" / f"{title}.json"
+        _cache[key] = dict(flatten(json.load(open(f))["text"])) if kind == "Bavli" and f.exists() else {}
     return _cache[key]
 
 
@@ -136,8 +169,9 @@ def gem(n):
 MAX = 2400
 
 
-def window(body, want):
-    """Very long passages (a whole midrash chapter) are cut to the part around the key phrase."""
+def window(body, want, ratio=None):
+    """Very long passages (a whole midrash chapter) are cut to the part around the key phrase.
+    ratio: where the phrase sits (0–1) if it cannot be found by its letters (spelling differs)."""
     if len(body) <= MAX:
         return body
     # Map positions in the normalized text back to the original.
@@ -149,7 +183,7 @@ def window(body, want):
         idx.append(i)
     pat = " +".join(re.escape(w) for w in want.split(" "))
     m = re.search(pat, "".join(plain))
-    start = idx[m.start()] if m else 0
+    start = idx[m.start()] if m else (int(len(body) * ratio) if ratio else 0)
     if start:
         # Back up to the start of the sentence the phrase is in.
         cut = max(body.rfind(c, max(0, start - 300), start) for c in (". ", ": ", ", מעשה", "״ "))
@@ -166,7 +200,11 @@ def locate(kind, title, phrase, count):
     for i, (path, text) in enumerate(segs):
         if want in norm(text):
             chunk = segs[i : i + count]
-            body = window(" ".join(clean(t) for _, t in chunk), want)
+            raw = " ".join(clean(t) for _, t in chunk)
+            pun = punctuated(kind, title)
+            body = " ".join(plain(pun.get(pth) or t) for pth, t in chunk)
+            pos = norm(raw).find(want)
+            body = window(body, want, pos / max(1, len(norm(raw))))
             first, last = chunk[0][0], chunk[-1][0]
             p1, s1 = address(kind, first)
             p2, s2 = address(kind, last)
@@ -186,7 +224,7 @@ def locate(kind, title, phrase, count):
                 ch = p1.split(".")
                 he = f"{HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch + [str(s1)])
                 sef = f"{title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else "")
-            return {"he": he, "url": "https://www.sefaria.org.il/" + sef.replace(" ", "_"), "text": body}
+            return {"he": he, "cat": category(kind, title), "url": "https://www.sefaria.org.il/" + sef.replace(" ", "_"), "text": body}
     return None
 
 

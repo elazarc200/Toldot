@@ -1,6 +1,8 @@
 @font-face { font-family: "Heebo"; src: url("fonts/heebo-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Heebo"; src: url("fonts/heebo-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Heebo"; src: url("fonts/heebo-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Hebrew"; src: url("fonts/plex-hebrew-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Hebrew"; src: url("fonts/plex-hebrew-500.ttf") format("truetype"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Heebo"; src: url("fonts/heebo-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
@@ -553,7 +555,7 @@ body.panel-on .chart .zoom { inset-inline-end: calc(var(--panel-w) + 16px); }
 .story-src { display: none; }
 .story-src blockquote {
   margin: 0 0 8px; padding: 2px 12px; border-inline-start: 3px solid var(--c, var(--nasi));
-  font-family: "Frank Ruhl Libre", "David", "Times New Roman", serif; font-size: 16.5px; line-height: 1.75; color: var(--ink);
+  font-family: "Plex Hebrew", "Heebo", sans-serif; font-size: 16px; line-height: 1.8; color: var(--ink);
 }
 .stories.src .story-easy { display: none; }
 .stories.src .story-src { display: block; }
@@ -936,7 +938,7 @@ body.story-on { overflow: hidden; }
 .sv-src { display: none; }
 .sv-src blockquote {
   margin: 0 0 14px; padding: 2px 16px; border-inline-start: 3px solid var(--c, var(--nasi));
-  font-family: "Frank Ruhl Libre", "David", "Times New Roman", serif; font-size: 19px; line-height: 1.85; color: var(--ink);
+  font-family: "Plex Hebrew", "Heebo", sans-serif; font-size: 18px; line-height: 1.8; color: var(--ink);
 }
 .story-view.src .sv-easy { display: none; }
 .story-view.src .sv-src { display: block; }

@@ -904,6 +904,7 @@
   // ── stories: a gallery of cards; each card opens the story page ──
   const KIND = [["בבלי", "בבלי"], ["ירושלמי", "ירושלמי"], ["זוהר", "זוהר"]];
   function storyKind(st) {
+    if (st.src[0] && st.src[0].cat) return st.src[0].cat;
     if (st.kind) return st.kind;
     const he = (st.src[0] && st.src[0].he) || "";
     for (const [k, label] of KIND) if (he.startsWith(k)) return label;
