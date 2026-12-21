@@ -21,7 +21,7 @@
     while (r < ROW_TOP.length - 1 && y >= ROW_TOP[r + 1]) r++;
     return r;
   };
-  const LAYERED = new Set(["teacher", "parent", "succession", "inlaw"]);
+  const LAYERED = new Set(["teacher", "parent", "succession", "inlaw", "reign"]);
   const NODE_H = 46;
   const NODE_H1 = 34;
   const GAP = 16;
@@ -53,6 +53,8 @@
   });
   const byId = new Map(ALL.map((p) => [p.id, p]));
   const ALL_LINKS = D.links.map((l, i) => ({ ...l, i, a: byId.get(l.from), b: byId.get(l.to) }));
+  // the line of rulers of one empire is always shown, in its own quiet style
+  for (const l of ALL_LINKS) if (l.a.foreign && l.b.foreign && l.type === "succession") l.type = "reign";
   for (const l of ALL_LINKS) {
     l.a.links.push(l);
     l.b.links.push(l);
@@ -74,7 +76,7 @@
       return ghosts.get(p.id);
     };
     for (const l of ALL_LINKS) {
-      if (!!l.a.ctx === !!l.b.ctx) continue;
+      if (!!l.a.ctx === !!l.b.ctx || l.a.foreign || l.b.foreign) continue;
       const a = l.a.ctx ? l.a : ghostOf(l.a), b = l.b.ctx ? l.b : ghostOf(l.b);
       const gl = { ...l, a, b, ghost: true };
       a.links.push(gl);
@@ -82,6 +84,13 @@
       SETS.royal.links.push(gl);
     }
     SETS.royal.people.push(...ghosts.values());
+    // the nasi and the great sages of each generation, in a column beside the royal tree
+    for (const L of D.leaders || []) {
+      L.ids.forEach((id, i) => {
+        const p = byId.get(id);
+        if (p) SETS.royal.people.push({ ...p, row: L.row, ghost: true, lead: true, leadIdx: i, ctx: "lead", links: [] });
+      });
+    }
   }
   let SET = "main";
   let people = SETS.main.people;
@@ -95,6 +104,7 @@
   const isCtx = (p) => /מלך|מלכה|אסכולה/.test(p.role);
   const firstPlace = (p) => (p.place || "").split(/[,(]/)[0].trim();
   const shortRole = (p) => {
+    if (p.foreign) return p.role;
     if (/אסכולה/.test(p.role)) return "אסכולה";
     if (isNasi(p)) return "נשיא";
     if (/אב בית דין/.test(p.role)) return "אב בית דין";
@@ -224,6 +234,11 @@
       });
     };
 
+    // leaders and foreign rulers stand in their own columns; the rest is placed by the links
+    const free = (p) => !p.lead && !p.foreign;
+    const allRows = rows;
+    rows.splice(0, rows.length, ...allRows.map((r) => r.filter(free)));
+    const fixed = people.filter((p) => !free(p));
     // initial packing in data order
     for (const row of rows) {
       const desired = new Map();
@@ -261,14 +276,41 @@
 
     let minX = Infinity, maxX = -Infinity;
     for (const p of people) {
+      if (!free(p)) continue;
       minX = Math.min(minX, p.x - p.w / 2);
       maxX = Math.max(maxX, p.x + p.w / 2);
     }
+    COLS = null;
+    if (fixed.length) {
+      COLS = { treeL: minX, treeR: maxX };
+      // the leaders: to the right of the tree, side by side
+      const lx = maxX + 150;
+      let lr = lx;
+      for (let r = 0; r <= maxRow; r++) {
+        let x = lx;
+        for (const p of fixed.filter((q) => q.lead && q.row === r).sort((a, b) => a.leadIdx - b.leadIdx)) {
+          p.x = x + p.w / 2;
+          x += p.w + GAP;
+        }
+        lr = Math.max(lr, x);
+      }
+      COLS.lead = [lx, lr];
+      // the foreign rulers: West (Greeks, Rome) and East (Seleucids, Parthia, Persia), to the left of the tree
+      const colW = (k) => Math.max(0, ...fixed.filter((p) => p.foreign === k).map((p) => p.w));
+      const wW = colW("west"), wE = colW("east");
+      const xW = minX - 170 - wW / 2, xE = xW - wW / 2 - 90 - wE / 2;
+      for (const p of fixed) if (p.foreign) p.x = p.foreign === "west" ? xW : xE;
+      COLS.west = [xW - wW / 2, xW + wW / 2];
+      COLS.east = [xE - wE / 2, xE + wE / 2];
+      minX = COLS.east[0];
+      maxX = lr;
+    }
     const pad = 220;
-    bounds = { x: minX - pad, y: -20, w: maxX - minX + pad * 2, h: rowTop(maxRow) + rowH(maxRow) + 60 };
+    bounds = { x: minX - pad, y: COLS ? -90 : -20, w: maxX - minX + pad * 2, h: rowTop(maxRow) + rowH(maxRow) + (COLS ? 130 : 60) };
   }
 
   let bounds;
+  let COLS = null;
 
   // ── svg ──
   const svg = $("#svg");
@@ -311,7 +353,8 @@
       // the layers of a generation: a dashed rule between them, marked earlier above and later below
       const tiers = Math.round((H - ROW_H) / TIER_H) + 1;
       if (tiers > 1) {
-        const rowPeople = people.filter((p) => p.row === r.row);
+        const rowPeople = people.filter((p) => p.row === r.row && !p.lead && !p.foreign);
+        if (!rowPeople.length) continue;
         const x1 = Math.min(...rowPeople.map((p) => p.x - p.w / 2)) - 24, x2 = Math.max(...rowPeople.map((p) => p.x + p.w / 2)) + 24;
         for (let t = 1; t < tiers; t++) {
           const ty = rowMid(r.row) + (t - 0.5 - (tiers - 1) / 2) * TIER_H;
@@ -327,8 +370,23 @@
     const yS = rowTop(SPLIT_ROW);
     const yE = rowTop(maxRow) + rowH(maxRow);
     // tint each side, so it is always clear which half is Eretz Israel and which Babylonia
-    el("rect", { class: "region-tint ey", x: 0, y: yS - 56, width: bounds.x + bounds.w + 4000, height: yE - yS + 56 }, gBands);
-    el("rect", { class: "region-tint bv", x: bounds.x - 4000, y: yS - 56, width: -bounds.x + 4000, height: yE - yS + 56 }, gBands);
+    const tR = COLS ? COLS.treeR + 60 : bounds.x + bounds.w + 4000, tL = COLS ? COLS.treeL - 60 : bounds.x - 4000;
+    el("rect", { class: "region-tint ey", x: 0, y: yS - 56, width: tR, height: yE - yS + 56 }, gBands);
+    el("rect", { class: "region-tint bv", x: tL, y: yS - 56, width: -tL, height: yE - yS + 56 }, gBands);
+    if (COLS) {
+      const yTop = rowTop(0) - 52;
+      const head = (x1, x2, title, sub) => {
+        const g = el("g", { class: "col-head" }, gBands);
+        el("line", { class: "col-rule", x1, x2, y1: yTop + 22, y2: yTop + 22 }, g);
+        el("text", { class: "col-title", x: (x1 + x2) / 2, y: yTop, "text-anchor": "middle" }, g).textContent = title;
+        if (sub) el("text", { class: "col-sub", x: (x1 + x2) / 2, y: yTop + 16, "text-anchor": "middle" }, g).textContent = sub;
+      };
+      head(COLS.lead[0], COLS.lead[1], "נשיאים וגדולי הדור", "לחיצה פותחת את דף החכם");
+      head(COLS.treeL, COLS.treeR, "מלכות, כהונה וראשות הגולה", "");
+      head(COLS.west[0] - 10, COLS.west[1] + 10, "שליטי המערב", "יוון, בית תלמי ורומא");
+      head(COLS.east[0] - 10, COLS.east[1] + 10, "שליטי המזרח", "בית סלווקוס, פרתיה ופרס");
+      for (const x of [COLS.lead[0] - 75, COLS.treeL - 85, COLS.west[0] - 45]) el("line", { class: "col-sep", x1: x, x2: x, y1: yTop - 20, y2: yE + 40 }, gBands);
+    }
     el("line", { class: "divider", x1: 0, x2: 0, y1: yS - 56, y2: yE }, gBands);
     const pill = (x, anchor, text, cls, y, big) => {
       const w = measure(text, 700, big ? 20 : 13) + (big ? 32 : 20);
@@ -376,7 +434,7 @@
     // nodes
     for (const p of people) {
       const g = el("g", {
-        class: `node p-${p.period}${isNasi(p) ? " nasi" : ""}${isRG(p) ? " rg" : ""}${isCtx(p) ? " ctx" : ""}${p.ghost ? " ghost" : ""}`,
+        class: `node p-${p.period}${isNasi(p) ? " nasi" : ""}${isRG(p) ? " rg" : ""}${isCtx(p) ? " ctx" : ""}${p.ghost ? " ghost" : ""}${p.lead ? " lead" : ""}${p.foreign ? " foreign " + p.foreign : ""}`,
         transform: `translate(${p.x},${p.y})`,
         tabindex: "0",
         role: "button",
@@ -646,6 +704,7 @@
 
   // ── edge filters ──
   const edgeOn = new Map(EDGE_TYPES.flatMap((t) => [[t.id, t.on], ...(t.also || []).map((a) => [a, t.on])]));
+  edgeOn.set("reign", true);
   function buildLegend() {
     const lp = $("#legend-periods");
     for (const pr of D.periods) {
@@ -1003,6 +1062,31 @@
     body.appendChild(s);
   }
 
+  // a foreign ruler: the stories, told about the sages, in which he appears
+  function renderMentions(p, body, page = false) {
+    if (!p.foreign) return;
+    const keys = [p.name, ...(p.aliases || [])].map(snorm).filter((k) => k.length > 2);
+    const words = (h) => " " + h + " ";
+    const found = allStories().filter((x) => Math.abs(x.row - p.row) <= 3 && keys.some((k) => words(x.hay).includes(" " + k + " ")));
+    if (!found.length) return;
+    const s = document.createElement("section");
+    s.className = "sgal" + (page ? " on-page" : "");
+    const head = document.createElement("div");
+    head.className = "sg-head";
+    const h = document.createElement(page ? "h2" : "h3");
+    h.textContent = "בסיפורי החכמים";
+    const n = document.createElement("span");
+    n.className = "sg-n";
+    n.textContent = found.length === 1 ? "סיפור אחד" : `${found.length} סיפורים`;
+    head.append(h, n);
+    const row = document.createElement("div");
+    row.className = "sg-row";
+    row.setAttribute("role", "list");
+    for (const x of found) row.appendChild(stvCard(x));
+    s.append(head, row);
+    body.appendChild(s);
+  }
+
   // the story page: picture, title, simple language or the original, and the way to the next story
   const sv = $("#story-view");
   let svOf = null, svIdx = 0, svReturn = null, svFrom = null;
@@ -1212,7 +1296,8 @@
       main.appendChild(sb);
     }
     if ((D.stories[p.id] || []).length) renderStories(p, main, true);
-    else main.appendChild(mk("p", "sp-empty", "עדיין לא נאספו כאן סיפורים על חכם זה."));
+    else if (!p.foreign) main.appendChild(mk("p", "sp-empty", "עדיין לא נאספו כאן סיפורים על חכם זה."));
+    renderMentions(p, main, true);
     renderQuotes(p, main, true);
 
     // the generation and what happened in it
@@ -1353,6 +1438,7 @@
     }
 
     renderStories(p, body);
+    renderMentions(p, body);
     renderQuotes(p, body);
 
     const R = relations(p);
@@ -1727,7 +1813,16 @@
       go.dataset.row = row + 1;
       body.appendChild(go);
     }
-    const royals = SETS.royal.people.filter((p) => p.row === row);
+    const royals = SETS.royal.people.filter((p) => p.row === row && !p.ghost && !p.foreign);
+    const foreignHere = SETS.royal.people.filter((p) => p.row === row && p.foreign);
+    if (foreignHere.length) {
+      const h = document.createElement("h3");
+      h.textContent = "שליטים זרים בדור";
+      const chips = document.createElement("div");
+      chips.className = "chips";
+      for (const p of foreignHere) chips.appendChild(chip(p, p.role));
+      body.append(h, chips);
+    }
     if (royals.length) {
       const h = document.createElement("h3");
       h.textContent = "מלכים, כהנים גדולים וראשי הגולה בדור";

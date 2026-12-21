@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const src = ["sages.txt", "sages-poster.txt"]
+const src = ["sages.txt", "sages-poster.txt", "rulers.txt"]
   .map((f) => readFileSync(join(here, "data", f), "utf8"))
   .join("\n"); // each file has its own [people] and [links] sections
 
@@ -81,6 +81,8 @@ const LANES = [
   ["pumb", "נהרדעא, פומבדיתא ומחוזא", "BV"],
   ["bavel", "שאר בבל", "BV"],
   ["rg", "ראשי הגולה", "BV"],
+  ["west", "שליטי המערב", "EY"],
+  ["east", "שליטי המזרח", "BV"],
 ];
 
 const LINK_TYPES = {
@@ -125,7 +127,8 @@ for (const [i, raw] of src.split("\n").entries()) {
     if (!LANES.some((l) => l[0] === lane)) errors.push(`line ${i + 1}: unknown lane ${lane}`);
     // kings, high priests and exilarchs who are not sages mark the period; they are not part of the sages' tree
     const SAGE_EXILARCHS = new Set(["mar_ukva", "yalta", "rabba_avuha", "mar_zutra", "huna_natan"]);
-    const ctx = lane === "malchut" || (lane === "rg" && !SAGE_EXILARCHS.has(id));
+    const foreign = lane === "west" || lane === "east";
+    const ctx = lane === "malchut" || foreign || (lane === "rg" && !SAGE_EXILARCHS.has(id));
     people.push({
       id,
       name,
@@ -135,6 +138,7 @@ for (const [i, raw] of src.split("\n").entries()) {
       place,
       lane,
       ctx,
+      ...(foreign ? { foreign: lane } : {}),
       years: bidi(years),
       note: bidi(note),
       aliases: aliases ? aliases.split(",").map((s) => s.trim()).filter(Boolean) : [],
@@ -331,12 +335,23 @@ const VISITS = existsSync(join(here, "data", "visit-sources.json")) ? JSON.parse
     if (!names.has(v.place)) errors.push(`visits: place without coordinates ${v.place}`);
   }
 }
+// the nasi or the great sages of each generation, shown beside the royal tree
+const LEADERS = readFileSync(join(here, "data", "leaders.txt"), "utf8")
+  .split("\n")
+  .filter((l) => l.trim() && !l.startsWith("#"))
+  .map((l) => {
+    const [row, list] = l.split("|");
+    const ids2 = list.trim().split(/\s+/);
+    for (const id of ids2) if (!people.some((p) => p.id === id)) errors.push(`leaders: unknown person ${id}`);
+    return { row: +row, ids: ids2 };
+  });
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
 
 const data = {
+  leaders: LEADERS,
   places: PLACES,
   gens: GENS.map(([id, row, period, label, years, note]) => ({ id, row, period, label, years: bidi(years), note })),
   rows: ROWS.map(([row, label, years]) => ({ row, label, years: bidi(years) })),

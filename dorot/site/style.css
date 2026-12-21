@@ -1322,3 +1322,18 @@ body.fp-on { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { #w-emp .emp-snap { transition: none; } #w-emp .emp.conq { animation: none; } }
 @media (min-width: 721px) { .w-time { inset-inline-start: auto; inset-inline-end: 10px; } }
+
+/* ---- royal view: leaders and foreign rulers ---- */
+.col-head .col-title { font-size: 17px; font-weight: 800; fill: var(--ink); }
+.col-head .col-sub { font-size: 12px; fill: var(--ink-3); }
+.col-head .col-rule { stroke: var(--line-2); stroke-width: 1.5; }
+.col-sep { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 6; }
+.node.lead .box { fill: #f6f3ec; stroke: #a59c8c; stroke-width: 1.2; stroke-dasharray: none; }
+.node.lead .name { fill: #5f584d; }
+.node.lead .sub { fill: #8a8273; }
+.node.foreign .box { fill: #f3f0ea; stroke: #8f8679; stroke-width: 1.3; }
+.node.foreign.west .box { fill: #f7ecea; stroke: #b3776c; }
+.node.foreign.east .box { fill: #eceff6; stroke: #7486ad; }
+.node.foreign .sub { fill: #7d7468; }
+.edge.reign { stroke: #a39a8b; stroke-width: 1.6; }
+.node.foreign .box, svg.royal .node.foreign .box { stroke-dasharray: none !important; }
