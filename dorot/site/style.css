@@ -712,7 +712,7 @@ body.page-on { overflow: hidden; }
 .sp-chain button.here { font-weight: 700; color: var(--ink); }
 .sp-chain button.here::before { background: var(--c); }
 @media (max-width: 900px) {
-  .sp-grid { grid-template-columns: 1fr; gap: 32px; }
+  .sp-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .sp-side { position: static; }
   .sp-nav button { max-width: 34vw; font-size: 13px; padding: 7px 10px; }
   .sp-back { font-size: 13.5px; padding: 7px 12px; }
