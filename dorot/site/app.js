@@ -987,7 +987,7 @@
 
   // the story page: picture, title, simple language or the original, and the way to the next story
   const sv = $("#story-view");
-  let svOf = null, svIdx = 0, svReturn = null;
+  let svOf = null, svIdx = 0, svReturn = null, svFrom = null;
   const vt = (fn) => (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches ? document.startViewTransition(fn) : fn());
   function fillStory(p, i) {
     const list = D.stories[p.id];
@@ -997,7 +997,7 @@
     const [c, t] = colorOf(p);
     sv.style.setProperty("--c", c);
     sv.style.setProperty("--t", t);
-    $("#sv-who").textContent = p.name;
+    $("#sv-who").textContent = svFrom === "stories" ? "מדור הסיפורים" : p.name;
     $("#sv-count").textContent = `${i + 1} מתוך ${list.length}`;
     $("#sv-prev").disabled = i === 0;
     $("#sv-next").disabled = i === list.length - 1;
@@ -1093,7 +1093,9 @@
       sv.hidden = true;
       document.body.classList.remove("story-on");
     });
-    if (svOf) history.replaceState(null, "", (pageOf === svOf && !page.hidden ? "#page/" : "#") + svOf.id.replace(/_/g, "-"));
+    if (svFrom === "stories" && currentView === "stories") history.replaceState(null, "", "#stories");
+    else if (svOf) history.replaceState(null, "", (pageOf === svOf && !page.hidden ? "#page/" : "#") + svOf.id.replace(/_/g, "-"));
+    svFrom = null;
     if (restore && svReturn && svReturn.focus) svReturn.focus({ preventScroll: true });
   }
   $("#sv-back").addEventListener("click", () => closeStory());
@@ -1776,6 +1778,7 @@
       b.addEventListener("click", () => {
         if (currentView === "chart") goRow(r.row);
         else if (currentView === "map") return setMapRow(r.row);
+        else if (currentView === "stories") { stvRow = r.row; return drawStories(); }
         else document.getElementById("gen-" + r.row)?.scrollIntoView({ block: "start" });
         setRailCurrent(r.row);
       });
@@ -1995,7 +1998,7 @@
     markTabs();
   }
   function markTabs() {
-    const cur = currentView === "list" || currentView === "map" ? currentView : SET === "royal" ? "royal" : "chart";
+    const cur = currentView === "list" || currentView === "map" || currentView === "stories" ? currentView : SET === "royal" ? "royal" : "chart";
     $$("[data-view]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === cur)));
   }
   function setView(v) {
@@ -2007,7 +2010,12 @@
     $("#chart-view").hidden = currentView !== "chart";
     $("#list-view").hidden = currentView !== "list";
     $("#map-view").hidden = currentView !== "map";
+    $("#stories-view").hidden = currentView !== "stories";
     document.body.dataset.view = currentView;
+    if (currentView === "stories") {
+      buildStories();
+      if (location.hash !== "#stories" && sv.hidden) history.replaceState(null, "", "#stories");
+    }
     if (currentView === "map") {
       if (mapRow >= 0 || railRow < 0) drawMap();
       else setMapRow(railRow);
@@ -2020,12 +2028,112 @@
   $$("[data-view-link]").forEach((a) => a.addEventListener("click", () => setView(a.dataset.viewLink)));
   $("[role=tablist]").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
-    const order = ["chart", "royal", "map", "list"];
-    const cur = currentView === "list" || currentView === "map" ? currentView : SET === "royal" ? "royal" : "chart";
-    const next = order[(order.indexOf(cur) + (e.key === "ArrowLeft" ? 1 : 3)) % 4];
+    const order = ["chart", "royal", "map", "stories", "list"];
+    const cur = currentView === "list" || currentView === "map" || currentView === "stories" ? currentView : SET === "royal" ? "royal" : "chart";
+    const next = order[(order.indexOf(cur) + (e.key === "ArrowLeft" ? 1 : order.length - 1)) % order.length];
     setView(next);
     $(`[data-view="${next}"]`).focus();
   });
+
+
+  // ── the stories section: every story, by generation ──
+  const GEN_ROW = new Map(D.gens.map((g) => [g.id, g.row]));
+  let stvRow = -1, stvRegion = "", stvBuilt = false;
+  function allStories() {
+    // one card per story: a story told about several sages appears once, under all their names
+    const seen = new Map();
+    for (const p of ALL) {
+      (D.stories[p.id] || []).forEach((st, i) => {
+        const key = (st.src[0] && st.src[0].url) + "|" + st.title.replace(/["״]/g, "");
+        const near = (st.src[0] && st.src[0].url) || st.title;
+        const have = seen.get(key) || [...seen.values()].find((x) => x.near === near && x.row === GEN_ROW.get(p.gen));
+        if (have) { if (!have.who.includes(p)) have.who.push(p); return; }
+        seen.set(key, { st, i, p, who: [p], near, row: GEN_ROW.get(p.gen), region: p.region });
+      });
+    }
+    return [...seen.values()];
+  }
+  function stvCard(x) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "sg-card";
+    card.setAttribute("role", "listitem");
+    const cover = storyCover(x.st, x.p);
+    const t = document.createElement("span");
+    t.className = "sg-title";
+    t.textContent = x.st.title;
+    const w = document.createElement("span");
+    w.className = "sg-who";
+    w.textContent = x.who.map((q) => q.name).join(" · ");
+    const r = document.createElement("span");
+    r.className = "sg-ref";
+    r.textContent = storyRef(x.st);
+    card.append(cover, t, w, r);
+    card.setAttribute("aria-label", `${x.st.title}, ${w.textContent}`);
+    card.addEventListener("click", () => { svFrom = "stories"; openStory(x.p, x.i, cover); });
+    return card;
+  }
+  function buildStories() {
+    const items = allStories();
+    const rowsWith = D.rows.filter((r) => items.some((x) => x.row === r.row));
+    if (!stvBuilt) {
+      stvBuilt = true;
+      const chips = $("#stv-gens");
+      const mk = (row, label, years) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "stv-chip";
+        b.dataset.row = row;
+        b.innerHTML = "";
+        const l = document.createElement("span");
+        l.textContent = label;
+        b.appendChild(l);
+        if (years) { const y = document.createElement("small"); y.textContent = years; b.appendChild(y); }
+        b.addEventListener("click", () => { stvRow = +row; drawStories(); });
+        chips.appendChild(b);
+      };
+      mk(-1, "כל הדורות");
+      for (const r of rowsWith) mk(r.row, r.label, r.years);
+      for (const b of $$("#stv-region button")) b.addEventListener("click", () => { stvRegion = b.dataset.r; drawStories(); });
+    }
+    drawStories(items, rowsWith);
+  }
+  function drawStories(items = allStories(), rowsWith = D.rows.filter((r) => items.some((x) => x.row === r.row))) {
+    for (const b of $$("#stv-gens .stv-chip")) b.setAttribute("aria-pressed", String(+b.dataset.row === stvRow));
+    for (const b of $$("#stv-region button")) b.setAttribute("aria-pressed", String(b.dataset.r === stvRegion));
+    const body = $("#stv-body");
+    body.textContent = "";
+    let shown = 0;
+    for (const r of rowsWith) {
+      if (stvRow >= 0 && r.row !== stvRow) continue;
+      const list = items.filter((x) => x.row === r.row && (!stvRegion || x.region === stvRegion));
+      if (!list.length) continue;
+      shown += list.length;
+      const sec = document.createElement("section");
+      sec.className = "stv-gen";
+      const h = document.createElement("h3");
+      h.textContent = r.label;
+      const y = document.createElement("span");
+      y.className = "stv-years";
+      y.textContent = `${r.years} · ${list.length === 1 ? "סיפור אחד" : list.length + " סיפורים"}`;
+      h.appendChild(y);
+      const grid = document.createElement("div");
+      grid.className = "stv-grid";
+      grid.setAttribute("role", "list");
+      for (const x of list) grid.appendChild(stvCard(x));
+      sec.append(h, grid);
+      body.appendChild(sec);
+    }
+    if (!shown) {
+      const e = document.createElement("p");
+      e.className = "stv-empty";
+      e.textContent = "אין סיפורים בבחירה הזאת.";
+      body.appendChild(e);
+    }
+    $("#stv-sub").textContent = stvRow < 0 && !stvRegion
+      ? `${items.length} סיפורים מן התלמוד הבבלי, הירושלמי, המדרשים והזוהר, לפי סדר הדורות. לכל סיפור יש מקור ושפה פשוטה.`
+      : `${shown} סיפורים בבחירה הזאת, מתוך ${items.length}.`;
+  }
 
   // ── map: where the sages lived, generation by generation ──
   const G = window.MAPGEO;
@@ -2351,6 +2459,7 @@
       return;
     }
     if (h === "map") return setView("map");
+    if (h === "stories") return setView("stories");
     const id = h.replace(/-/g, "_");
     if (id && byId.has(id)) {
       closePage();

@@ -116,7 +116,7 @@ yaakov_korshai|רבי יעקב בן קורשי|T4|||||רבו של רבי יהו�
 abba_shaul|אבא שאול|T4|||||מסר מידות ומנהגי המקדש.||
 yehoshua_korcha|רבי יהושע בן קרחה|T4|||||חכם בדור אושא.||
 eliezer_yaakov2|רבי אליעזר בן יעקב (השני)|T4|||||מתלמידי רבי עקיבא.||
-chanina_akavya|רבי חנינא בן עקביא|T4|||||"רצה הקב"ה לזכות את ישראל, לפיכך הרבה להם תורה ומצוות".||
+chanina_akavya|רבי חנניה בן עקשיא|T4|||||"רצה הקב"ה לזכות את ישראל, לפיכך הרבה להם תורה ומצוות". (אינו רבי חנינא בן עקביא, תנא אחר באותו דור.)|חנניה בן עקשיא|
 nehorai|רבי נהוראי|T4|||||"הוי גולה למקום תורה". יש המזהים אותו עם רבי מאיר.||
 
 # ─── תנאים, דור חמישי ───
@@ -470,3 +470,16 @@ T chelbo > berechya
 T yitzchak_nafcha shmuel_nachmani ami > chelbo
 C chelbo ~ yose_chanina
 T yirmeya > chizkiya_a5?
+H rg_zaken > shimon_netanel
+T yehoshua > ben_azai?
+T eliezer yishmael > matya_charash
+C yochanan_nuri ~ akiva
+T yishmael > yehuda_ilai
+T yehoshua tarfon > elazar_shamua
+K acher > yaakov_korshai? : בן בתו, לפי הבבלי
+T elazar_shamua > isi_yehuda
+C yehoshua_korcha ~ meir rashbag2
+T yehuda_ilai > yishmael_ry
+T yishmael_ry > chanina_chama
+C yishmael_ry ~ chiya
+T meir > shimon_menasya

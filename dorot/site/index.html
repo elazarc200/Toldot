@@ -32,6 +32,7 @@
     <button role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-view" data-view="chart">חכמים</button>
     <button role="tab" id="tab-royal" aria-selected="false" aria-controls="chart-view" data-view="royal"><span class="t-full">מלכות וכהונה</span><span class="t-short">מלכות</span></button>
     <button role="tab" id="tab-map" aria-selected="false" aria-controls="map-view" data-view="map">מפה</button>
+    <button role="tab" id="tab-stories" aria-selected="false" aria-controls="stories-view" data-view="stories">סיפורים</button>
     <button role="tab" id="tab-list" aria-selected="false" aria-controls="list-view" data-view="list">רשימה</button>
   </div>
 
@@ -107,6 +108,23 @@
     </div>
     <div class="map-cities" id="map-cities"></div>
     <p class="map-note">מיקום הערים בארץ ישראל מבוסס על זיהוי מקובל. בבבל רוב המקומות מזוהים רק בקירוב (לפי Babylonia Judaica של אופנהיימר), ולכן מיקומם משוער. קווי החוף, הנהרות והאגמים: Natural Earth.</p>
+  </section>
+
+  <section id="stories-view" class="stv" role="tabpanel" aria-labelledby="tab-stories" hidden>
+    <div class="stv-head">
+      <p class="map-kicker">כל הסיפורים, מכל הדורות</p>
+      <h2>מדור סיפורים</h2>
+      <p class="stv-sub" id="stv-sub"></p>
+    </div>
+    <div class="stv-filters">
+      <div class="stv-chips" id="stv-gens" role="group" aria-label="סינון לפי דור"></div>
+      <div class="seg stv-region" id="stv-region" role="group" aria-label="סינון לפי ארץ">
+        <button type="button" data-r="" aria-pressed="true">הכל</button>
+        <button type="button" data-r="EY" aria-pressed="false">ארץ ישראל</button>
+        <button type="button" data-r="BV" aria-pressed="false">בבל</button>
+      </div>
+    </div>
+    <div class="stv-body" id="stv-body"></div>
   </section>
 
   <section id="list-view" class="list" role="tabpanel" aria-labelledby="tab-list" hidden tabindex="-1"></section>
