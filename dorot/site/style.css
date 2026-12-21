@@ -1493,4 +1493,4 @@ html, body { touch-action: pan-x pan-y; }
 .qt [hidden] { display: none; }
 /* open card: a slightly heavier quote stands out from the explanation around it */
 .qt.qt.open blockquote { font-family: "Heebo", sans-serif; font-weight: 600; }
-.qt.open blockquote::before, .qt.open blockquote::after { content: '"'; }
+.qt.open .qt-words::before, .qt.open .qt-words::after { content: '"'; }

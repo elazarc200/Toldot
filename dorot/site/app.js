@@ -2589,13 +2589,21 @@
     return card;
   }
   // a saying: the words, a short explanation when needed, who said it and where – the source opens Sefaria
+  // A closing {{source}} stays outside the quotation marks that the open card draws around the words.
+  function quoteBlock(text) {
+    const b = document.createElement("blockquote");
+    const m = text.match(/^(.*?)\s*\{\{((?:(?!\{\{).)*)\}\}\s*([.!?]?)$/);
+    b.appendChild(rich(hx("span", "qt-words"), m ? m[1] + m[3] : text));
+    if (m) b.append(" ", rich(document.createElement("span"), `{{${m[2]}}}`));
+    return b;
+  }
+
   function quoteCard(q, p, withWho) {
     const f = document.createElement("figure");
     f.className = "qt";
     const [c] = colorOf(p);
     f.style.setProperty("--c", c);
-    const b = document.createElement("blockquote");
-    rich(b, q.text);
+    const b = quoteBlock(q.text);
     f.appendChild(b);
     moreBox(f, q, b);
     const cap = document.createElement("figcaption");
@@ -2658,8 +2666,7 @@
   function saidCard(q) {
     const f = document.createElement("figure");
     f.className = "qt qt-said";
-    const bq = document.createElement("blockquote");
-    rich(bq, q.text);
+    const bq = quoteBlock(q.text);
     f.appendChild(bq);
     const who = document.createElement("p");
     who.className = "qt-by";
