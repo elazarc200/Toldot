@@ -9,6 +9,19 @@
 
   // ── constants ──
   const ROW_H = 160; // tall rows leave room for the links between generations
+  // a generation can hold several layers in time: a father above his son, a teacher above a student of the same
+  // generation, one high priest above the one who followed him. Each extra layer makes the row taller.
+  const TIER_H = 62;
+  let ROW_TOP = [], ROW_HT = [];
+  const rowTop = (r) => ROW_TOP[r] ?? r * ROW_H;
+  const rowH = (r) => ROW_HT[r] ?? ROW_H;
+  const rowMid = (r) => rowTop(r) + rowH(r) / 2;
+  const rowAt = (y) => {
+    let r = 0;
+    while (r < ROW_TOP.length - 1 && y >= ROW_TOP[r + 1]) r++;
+    return r;
+  };
+  const LAYERED = new Set(["teacher", "parent", "succession", "inlaw"]);
   const NODE_H = 46;
   const NODE_H1 = 34;
   const GAP = 16;
@@ -98,10 +111,29 @@
       const marks = (isNasi(p) || isHead(p) || isRG(p)) ? 16 : 0;
       p.w = Math.ceil(Math.max(measure(p.name, 600, 15) + marks, p.sub ? measure(p.sub, 400, 12) : 0) + 26);
       p.h = p.sub ? NODE_H : NODE_H1;
-      p.y = p.row * ROW_H + ROW_H / 2;
+      p.tier = 0;
     }
     const rows = [];
     for (let r = 0; r <= maxRow; r++) rows.push(people.filter((p) => p.row === r));
+    // layers: the longest chain of "earlier > later" links inside the generation
+    const inRow = links.filter((l) => l.a.row === l.b.row && LAYERED.has(l.type) && !!l.a.ctx === !!l.b.ctx);
+    for (let it = 0; it < 12; it++) {
+      let moved = false;
+      for (const l of inRow) {
+        const [from, to] = l.forward === false ? [l.b, l.a] : [l.a, l.b];
+        if (to.tier < from.tier + 1 && from.tier < 8) { to.tier = from.tier + 1; moved = true; }
+      }
+      if (!moved) break;
+    }
+    ROW_TOP = []; ROW_HT = [];
+    let top = 0;
+    for (let r = 0; r <= maxRow; r++) {
+      const tiers = Math.max(0, ...rows[r].map((p) => p.tier)) + 1;
+      ROW_TOP[r] = top;
+      ROW_HT[r] = ROW_H + (tiers - 1) * TIER_H;
+      top += ROW_HT[r];
+      for (const p of rows[r]) p.y = rowMid(r) + (p.tier - (tiers - 1) / 2) * TIER_H;
+    }
 
     const neighbours = (p, dir) => {
       const out = [];
@@ -114,7 +146,11 @@
           if (o.row === p.row && o.region === p.region) out.push([o, 1.5, true]);
           continue;
         }
-        if (o.row === p.row) continue;
+        if (o.row === p.row) {
+          // a link to another layer of the same generation pulls like a link to the next row
+          if (o.tier !== p.tier && LAYERED.has(l.type)) out.push([o, l.type === "parent" ? 2.4 : 1.6, true]);
+          continue;
+        }
         if (dir < 0 && o.row > p.row) continue;
         if (dir > 0 && o.row < p.row) continue;
         // keep the long nesiim succession chain from dragging everything sideways
@@ -127,10 +163,19 @@
     const place = (row, desired) => {
       // groups: whole row, or EY (right) and Babylonia (left) after the split
       const split = row.length && row[0].row >= SPLIT_ROW;
-      const groups = split
+      const halves = split
         ? [row.filter((p) => p.region !== "BV"), row.filter((p) => p.region === "BV")]
         : [row];
-      groups.forEach((g, gi) => {
+      // nodes collide only with nodes of the same layer
+      const groups = [], side = [];
+      halves.forEach((h, hi) => {
+        for (const t of [...new Set(h.map((p) => p.tier))]) {
+          groups.push(h.filter((p) => p.tier === t));
+          side.push(hi);
+        }
+      });
+      groups.forEach((g, k) => {
+        const gi = side[k];
         g.sort((a, b) => desired.get(a) - desired.get(b) || a.idx - b.idx);
         const n = g.length;
         if (!n) return;
@@ -203,7 +248,7 @@
       maxX = Math.max(maxX, p.x + p.w / 2);
     }
     const pad = 220;
-    bounds = { x: minX - pad, y: -20, w: maxX - minX + pad * 2, h: (maxRow + 1) * ROW_H + 60 };
+    bounds = { x: minX - pad, y: -20, w: maxX - minX + pad * 2, h: rowTop(maxRow) + rowH(maxRow) + 60 };
   }
 
   let bounds;
@@ -237,19 +282,33 @@
     // row bands with labels on both sides
     bandEls.length = 0;
     for (const r of D.rows) {
-      const y = r.row * ROW_H;
-      bandEls[r.row] = el("rect", { class: "band" + (r.row % 2 ? " alt" : ""), x: bounds.x - 4000, y, width: bounds.w + 8000, height: ROW_H }, gBands);
+      const y = rowTop(r.row), H = rowH(r.row);
+      bandEls[r.row] = el("rect", { class: "band" + (r.row % 2 ? " alt" : ""), x: bounds.x - 4000, y, width: bounds.w + 8000, height: H }, gBands);
       // the svg is right-to-left: "start" is the right edge of the text
       for (const [side, anchor] of [[bounds.x + 16, "end"]]) {
-        const t = el("text", { class: "band-label", x: side, y: y + ROW_H / 2 - 2, "text-anchor": anchor }, gBands);
+        const t = el("text", { class: "band-label", x: side, y: y + H / 2 - 2, "text-anchor": anchor }, gBands);
         t.textContent = r.label;
-        const t2 = el("text", { class: "band-years", x: side, y: y + ROW_H / 2 + 15, "text-anchor": anchor }, gBands);
+        const t2 = el("text", { class: "band-years", x: side, y: y + H / 2 + 15, "text-anchor": anchor }, gBands);
         t2.textContent = r.years;
+      }
+      // the layers of a generation: a dashed rule between them, marked earlier above and later below
+      const tiers = Math.round((H - ROW_H) / TIER_H) + 1;
+      if (tiers > 1) {
+        const rowPeople = people.filter((p) => p.row === r.row);
+        const x1 = Math.min(...rowPeople.map((p) => p.x - p.w / 2)) - 24, x2 = Math.max(...rowPeople.map((p) => p.x + p.w / 2)) + 24;
+        for (let t = 1; t < tiers; t++) {
+          const ty = rowMid(r.row) + (t - 0.5 - (tiers - 1) / 2) * TIER_H;
+          el("line", { class: "tier-rule", x1, x2, y1: ty, y2: ty }, gBands);
+        }
+        const tl = el("text", { class: "tier-note", x: x2 + 10, y: rowMid(r.row) - ((tiers - 1) / 2) * TIER_H + 4, "text-anchor": "end" }, gBands);
+        tl.textContent = "מוקדם ↑";
+        const tl2 = el("text", { class: "tier-note", x: x2 + 10, y: rowMid(r.row) + ((tiers - 1) / 2) * TIER_H + 4, "text-anchor": "end" }, gBands);
+        tl2.textContent = "מאוחר ↓";
       }
     }
     // the divider between Eretz Israel and Babylonia
-    const yS = SPLIT_ROW * ROW_H;
-    const yE = (maxRow + 1) * ROW_H;
+    const yS = rowTop(SPLIT_ROW);
+    const yE = rowTop(maxRow) + rowH(maxRow);
     // tint each side, so it is always clear which half is Eretz Israel and which Babylonia
     el("rect", { class: "region-tint ey", x: 0, y: yS - 56, width: bounds.x + bounds.w + 4000, height: yE - yS + 56 }, gBands);
     el("rect", { class: "region-tint bv", x: bounds.x - 4000, y: yS - 56, width: -bounds.x + 4000, height: yE - yS + 56 }, gBands);
@@ -264,15 +323,20 @@
     pill(14, "end", "ארץ ישראל", "ey", yS - 28, true);
     pill(-14, "start", "בבל", "bv", yS - 28, true);
     for (let r = SPLIT_ROW + 1; r <= maxRow; r++) {
-      pill(10, "end", "ארץ ישראל", "ey", r * ROW_H + 16, false);
-      pill(-10, "start", "בבל", "bv", r * ROW_H + 16, false);
+      pill(10, "end", "ארץ ישראל", "ey", rowTop(r) + 16, false);
+      pill(-10, "start", "בבל", "bv", rowTop(r) + 16, false);
     }
 
     // edges
     for (const l of links) {
       const { a, b } = l;
       let d;
-      if (a.row === b.row) {
+      if (a.row === b.row && a.tier !== b.tier) {
+        const [top, bot] = a.tier < b.tier ? [a, b] : [b, a];
+        const y1 = top.y + top.h / 2, y2 = bot.y - bot.h / 2;
+        const my = (y2 - y1) * 0.5;
+        d = `M${top.x},${y1} C${top.x},${y1 + my} ${bot.x},${y2 - my} ${bot.x},${y2}`;
+      } else if (a.row === b.row) {
         const [p, q] = a.x < b.x ? [a, b] : [b, a];
         const x1 = p.x + p.w / 2 - 6, x2 = q.x - q.w / 2 + 6;
         const yb = a.y + a.h / 2;
@@ -406,7 +470,7 @@
     const sx1 = minX * k + x, sx2 = maxX * k + x;
     if (sx2 < 40 || sx1 > r.width - 40) x = r.width / 2 - ((minX + maxX) / 2) * k;
     // put the row on the reading line (40% down), where the current row is taken from
-    animateTo({ k, x, y: r.height * readLine() - (row + 0.5) * ROW_H * k });
+    animateTo({ k, x, y: r.height * readLine() - rowMid(row) * k });
   };
 
   let drag = null;
@@ -1574,10 +1638,10 @@
   $("#eras-toggle").addEventListener("click", () => setEraMode(eraMode === "off" ? eraWidth : eraWidth === "full" ? "compact" : "full"));
   function syncEras() {
     if (!eraBlocks.length) return;
-    const H = ROW_H * view.k;
     for (let r = 0; r <= maxRow; r++) {
       const b = eraBlocks[r];
-      const top = r * H + view.y;
+      const H = rowH(r) * view.k;
+      const top = rowTop(r) * view.k + view.y;
       b.style.transform = `translateY(${top}px)`;
       b.style.height = H + "px";
       b.classList.toggle("tiny", H < 70);
@@ -1764,10 +1828,10 @@
       if (currentView !== "chart") return;
       const r = svgSize();
       // the rows on screen are marked in the rail; the one at the reading line is the current one
-      const first = Math.floor(-view.y / view.k / ROW_H), last = Math.floor((r.height - view.y) / view.k / ROW_H);
+      const first = rowAt(-view.y / view.k), last = rowAt((r.height - view.y) / view.k);
       railItems.forEach((b, i) => b.classList.toggle("in-view", i >= first && i <= last));
       const yWorld = (r.height * readLine() - view.y) / view.k;
-      setRailCurrent(Math.max(0, Math.min(maxRow, Math.floor(yWorld / ROW_H))));
+      setRailCurrent(Math.max(0, Math.min(maxRow, rowAt(yWorld))));
     });
   }
 

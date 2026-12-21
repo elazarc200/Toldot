@@ -967,3 +967,7 @@ body.story-on { overflow: hidden; }
 }
 @keyframes sv-in { from { opacity: 0; transform: translateY(16px) scale(.985); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sg-card, .story-view { transition: none; animation: none; } }
+/* the layers inside a generation */
+.tier-rule { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 5; opacity: .8; }
+.tier-note { font-size: 11px; fill: var(--ink-3); letter-spacing: .02em; }
+svg.royal .tier-note, .tier-note { pointer-events: none; }
