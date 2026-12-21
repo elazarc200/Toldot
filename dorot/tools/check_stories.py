@@ -39,10 +39,7 @@ for s in stories:
     for l in body:
         plain = re.sub(r"\{\{.*?\}\}", "", l)
         if l.startswith("@"):
-            if not re.match(r"^@[^:]{2,40}: \S", l):
-                bad(f"שורת דיבור לא תקינה: {l[:40]}")
-        elif re.search(r':\s*"', plain):
-            bad(f'דיבור ישיר בתוך פסקה, צריך שורת "@דובר:": {plain[:50]}')
+            bad(f"כתיבה כמחזה; צריך סיפור, למשל 'אמר לו רבי דוסא: ...': {l[:40]}")
         if len(plain) > 420:
             bad(f"פסקה ארוכה מדי ({len(plain)} תווים): {plain[:40]}")
     for l in s["lines"]:

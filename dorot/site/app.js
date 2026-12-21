@@ -1294,14 +1294,10 @@
       for (const line of st.intro) box.appendChild(rich(hx("p"), line));
       easy.appendChild(box);
     }
-    // "== x" is a scene heading, "@who: words" is a line of speech with its speaker
+    // "== x" is a scene heading
     for (const line of st.text) {
       if (line.startsWith("== ")) { easy.appendChild(hx("h3", "sv-scene", line.slice(3))); continue; }
-      const say = line.match(/^@([^:]+):\s*(.*)$/);
-      const para = hx("p", say ? "sv-say" : null);
-      if (say) para.appendChild(hx("b", "sv-who-says", say[1]));
-      rich(para, say ? say[2] : line);
-      easy.appendChild(para);
+      easy.appendChild(rich(hx("p"), line));
     }
     if (st.lesson) {
       const les = document.createElement("p");
@@ -2686,7 +2682,7 @@
     });
     return el;
   }
-  const bare = (text) => String(text).replace(/\s*\{\{.*?\}\}/g, "").replace(/^(== |@)/, "");
+  const bare = (text) => String(text).replace(/\s*\{\{.*?\}\}/g, "").replace(/^== /, "");
   function moreBox(f, q, before) {
     if (!q.pre && !q.ctx && !q.note) return;
     const parts = [];
