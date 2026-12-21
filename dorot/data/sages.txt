@@ -438,7 +438,7 @@ P yosef_chama > rava
 C abaye ~ rava : הוויות דאביי ורבא
 T abaye > rav_papa huna_yehoshua rav_zvid
 T rava > rav_papa huna_yehoshua papi mesharsheya rav_kahana2 ravina1 kahana_pumb? : תלמידי רבא
-C rava ~ nachman_yitzchak
+T rava > nachman_yitzchak : תלמידו המובהק
 C rav_papa ~ huna_yehoshua
 C rava ~ acha_yaakov
 
@@ -483,3 +483,53 @@ T yehuda_ilai > yishmael_ry
 T yishmael_ry > chanina_chama
 C yishmael_ry ~ chiya
 T meir > shimon_menasya
+T meir > bar_kappara
+T rebbi > abba_bar_abba
+T abba_bar_abba > mar_ukva
+C abba_bar_abba ~ levi_sisi
+T r_yannai > reish_lakish rav?
+C yonatan_elazar ~ chanina_chama ryb_levi
+T rg3 chiya > yehuda_nesia1
+T yehuda_nesia1 > reish_lakish simlai
+C yehuda_nesia1 ~ oshaya
+T ryb_levi > shmuel_nachmani
+T yose_chanina > abbahu
+T oshaya > ami
+T shmuel rav rav_huna > assi
+T elazar_pedat > chiya_abba
+C chiya_abba ~ ami assi abbahu
+T abba_kahana > berechya
+T yochanan > shimon_pazi
+C shimon_pazi ~ elazar_pedat zeira
+T yochanan reish_lakish elazar_pedat chanina_chama > ila
+T elazar_pedat > ulla
+T zeira ila > yona
+T chagai > mana
+T zeira > chagai
+T abbahu > chizkiya_a5
+T chizkiya_a5 > mana
+T rav_assi > rav_yehuda
+C rav_assi ~ shmuel rav_kahana1
+H chanan_rava > rav_chisda
+T rav > rabba_avuha matna
+T ada_ahava > rav_nachman?
+T rav_huna > giddel
+T rav_huna yirmeya_abba > rav_sheshet
+T rav_sheshet > yosef_chama
+C rav_sheshet ~ rav_nachman
+T rav_chisda > rami_chama
+C rami_chama ~ rava
+T rav_huna > acha_yaakov
+T rav_chisda > nachman_yitzchak
+C rav_chama ~ rav_papa
+C papi ~ rav_papa huna_yehoshua
+C mesharsheya ~ rav_papa
+T rav_kahana2 rav_ashi ameimar mar_zutra > acha_rava
+C acha_rava ~ ravina1
+T rav_papa papi > mar_zutra
+C ameimar ~ mar_zutra
+T rav_papa ameimar > huna_natan
+T rav_papa > idi_avin
+T rabba_tosfaa > ravina2
+C mareimar ~ mar_zutra
+C acha_difti ~ ravina1
