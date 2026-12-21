@@ -1196,6 +1196,7 @@
     }
     if ((D.stories[p.id] || []).length) renderStories(p, main, true);
     else main.appendChild(mk("p", "sp-empty", "עדיין לא נאספו כאן סיפורים על חכם זה."));
+    renderQuotes(p, main, true);
 
     // the generation and what happened in it
     const e = eraByRow.get(p.row);
@@ -1335,6 +1336,7 @@
     }
 
     renderStories(p, body);
+    renderQuotes(p, body);
 
     const R = relations(p);
     const sec = (title, arr) => {
@@ -1868,6 +1870,13 @@
         sb.textContent = ns === 1 ? "סיפור" : `${ns} סיפורים`;
         n.append(" ", sb);
       }
+      const nq = (D.quotes && D.quotes[p.id] || []).length;
+      if (nq) {
+        const qb = document.createElement("span");
+        qb.className = "c-stories c-quotes";
+        qb.textContent = nq === 1 ? "אמרה" : `${nq} אמרות`;
+        n.append(" ", qb);
+      }
       b.appendChild(n);
       const meta = [p.role, p.place, p.years].filter(Boolean).join(" · ");
       if (meta) {
@@ -1923,6 +1932,14 @@
           li.textContent = ev;
           box.querySelector("ul").appendChild(li);
         }
+        // the full chapter about this period, in the era window
+        const more = document.createElement("button");
+        more.type = "button";
+        more.className = "era-more";
+        more.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h5.2a2 2 0 0 1 2 2V16a1.6 1.6 0 0 0-1.6-1.6H4zM16 4.5h-4.8a2 2 0 0 0-2 2"/><path d="M16 4.5v9.9h-4.8"/></svg><span>על התקופה – הסבר מורחב</span>';
+        more.setAttribute("aria-label", "הסבר מורחב על התקופה: " + r.label);
+        more.addEventListener("click", (ev) => { ev.stopPropagation(); openEra(r.row); });
+        box.appendChild(more);
         sec.appendChild(box);
       }
       const cols = document.createElement("div");
@@ -2037,9 +2054,45 @@
   });
 
 
-  // ── the stories section: every story, by generation ──
+  // ── the stories section: every story and every saying; search, source filter, two orders ──
   const GEN_ROW = new Map(D.gens.map((g) => [g.id, g.row]));
   let stvRow = -1, stvRegion = "", stvBuilt = false;
+  let stvMode = "stories", stvKind = "", stvSort = "gen", stvQ = "";
+  // the order of the books: Mishnah, Bavli, Yerushalmi (in the order of the Shas), midrashim, Zohar
+  const SHAS = ["Berakhot", "Peah", "Demai", "Kilayim", "Sheviit", "Terumot", "Maasrot", "Maaser_Sheni", "Challah", "Orlah", "Bikkurim",
+    "Shabbat", "Eruvin", "Pesachim", "Shekalim", "Yoma", "Sukkah", "Beitzah", "Rosh_Hashanah", "Taanit", "Megillah", "Moed_Katan", "Chagigah",
+    "Yevamot", "Ketubot", "Nedarim", "Nazir", "Sotah", "Gittin", "Kiddushin",
+    "Bava_Kamma", "Bava_Metzia", "Bava_Batra", "Sanhedrin", "Makkot", "Shevuot", "Eduyot", "Avodah_Zarah", "Pirkei_Avot", "Horayot",
+    "Zevachim", "Menachot", "Chullin", "Bekhorot", "Arakhin", "Temurah", "Keritot", "Meilah", "Tamid", "Middot", "Niddah"];
+  const MIDR = ["Bereshit_Rabbah", "Shemot_Rabbah", "Vayikra_Rabbah", "Bamidbar_Rabbah", "Devarim_Rabbah", "Shir_HaShirim_Rabbah", "Ruth_Rabbah",
+    "Eikhah_Rabbah", "Kohelet_Rabbah", "Esther_Rabbah", "Midrash_Tanchuma", "Avot_DeRabbi_Natan", "Midrash_Mishlei"];
+  const CORPUS = ["משנה", "תלמוד בבלי", "תלמוד ירושלמי", "מדרשים", "זוהר"];
+  const KIND_OF = (cat) => (cat === "בבלי" || cat === "ירושלמי" || cat === "משנה" || cat === "זוהר" ? cat : "מדרש");
+  function srcInfo(s) {
+    const path = decodeURIComponent((s.url || "").split("sefaria.org.il/")[1] || "");
+    const dot = path.indexOf(".");
+    const book = dot < 0 ? path : path.slice(0, dot);
+    const kind = KIND_OF(s.cat);
+    const corpus = ["משנה", "בבלי", "ירושלמי", "מדרש", "זוהר"].indexOf(kind);
+    const key = book.replace(/^Jerusalem_Talmud_|^Mishnah_/, "");
+    let bi = corpus === 3 ? MIDR.indexOf(key) : corpus === 4 ? 0 : SHAS.indexOf(key);
+    if (bi < 0) bi = 98;
+    // the place inside the book: daf and side, or chapter and paragraph
+    let pos = 0;
+    path.slice(dot + 1).split("-")[0].split(".").slice(0, 3).forEach((t, j) => {
+      const m = t.match(/^(\d+)([ab])?/);
+      const n = m ? +m[1] * (m[2] ? 2 : 1) + (m[2] === "b" ? 1 : 0) : 0;
+      pos += n * [1e6, 1e3, 1][j];
+    });
+    // the book's Hebrew name: the reference without its numbers
+    const raw = s.he || "";
+    const he = (/[.:]$/.test(raw) ? raw.replace(/\s+[א-ת"׳״']{1,5}[.:]$/, "") : raw.replace(/(\s+[אבגדהוזחטיכלמנסעפצקרשת]{1,3},)+\s+[אבגדהוזחטיכלמנסעפצקרשת]{1,3}$/, "")).replace(/^ירושלמי\s+/, "");
+    const book_he = corpus === 4 ? "זוהר" : he;
+    return { corpus, bi, pos, book, book_he, kind, order: corpus * 1e11 + bi * 1e9 + pos };
+  }
+  // search: no niqqud, no quotation marks, final letters as plain ones
+  const FIN = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+  const snorm = (t) => (t || "").replace(/[\u0591-\u05c7]/g, "").replace(/["'״׳”“]/g, "").replace(/[ךםןףץ]/g, (c) => FIN[c]).toLowerCase();
   function allStories() {
     // one card per story: a story told about several sages appears once, under all their names
     const seen = new Map();
@@ -2049,11 +2102,26 @@
         const near = (st.src[0] && st.src[0].url) || st.title;
         const have = seen.get(key) || [...seen.values()].find((x) => x.near === near && x.row === GEN_ROW.get(p.gen));
         if (have) { if (!have.who.includes(p)) have.who.push(p); return; }
-        seen.set(key, { st, i, p, who: [p], near, row: GEN_ROW.get(p.gen), region: p.region });
+        seen.set(key, { st, i, p, who: [p], near, row: GEN_ROW.get(p.gen), region: p.region, info: srcInfo(st.src[0] || {}) });
       });
     }
-    return [...seen.values()];
+    const items = [...seen.values()];
+    for (const x of items) {
+      x.hay = snorm([x.st.title, ...(x.st.text || []), ...x.st.src.map((s) => s.he + " " + (s.text || "")), ...x.who.map((q) => q.name + " " + (q.aliases || []).join(" "))].join(" "));
+    }
+    return items;
   }
+  function allQuotes() {
+    const out = [];
+    for (const p of ALL) {
+      (D.quotes && D.quotes[p.id] || []).forEach((q, i) => {
+        out.push({ q, i, p, who: [p], row: GEN_ROW.get(p.gen), region: p.region, info: srcInfo(q.src[0] || {}),
+          hay: snorm([q.text, q.note || "", p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
+      });
+    }
+    return out;
+  }
+  const plural = (n, one, many) => (n === 1 ? one : `${n} ${many}`);
   function stvCard(x) {
     const card = document.createElement("button");
     card.type = "button";
@@ -2074,18 +2142,83 @@
     card.addEventListener("click", () => { svFrom = "stories"; openStory(x.p, x.i, cover); });
     return card;
   }
+  // a saying: the words, a short explanation when needed, who said it and where – the source opens Sefaria
+  function quoteCard(q, p, withWho) {
+    const f = document.createElement("figure");
+    f.className = "qt";
+    const [c] = colorOf(p);
+    f.style.setProperty("--c", c);
+    const b = document.createElement("blockquote");
+    b.textContent = q.text;
+    f.appendChild(b);
+    if (q.note) {
+      const n = document.createElement("p");
+      n.className = "qt-note";
+      n.textContent = q.note;
+      f.appendChild(n);
+    }
+    const cap = document.createElement("figcaption");
+    if (withWho) {
+      const w = document.createElement("button");
+      w.type = "button";
+      w.className = "qt-who";
+      w.textContent = p.name;
+      w.addEventListener("click", () => openPage(p));
+      cap.appendChild(w);
+    }
+    for (const s of q.src) {
+      const a = document.createElement("a");
+      a.className = "qt-src";
+      a.href = s.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = s.he;
+      a.setAttribute("aria-label", `המקור: ${s.he}, נפתח בספריא`);
+      const tag = document.createElement("span");
+      tag.className = "qt-kind";
+      tag.textContent = s.cat;
+      cap.append(tag, a);
+    }
+    f.appendChild(cap);
+    return f;
+  }
+  // the sayings of one sage: a closed folder that shows how many are inside
+  function renderQuotes(p, body, page = false) {
+    const list = D.quotes && D.quotes[p.id];
+    if (!list || !list.length) return;
+    const d = document.createElement("details");
+    d.className = "qfold" + (page ? " on-page" : "");
+    const s = document.createElement("summary");
+    s.innerHTML = '<svg class="qf-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.6l2 2.2h8.4A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
+    const t = document.createElement("span");
+    t.className = "qf-t";
+    t.textContent = "מדור אמרות";
+    const n = document.createElement("span");
+    n.className = "qf-n";
+    n.textContent = plural(list.length, "אמרה אחת", "אמרות");
+    const chev = document.createElement("span");
+    chev.className = "qf-chev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "‹";
+    s.append(t, n, chev);
+    const box = document.createElement("div");
+    box.className = "qf-list";
+    for (const q of list) box.appendChild(quoteCard(q, p, false));
+    d.append(s, box);
+    body.appendChild(d);
+  }
   function buildStories() {
-    const items = allStories();
-    const rowsWith = D.rows.filter((r) => items.some((x) => x.row === r.row));
     if (!stvBuilt) {
       stvBuilt = true;
+      const items = allStories(), quotes = allQuotes();
+      $("#stv-n-s").textContent = items.length;
+      $("#stv-n-q").textContent = quotes.length;
       const chips = $("#stv-gens");
       const mk = (row, label, years) => {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "stv-chip";
         b.dataset.row = row;
-        b.innerHTML = "";
         const l = document.createElement("span");
         l.textContent = label;
         b.appendChild(l);
@@ -2094,46 +2227,98 @@
         chips.appendChild(b);
       };
       mk(-1, "כל הדורות");
-      for (const r of rowsWith) mk(r.row, r.label, r.years);
-      for (const b of $$("#stv-region button")) b.addEventListener("click", () => { stvRegion = b.dataset.r; drawStories(); });
+      for (const r of D.rows.filter((r) => items.some((x) => x.row === r.row) || quotes.some((x) => x.row === r.row))) mk(r.row, r.label, r.years);
+      const seg = (sel, attr, set) => { for (const b of $$(sel + " button")) b.addEventListener("click", () => { set(b.dataset[attr]); drawStories(); }); };
+      seg("#stv-region", "r", (v) => (stvRegion = v));
+      seg("#stv-kind", "k", (v) => (stvKind = v));
+      seg("#stv-sort", "s", (v) => (stvSort = v));
+      seg("#stv-mode", "m", (v) => (stvMode = v));
+      let tm = 0;
+      $("#stv-q").addEventListener("input", (e) => { clearTimeout(tm); tm = setTimeout(() => { stvQ = e.target.value; drawStories(); }, 140); });
+      buildStories.items = items;
+      buildStories.quotes = quotes;
     }
-    drawStories(items, rowsWith);
+    drawStories();
   }
-  function drawStories(items = allStories(), rowsWith = D.rows.filter((r) => items.some((x) => x.row === r.row))) {
+  function drawStories() {
+    const isQ = stvMode === "quotes";
+    const all = isQ ? buildStories.quotes : buildStories.items;
+    const press = (sel, attr, v) => { for (const b of $$(sel + " button")) b.setAttribute("aria-pressed", String(b.dataset[attr] === v)); };
+    press("#stv-region", "r", stvRegion);
+    press("#stv-kind", "k", stvKind);
+    press("#stv-sort", "s", stvSort);
+    press("#stv-mode", "m", stvMode);
     for (const b of $$("#stv-gens .stv-chip")) b.setAttribute("aria-pressed", String(+b.dataset.row === stvRow));
-    for (const b of $$("#stv-region button")) b.setAttribute("aria-pressed", String(b.dataset.r === stvRegion));
+    $("#stv-title").textContent = isQ ? "מדור אמרות" : "מדור סיפורים";
+    const qi = $("#stv-q");
+    qi.placeholder = isQ ? "חיפוש בתוך האמרות: שלום, תורה, הלל…" : "חיפוש בתוך הסיפורים: פרה, ירושלים, רבי עקיבא…";
+    qi.setAttribute("aria-label", isQ ? "חיפוש בתוך האמרות" : "חיפוש בתוך הסיפורים");
+    const words = snorm(stvQ).split(/\s+/).filter(Boolean);
+    const list = all.filter((x) =>
+      (stvRow < 0 || x.row === stvRow) && (!stvRegion || x.region === stvRegion) && (!stvKind || x.info.kind === stvKind) &&
+      words.every((w) => x.hay.includes(w)));
+    // groups: generations, or books in the order of the Shas
+    const groups = new Map();
+    const sorted = stvSort === "src" ? [...list].sort((a, b) => a.info.order - b.info.order || a.row - b.row) : list;
+    for (const x of sorted) {
+      const k = stvSort === "src" ? x.info.corpus + "|" + x.info.book_he : x.row;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(x);
+    }
+    let keys = [...groups.keys()];
+    if (stvSort === "gen") keys.sort((a, b) => a - b);
     const body = $("#stv-body");
     body.textContent = "";
-    let shown = 0;
-    for (const r of rowsWith) {
-      if (stvRow >= 0 && r.row !== stvRow) continue;
-      const list = items.filter((x) => x.row === r.row && (!stvRegion || x.region === stvRegion));
-      if (!list.length) continue;
-      shown += list.length;
+    let lastCorpus = -1;
+    for (const k of keys) {
+      const g = groups.get(k);
       const sec = document.createElement("section");
       sec.className = "stv-gen";
       const h = document.createElement("h3");
-      h.textContent = r.label;
       const y = document.createElement("span");
       y.className = "stv-years";
-      y.textContent = `${r.years} · ${list.length === 1 ? "סיפור אחד" : list.length + " סיפורים"}`;
+      const count = isQ ? plural(g.length, "אמרה אחת", "אמרות") : plural(g.length, "סיפור אחד", "סיפורים");
+      if (stvSort === "src") {
+        const c = g[0].info.corpus;
+        if (c !== lastCorpus) {
+          lastCorpus = c;
+          const ch = document.createElement("h2");
+          ch.className = "stv-corpus";
+          ch.textContent = CORPUS[c];
+          body.appendChild(ch);
+        }
+        h.textContent = g[0].info.book_he;
+        y.textContent = count;
+      } else {
+        const r = D.rows.find((r) => r.row === k);
+        h.textContent = r ? r.label : "";
+        y.textContent = `${r ? r.years + " · " : ""}${count}`;
+      }
       h.appendChild(y);
       const grid = document.createElement("div");
-      grid.className = "stv-grid";
+      grid.className = isQ ? "qt-grid" : "stv-grid";
       grid.setAttribute("role", "list");
-      for (const x of list) grid.appendChild(stvCard(x));
+      for (const x of g) {
+        const el = isQ ? quoteCard(x.q, x.p, true) : stvCard(x);
+        if (isQ) el.setAttribute("role", "listitem");
+        grid.appendChild(el);
+      }
       sec.append(h, grid);
       body.appendChild(sec);
     }
-    if (!shown) {
+    if (!list.length) {
       const e = document.createElement("p");
       e.className = "stv-empty";
-      e.textContent = "אין סיפורים בבחירה הזאת.";
+      e.textContent = words.length ? `לא נמצא דבר עבור "${stvQ.trim()}" בבחירה הזאת.` : (isQ ? "אין אמרות בבחירה הזאת." : "אין סיפורים בבחירה הזאת.");
       body.appendChild(e);
     }
-    $("#stv-sub").textContent = stvRow < 0 && !stvRegion
-      ? `${items.length} סיפורים מן התלמוד הבבלי, הירושלמי, המדרשים והזוהר, לפי סדר הדורות. לכל סיפור יש מקור ושפה פשוטה.`
-      : `${shown} סיפורים בבחירה הזאת, מתוך ${items.length}.`;
+    const what = isQ ? "אמרות" : "סיפורים";
+    const filtered = stvRow >= 0 || stvRegion || stvKind || words.length;
+    $("#stv-sub").textContent = filtered
+      ? `${list.length} ${what} בבחירה הזאת, מתוך ${all.length}.`
+      : isQ
+        ? `${all.length} אמרות של החכמים – מפרקי אבות, מן התלמודים ומן המדרשים. כל אמרה עם מקור שנפתח בספריא.`
+        : `${all.length} סיפורים מן המשנה, התלמוד הבבלי והירושלמי, המדרשים והזוהר. לכל סיפור יש מקור ושפה פשוטה.`;
   }
 
   // ── map: where the sages lived, generation by generation ──

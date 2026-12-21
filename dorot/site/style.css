@@ -1008,3 +1008,98 @@ svg.royal .tier-note, .tier-note { pointer-events: none; }
   .stv-chip small { font-size: 10.5px; }
   .stv-region button { padding-block: 5px; font-size: 13px; }
 }
+
+/* phone header, final: views on the first row, search + info on the second; the title stays for screen readers */
+@media (max-width: 720px) {
+  :root { --bar-h: 104px; }
+  .bar { height: var(--bar-h); flex-wrap: wrap; align-content: center; gap: 8px; padding: 8px 10px; }
+  .brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .views { order: 1; flex: 1 1 100%; margin: 0; }
+  .views button { flex: 1 1 0; padding: 6px 4px; font-size: 14px; white-space: nowrap; }
+  .search { order: 2; flex: 1 1 calc(100% - 46px); min-width: 0; max-width: none; margin: 0; }
+  .search input { height: 40px; }
+  .about-btn { order: 3; flex: none; width: 38px; height: 40px; }
+  .results { max-height: calc(100dvh - var(--bar-h) - 24px); }
+}
+@media (max-width: 720px) { .search input { font-size: 16px; } }
+
+/* ── stories & sayings: mode switch, search, source filter, order ── */
+.stv-mode { margin: 6px 0 10px; }
+.stv-mode button { font-size: 14.5px; padding: 7px 16px; min-height: 38px; }
+.stv-mode b { font-weight: 600; font-size: 12px; color: var(--ink-3); margin-inline-start: 4px; font-variant-numeric: tabular-nums; }
+.stv-mode button[aria-pressed="true"] b { color: var(--ink-2); }
+.stv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.stv-tools .seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; flex: none; }
+.stv-tools .seg::-webkit-scrollbar { display: none; }
+.stv-tools .seg button { flex: none; white-space: nowrap; }
+.stv-search { position: relative; flex: 1 1 260px; max-width: 460px; display: block; }
+.stv-search svg { position: absolute; inset-inline-start: 12px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); fill: none; stroke: var(--ink-3); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.stv-search input {
+  width: 100%; height: 40px; padding: 0 38px 0 12px; padding-inline-start: 38px; padding-inline-end: 12px;
+  font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 999px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.stv-search input:focus { outline: none; border-color: var(--tannaim); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tannaim) 18%, transparent); }
+.stv-corpus { margin: 34px 0 0; padding-bottom: 6px; border-bottom: 2px solid var(--ink); font-size: clamp(22px, 3vw, 28px); }
+.stv-corpus:first-child { margin-top: 18px; }
+.stv-corpus + .stv-gen { margin-top: 16px; }
+
+/* a saying */
+.qt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.qt {
+  margin: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 14px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px; border-inline-start: 3px solid var(--c, var(--tannaim));
+}
+.qt blockquote { margin: 0; font-family: "Plex Hebrew", "Heebo", sans-serif; font-size: 17px; line-height: 1.75; color: var(--ink); text-wrap: pretty; }
+.qt-note { margin: -2px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+.qt figcaption { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13.5px; }
+.qt-who { font: inherit; font-weight: 600; color: var(--c, var(--ink)); background: none; border: 0; padding: 4px 0; min-height: 32px; cursor: pointer; margin-inline-end: auto; }
+.qt-who:hover { text-decoration: underline; text-underline-offset: 3px; }
+.qt-kind { font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: var(--ground); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.qt-src { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; padding: 4px 0; }
+.qt-src::after { content: " ↗"; font-size: 11px; }
+.qt-src:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* the sayings folder on a sage's panel and page */
+.qfold { margin: 4px 0 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); overflow: hidden; }
+.qfold summary {
+  list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; min-height: 56px; cursor: pointer;
+  transition: background .15s;
+}
+.qfold summary::-webkit-details-marker { display: none; }
+.qfold summary:hover { background: color-mix(in srgb, var(--ground) 60%, var(--paper)); }
+.qfold summary:focus-visible { outline: 2px solid var(--tannaim); outline-offset: -2px; }
+.qf-ico { width: 30px; height: 30px; flex: none; fill: color-mix(in srgb, var(--nasi, #b8862b) 22%, var(--paper)); stroke: var(--nasi, #b8862b); stroke-width: 1.5; stroke-linejoin: round; }
+.qf-t { font-size: 17px; font-weight: 600; }
+.qfold.on-page .qf-t { font-size: 22px; }
+.qf-n { font-size: 13px; color: var(--ink-2); background: var(--ground); border-radius: 999px; padding: 2px 10px; font-variant-numeric: tabular-nums; }
+.qf-chev { margin-inline-start: auto; font-size: 20px; color: var(--ink-3); transition: transform .2s; }
+.qfold[open] .qf-chev { transform: rotate(-90deg); }
+.qfold[open] summary { border-bottom: 1px solid var(--line); }
+.qf-list { display: grid; gap: 10px; padding: 12px; background: var(--ground); }
+.qfold.on-page .qf-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.qf-list .qt { padding: 14px 16px 12px; }
+.qf-list .qt blockquote { font-size: 16px; }
+@media (max-width: 720px) {
+  .stv-search { flex-basis: 100%; max-width: none; }
+  .stv-search input { font-size: 16px; }
+  .stv-tools .seg button { padding: 5px 10px; font-size: 13px; }
+  .qt blockquote { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .qf-chev { transition: none; } }
+.card .c-quotes { background: #e3ecf3; color: #2c5576; }
+.era-more {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 40px; padding: 7px 14px 7px 16px;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--paper); border: 1px solid var(--line-2); border-radius: 999px; cursor: pointer;
+  transition: background .15s, border-color .15s, transform .15s;
+}
+.era-more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.era-more::after { content: "←"; font-weight: 400; color: var(--ink-3); }
+.era-more:hover { border-color: var(--ink-3); }
+.era-more:active { transform: scale(.98); }
+.era-more:focus-visible { outline: 2px solid var(--tannaim); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .stv-filters { position: static; margin-bottom: 4px; }
+  .stv-head h2 { font-size: 26px; }
+  .stv-sub { font-size: 14px; margin-bottom: 10px; }
+}

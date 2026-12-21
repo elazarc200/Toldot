@@ -112,19 +112,44 @@
 
   <section id="stories-view" class="stv" role="tabpanel" aria-labelledby="tab-stories" hidden>
     <div class="stv-head">
-      <p class="map-kicker">כל הסיפורים, מכל הדורות</p>
-      <h2>מדור סיפורים</h2>
+      <p class="map-kicker">מכל הדורות, עם מקור לכל אחד</p>
+      <h2 id="stv-title">מדור סיפורים</h2>
+      <div class="seg stv-mode" id="stv-mode" role="group" aria-label="סיפורים או אמרות">
+        <button type="button" data-m="stories" aria-pressed="true">סיפורים <b id="stv-n-s"></b></button>
+        <button type="button" data-m="quotes" aria-pressed="false">אמרות <b id="stv-n-q"></b></button>
+      </div>
       <p class="stv-sub" id="stv-sub"></p>
     </div>
     <div class="stv-filters">
-      <div class="stv-chips" id="stv-gens" role="group" aria-label="סינון לפי דור"></div>
-      <div class="seg stv-region" id="stv-region" role="group" aria-label="סינון לפי ארץ">
-        <button type="button" data-r="" aria-pressed="true">הכל</button>
-        <button type="button" data-r="EY" aria-pressed="false">ארץ ישראל</button>
-        <button type="button" data-r="BV" aria-pressed="false">בבל</button>
+      <div class="stv-tools">
+        <label class="stv-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+          <input id="stv-q" type="search" autocomplete="off" spellcheck="false" aria-label="חיפוש בתוך הסיפורים" placeholder="חיפוש בתוך הסיפורים: פרה, ירושלים, רבי עקיבא…">
+        </label>
+
       </div>
+      <div class="stv-tools">
+        <div class="seg stv-kind" id="stv-kind" role="group" aria-label="סינון לפי מקור">
+          <button type="button" data-k="" aria-pressed="true">כל המקורות</button>
+          <button type="button" data-k="משנה" aria-pressed="false">משנה</button>
+          <button type="button" data-k="בבלי" aria-pressed="false">בבלי</button>
+          <button type="button" data-k="ירושלמי" aria-pressed="false">ירושלמי</button>
+          <button type="button" data-k="מדרש" aria-pressed="false">מדרשים</button>
+          <button type="button" data-k="זוהר" aria-pressed="false">זוהר</button>
+        </div>
+        <div class="seg stv-sort" id="stv-sort" role="group" aria-label="סדר">
+          <button type="button" data-s="gen" aria-pressed="true">לפי הדורות</button>
+          <button type="button" data-s="src" aria-pressed="false">לפי הספרים</button>
+        </div>
+        <div class="seg stv-region" id="stv-region" role="group" aria-label="סינון לפי ארץ">
+          <button type="button" data-r="" aria-pressed="true">הכל</button>
+          <button type="button" data-r="EY" aria-pressed="false">ארץ ישראל</button>
+          <button type="button" data-r="BV" aria-pressed="false">בבל</button>
+        </div>
+      </div>
+      <div class="stv-chips" id="stv-gens" role="group" aria-label="סינון לפי דור"></div>
     </div>
-    <div class="stv-body" id="stv-body"></div>
+    <div class="stv-body" id="stv-body" aria-live="polite"></div>
   </section>
 
   <section id="list-view" class="list" role="tabpanel" aria-labelledby="tab-list" hidden tabindex="-1"></section>

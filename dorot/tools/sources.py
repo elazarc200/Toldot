@@ -30,15 +30,19 @@ HE = {
     "Shevuot": "שבועות", "Avodah Zarah": "עבודה זרה", "Horayot": "הוריות", "Zevachim": "זבחים",
     "Menachot": "מנחות", "Chullin": "חולין", "Bekhorot": "בכורות", "Arakhin": "ערכין", "Temurah": "תמורה",
     "Keritot": "כריתות", "Meilah": "מעילה", "Tamid": "תמיד", "Niddah": "נדה",
+    # Yerushalmi only
+    "Peah": "פאה", "Demai": "דמאי", "Kilayim": "כלאים", "Sheviit": "שביעית", "Terumot": "תרומות",
+    "Maasrot": "מעשרות", "Maaser Sheni": "מעשר שני", "Challah": "חלה", "Orlah": "ערלה", "Bikkurim": "ביכורים",
+    "Shekalim": "שקלים",
     # Midrash
     "Avot DeRabbi Natan": "אבות דרבי נתן", "Bereshit Rabbah": "בראשית רבה", "Vayikra Rabbah": "ויקרא רבה",
     "Eikhah Rabbah": "איכה רבה", "Kohelet Rabbah": "קהלת רבה", "Midrash Mishlei": "מדרש משלי",
-    "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "אבות", "Ruth Rabbah": "רות רבה",
+    "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "פרקי אבות", "Ruth Rabbah": "רות רבה",
     "Esther Rabbah": "אסתר רבה", "Midrash Tanchuma": "מדרש תנחומא", "Shemot Rabbah": "שמות רבה",
     "Devarim Rabbah": "דברים רבה", "Bamidbar Rabbah": "במדבר רבה",
     # Mishnah (kept with the midrash files; the badge says משנה)
-    "Mishnah Eduyot": "עדויות", "Mishnah Bikkurim": "ביכורים", "Mishnah Berakhot": "ברכות",
-    "Mishnah Rosh Hashanah": "ראש השנה", "Mishnah Avodah Zarah": "עבודה זרה", "Mishnah Sukkah": "סוכה",
+    "Mishnah Eduyot": "משנה עדויות", "Mishnah Bikkurim": "משנה ביכורים", "Mishnah Berakhot": "משנה ברכות",
+    "Mishnah Rosh Hashanah": "משנה ראש השנה", "Mishnah Avodah Zarah": "משנה עבודה זרה", "Mishnah Sukkah": "משנה סוכה",
 }
 
 
@@ -257,7 +261,46 @@ def parse_stories(path):
     return stories
 
 
+def parse_quotes(path):
+    """## person_id / > quote / מקור: Kind Title | phrase | count / = plain explanation (optional)."""
+    quotes, cur, pid = [], None, None
+    if not path.exists():
+        return quotes
+    for raw in open(path, encoding="utf8"):
+        line = raw.rstrip("\n")
+        if line.startswith("#!") or not line.strip():
+            continue
+        if line.startswith("## "):
+            pid = line[3:].strip(); cur = None
+        elif line.startswith("> "):
+            cur = {"person": pid, "text": line[2:].strip(), "src": [], "note": ""}
+            quotes.append(cur)
+        elif line.startswith("מקור:") and cur:
+            parts = [x.strip() for x in line[5:].split("|")]
+            kind, _, title = parts[0].partition(" ")
+            cur["src"].append((kind, title, parts[1], int(parts[2]) if len(parts) > 2 else 1))
+        elif line.startswith("= ") and cur:
+            cur["note"] = line[2:].strip()
+    return quotes
+
+
+def quote_key(q):
+    return q["person"] + "::" + q["text"][:40]
+
+
 def main():
+    qout, qmiss = {}, []
+    for q in parse_quotes(ROOT / "data" / "quotes.txt"):
+        found = [r for r in (locate(*s) for s in q["src"]) if r]
+        for r in found:
+            r.pop("text", None)
+        if not found:
+            qmiss.append(quote_key(q))
+        qout[quote_key(q)] = found
+    json.dump(qout, open(ROOT / "data" / "quote-sources.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    print(f"quotes: {len(qout)}, without source: {len(qmiss)}")
+    for m in qmiss:
+        print("QUOTE NOT FOUND:", m)
     stories = parse_stories(ROOT / "data" / "stories.txt")
     out, missing = {}, []
     for st in stories:
