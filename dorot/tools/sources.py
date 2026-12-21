@@ -284,6 +284,24 @@ def parse_quotes(path):
     return quotes
 
 
+def parse_powers(path):
+    """The empire articles: "## key", "- year | event", "מקור: Kind Title | phrase | count" after an event."""
+    out, key, n = [], None, 0
+    if not path.exists():
+        return out
+    for raw in open(path, encoding="utf8"):
+        line = raw.rstrip("\n")
+        if line.startswith("## "):
+            key, n = line[3:].strip(), 0
+        elif line.startswith("- ") and key:
+            n += 1
+        elif line.startswith("מקור:") and key and n:
+            parts = [x.strip() for x in line[5:].split("|")]
+            kind, _, title = parts[0].partition(" ")
+            out.append((f"{key}::{n - 1}", (kind, title, parts[1], int(parts[2]) if len(parts) > 2 else 1)))
+    return out
+
+
 def quote_key(q):
     return q["person"] + "::" + q["text"][:40]
 
@@ -320,6 +338,18 @@ def main():
     print(f"journeys: {len(vout)}, without source: {len(vmiss)}")
     for m in vmiss:
         print("JOURNEY NOT FOUND:", m)
+    pout, pmiss = {}, []
+    for key, src in parse_powers(ROOT / "data" / "powers.txt"):
+        r = locate(*src)
+        if r:
+            r.pop("text", None)
+            pout.setdefault(key, []).append(r)
+        else:
+            pmiss.append(f"{key}: {src}")
+    json.dump(pout, open(ROOT / "data" / "power-sources.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    print(f"empire events with a source: {len(pout)}, not found: {len(pmiss)}")
+    for m in pmiss:
+        print("EVENT NOT FOUND:", m)
     stories = parse_stories(ROOT / "data" / "stories.txt")
     out, missing = {}, []
     for st in stories:

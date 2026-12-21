@@ -345,6 +345,31 @@ const LEADERS = readFileSync(join(here, "data", "leaders.txt"), "utf8")
     for (const id of ids2) if (!people.some((p) => p.id === id)) errors.push(`leaders: unknown person ${id}`);
     return { row: +row, ids: ids2 };
   });
+// the powers on the big map: an article, the rulers of each, and a timeline with sources (data/power-sources.json)
+const POWERS = {};
+{
+  const psrc = existsSync(join(here, "data", "power-sources.json")) ? JSON.parse(readFileSync(join(here, "data", "power-sources.json"), "utf8")) : {};
+  let cur = null;
+  for (const raw of readFileSync(join(here, "data", "powers.txt"), "utf8").split("\n")) {
+    const l = raw.trimEnd();
+    if (l.startsWith("#!")) continue;
+    if (l.startsWith("## ")) { cur = POWERS[l.slice(3).trim()] = { name: "", years: "", rulers: [], paras: [], events: [] }; continue; }
+    if (!cur || !l.trim()) continue;
+    if (l.startsWith("שם:")) cur.name = l.slice(3).trim();
+    else if (l.startsWith("שנים:")) cur.years = bidi(l.slice(5).trim());
+    else if (l.startsWith("שליטים:")) cur.rulers = l.slice(7).trim().split(/\s+/).filter(Boolean);
+    else if (l.startsWith("מקור:")) continue;
+    else if (l.startsWith("- ")) {
+      const [y, ...t] = l.slice(2).split("|");
+      const key = Object.keys(POWERS).find((k) => POWERS[k] === cur) + "::" + cur.events.length;
+      cur.events.push({ y: bidi(y.trim()), t: bidi(t.join("|").trim()), src: (psrc[key] || []).map(({ he, cat, url }) => ({ he, cat, url })) });
+    } else cur.paras.push(bidi(l.trim()));
+  }
+  for (const [k, pw] of Object.entries(POWERS)) {
+    if (!pw.name || !pw.paras.length) errors.push(`powers: ${k} without a name or text`);
+    for (const id of pw.rulers) if (!people.some((p) => p.id === id)) errors.push(`powers: unknown ruler ${id} in ${k}`);
+  }
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -352,6 +377,7 @@ if (errors.length) {
 
 const data = {
   leaders: LEADERS,
+  powers: POWERS,
   places: PLACES,
   gens: GENS.map(([id, row, period, label, years, note]) => ({ id, row, period, label, years: bidi(years), note })),
   rows: ROWS.map(([row, label, years]) => ({ row, label, years: bidi(years) })),

@@ -20,8 +20,9 @@ FRAMES = {
     "ey": (34.3, 35.95, 31.3, 33.32, 560),
     "bv": (43.3, 45.35, 31.85, 33.6, 620),
     "ov": (33.6, 48.2, 29.2, 37.6, 360),
-    # the whole world of the sages, from Rome to Media, for the floating map
-    "all": (10.5, 49.5, 27.5, 43.6, 1600),
+    # the world the sages lived in, for the floating map: from Spain and Britain (Rome at its widest)
+    # to the eastern edge of Parthia and Persia, and from Upper Egypt and Arabia to the Black Sea steppe
+    "all": (-10.5, 68.0, 22.0, 56.5, 3000),
 }
 # today's places, in grey, so the reader can find their way: (name, lat, lon)
 MODERN = {
@@ -36,14 +37,17 @@ MODERN = {
 # country names, in dark grey: (name, lat, lon)
 COUNTRIES = {
     "all": [("איטליה", 42.6, 13.2), ("יוון", 39.3, 21.9), ("טורקיה", 39.0, 33.0), ("מצרים", 28.6, 30.4), ("לוב", 29.4, 21.0),
-            ("סוריה", 35.2, 38.6), ("עיראק", 33.2, 42.5), ("איראן", 33.8, 48.6), ("ירדן", 30.8, 36.6), ("ערב הסעודית", 28.7, 41.5)],
+            ("סוריה", 35.2, 38.6), ("עיראק", 33.2, 42.5), ("איראן", 33.8, 48.6), ("ירדן", 30.8, 36.6), ("ערב הסעודית", 26.0, 44.0),
+            ("ספרד", 40.0, -3.8), ("צרפת", 46.8, 2.4), ("בריטניה", 52.6, -1.6), ("גרמניה", 51.0, 10.2), ("אוקראינה", 49.0, 31.5),
+            ("רומניה", 45.8, 24.9), ("תוניסיה", 33.9, 9.4), ("אלג'יריה", 32.5, 2.8), ("אפגניסטן", 33.9, 65.5),
+            ("טורקמניסטן", 39.0, 59.5), ("אוזבקיסטן", 41.6, 63.5), ("פקיסטן", 28.5, 66.5), ("אומן", 22.6, 57.5)],
     "ey": [("לבנון", 33.2, 35.42), ("סוריה", 32.93, 35.875), ("ירדן", 31.75, 35.8)],
     "bv": [("עיראק", 33.5, 44.95)],
 }
 # drawn: international lines, the Lebanon line and the Golan ceasefire line; not the 1949 armistice lines
 BORDER_KINDS = ("International boundary", "Indefinite", "Line of control")
 
-RIVERS = {"Nile", "Jordan", "Tigris", "Dicle", "Euphrates", "Firat", "Al Furat", "Hindiyah Channel", "Shatt al Hillah", "Gharraf Canal", "Shatt al Arab"}
+RIVERS = {"Nile", "Jordan", "Tigris", "Dicle", "Euphrates", "Firat", "Al Furat", "Hindiyah Channel", "Shatt al Hillah", "Gharraf Canal", "Shatt al Arab", "Danube", "Rhine"}
 
 
 def load(name):

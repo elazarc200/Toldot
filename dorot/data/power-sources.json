@@ -1,0 +1,273 @@
+{
+ "ptolemaic::0": [
+  {
+   "he": "יומא סט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.69a.10"
+  }
+ ],
+ "ptolemaic::1": [
+  {
+   "he": "סנהדרין צא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.91a.6"
+  }
+ ],
+ "ptolemaic::3": [
+  {
+   "he": "מגילה ט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.9a.11"
+  }
+ ],
+ "ptolemaic::4": [
+  {
+   "he": "סוכה נא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.51b.6"
+  }
+ ],
+ "ptolemaic::6": [
+  {
+   "he": "עבודה זרה ח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.8b.4"
+  }
+ ],
+ "seleucid::0": [
+  {
+   "he": "עבודה זרה י.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.10a.3"
+  }
+ ],
+ "seleucid::2": [
+  {
+   "he": "ראש השנה יח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Rosh_Hashanah.18b.15"
+  }
+ ],
+ "seleucid::3": [
+  {
+   "he": "שבת כא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.21b.10"
+  }
+ ],
+ "seleucid::4": [
+  {
+   "he": "תענית יח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.18b.3"
+  }
+ ],
+ "judea::0": [
+  {
+   "he": "ראש השנה יח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Rosh_Hashanah.18b.15"
+  }
+ ],
+ "judea::1": [
+  {
+   "he": "מגילה ו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.6a.16"
+  }
+ ],
+ "judea::2": [
+  {
+   "he": "קידושין סו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Kiddushin.66a.8"
+  }
+ ],
+ "judea::3": [
+  {
+   "he": "סוטה מט:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.49b.8"
+  }
+ ],
+ "judea::5": [
+  {
+   "he": "בבא בתרא ג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.3b.14"
+  }
+ ],
+ "judea::6": [
+  {
+   "he": "עבודה זרה ט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.9a.1"
+  }
+ ],
+ "rome::0": [
+  {
+   "he": "עבודה זרה ח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.8b.8"
+  }
+ ],
+ "rome::2": [
+  {
+   "he": "סוטה לג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sotah.33a.8"
+  }
+ ],
+ "rome::3": [
+  {
+   "he": "שבת טו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.15a.9"
+  }
+ ],
+ "rome::4": [
+  {
+   "he": "גיטין נו:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.56b.5"
+  }
+ ],
+ "rome::6": [
+  {
+   "he": "תענית כט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Taanit.29a.14"
+  }
+ ],
+ "rome::7": [
+  {
+   "he": "ברכות סא:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.61b.9"
+  }
+ ],
+ "rome::8": [
+  {
+   "he": "עבודה זרה ח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.8b.13"
+  }
+ ],
+ "rome::9": [
+  {
+   "he": "מעילה יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Meilah.17a.11"
+  }
+ ],
+ "rome::10": [
+  {
+   "he": "שבת לג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.33b.5"
+  }
+ ],
+ "rome::11": [
+  {
+   "he": "עבודה זרה י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.10b.16"
+  }
+ ],
+ "rome::15": [
+  {
+   "he": "יומא י.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yoma.10a.7"
+  }
+ ],
+ "parthia::4": [
+  {
+   "he": "ברכות ח:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Berakhot.8b.15"
+  }
+ ],
+ "parthia::6": [
+  {
+   "he": "ירושלמי פאה א, א",
+   "cat": "ירושלמי",
+   "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Peah.1.1.36"
+  }
+ ],
+ "parthia::7": [
+  {
+   "he": "עבודה זרה י:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.10b.16"
+  }
+ ],
+ "sasanian::0": [
+  {
+   "he": "יבמות סג:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Yevamot.63b.9"
+  }
+ ],
+ "sasanian::1": [
+  {
+   "he": "גיטין יז.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Gittin.17a.1"
+  }
+ ],
+ "sasanian::2": [
+  {
+   "he": "שבת יא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Shabbat.11a.3"
+  }
+ ],
+ "sasanian::3": [
+  {
+   "he": "מועד קטן כו.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Moed_Katan.26a.9"
+  }
+ ],
+ "sasanian::4": [
+  {
+   "he": "סנהדרין צח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sanhedrin.98a.14"
+  },
+  {
+   "he": "סוכה נג.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Sukkah.53a.9"
+  }
+ ],
+ "sasanian::5": [
+  {
+   "he": "בבא בתרא ח.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Bava_Batra.8a.18"
+  }
+ ],
+ "sasanian::6": [
+  {
+   "he": "מגילה יא.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Megillah.11a.11"
+  }
+ ],
+ "sasanian::7": [
+  {
+   "he": "זבחים יט.",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Zevachim.19a.2"
+  }
+ ],
+ "sasanian::11": [
+  {
+   "he": "עבודה זרה ב:",
+   "cat": "בבלי",
+   "url": "https://www.sefaria.org.il/Avodah_Zarah.2b.8"
+  }
+ ]
+}
