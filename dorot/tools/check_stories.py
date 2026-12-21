@@ -29,7 +29,7 @@ for s in stories:
         continue
     done.add(s["src"])
     who = f'{s["pid"]} :: {s["title"]}'
-    body = [l for l in s["lines"] if not l.startswith(("מפרשים:", "מסר:", "רקע:", "== "))]
+    body = [l for l in s["lines"] if not l.startswith(("מפרשים:", "ראה עוד:", "מסר:", "רקע:", "== "))]
     bad = lambda m: problems.append(f"{who}: {m}")
     if not any(l.startswith("רקע:") for l in s["lines"]):
         bad("אין רקע: מי הדמויות ומה צריך לדעת לפני הסיפור")

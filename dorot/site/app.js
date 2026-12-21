@@ -1309,6 +1309,17 @@
       easy.appendChild(les);
     }
     if (st.by) easy.appendChild(hx("p", "sv-by", "הביאור על פי: " + st.by));
+    if (st.see) {
+      const more = hx("p", "sv-by", "להרחבה, ראו גם: ");
+      st.see.forEach((s, i) => {
+        const a = hx("a", null, s.he);
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        more.append(i ? "; " : "", a);
+      });
+      easy.appendChild(more);
+    }
     const orig = $("#sv-src");
     orig.textContent = "";
     for (const src of st.src) {

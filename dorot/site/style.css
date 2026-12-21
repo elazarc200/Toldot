@@ -1482,6 +1482,7 @@ html, body { touch-action: pan-x pan-y; }
 .sv-easy .sv-intro p:last-child { margin: 0; }
 .sv-easy .sv-scene { margin: 26px 0 10px; font-size: 16px; color: var(--c); }
 .sv-easy .sv-by { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+.sv-easy .sv-by a { color: var(--ink-2); text-underline-offset: 3px; }
 /* quotes: the arrow that opens a card */
 .qt-more { align-self: flex-start; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: var(--ground); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; min-height: 34px; cursor: pointer; }
 .qt-more::after { content: " ▾"; }
@@ -1492,3 +1493,4 @@ html, body { touch-action: pan-x pan-y; }
 .qt [hidden] { display: none; }
 /* open card: a slightly heavier quote stands out from the explanation around it */
 .qt.qt.open blockquote { font-family: "Heebo", sans-serif; font-weight: 600; }
+.qt.open blockquote::before, .qt.open blockquote::after { content: '"'; }

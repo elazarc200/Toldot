@@ -242,6 +242,9 @@ function readStories() {
       if (cur && kind && !cur.kind) cur.kind = kind;
     } else if (cur && line.startsWith("רקע:")) {
       (cur.intro ||= []).push(line.slice(4).trim());
+    } else if (cur && line.startsWith("ראה עוד:")) {
+      const [he, ref] = line.slice(8).split("|").map((x) => x.trim());
+      (cur.see ||= []).push({ he, url: "https://www.sefaria.org.il/" + ref });
     } else if (cur && line.startsWith("מפרשים:")) {
       cur.by = line.slice(8).trim();
     } else if (cur && line.startsWith("מסר:")) {

@@ -1,7 +1,7 @@
 """Apply rewritten stories. python3 -I tools/apply_stories.py patch.txt
 
 The patch holds "## person_id" / "### title" blocks (as in data/stories.txt, without the מקור line).
-A block replaces that story, and every other story that has the same מקור line (the same passage told under
+A block replaces that story (its "ראה עוד" lines are kept), and every other story that has the same מקור line (the same passage told under
 another sage). Titles and מקור lines stay as they are.
 """
 import re, sys
@@ -40,6 +40,8 @@ for line in lines:
             out.append("")
         skip = False
     if skip:
+        if line.startswith("ראה עוד:"):
+            out.append(line)
         continue
     out.append(line)
     if line.startswith("מקור:") and line in new:
