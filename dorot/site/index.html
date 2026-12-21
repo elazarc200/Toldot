@@ -125,33 +125,41 @@
       <p class="stv-sub" id="stv-sub"></p>
     </div>
     <div class="stv-filters">
-      <div class="stv-tools">
+      <div class="stv-bar">
         <label class="stv-search">
           <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
-          <input id="stv-q" type="search" autocomplete="off" spellcheck="false" aria-label="חיפוש בתוך הסיפורים" placeholder="חיפוש בתוך הסיפורים: פרה, ירושלים, רבי עקיבא…">
+          <input id="stv-q" type="search" autocomplete="off" spellcheck="false" aria-label="חיפוש בתוך הסיפורים" placeholder="חיפוש בתוך הסיפורים: פרה, ירושלים…">
         </label>
-
+        <button type="button" class="stv-fbtn" id="stv-fbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="stv-fpanel">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4"/></svg>
+          <span>סינון</span><b class="stv-fcount" id="stv-fcount" hidden></b>
+        </button>
       </div>
-      <div class="stv-tools">
-        <div class="seg stv-kind" id="stv-kind" role="group" aria-label="סינון לפי מקור">
-          <button type="button" data-k="" aria-pressed="true">כל המקורות</button>
-          <button type="button" data-k="משנה" aria-pressed="false">משנה</button>
-          <button type="button" data-k="בבלי" aria-pressed="false">בבלי</button>
-          <button type="button" data-k="ירושלמי" aria-pressed="false">ירושלמי</button>
-          <button type="button" data-k="מדרש" aria-pressed="false">מדרשים</button>
-          <button type="button" data-k="זוהר" aria-pressed="false">זוהר</button>
-        </div>
+      <div class="stv-status">
+        <p class="stv-total" id="stv-total" aria-live="polite"></p>
         <div class="seg stv-sort" id="stv-sort" role="group" aria-label="סדר">
           <button type="button" data-s="gen" aria-pressed="true">לפי הדורות</button>
           <button type="button" data-s="src" aria-pressed="false">לפי הספרים</button>
         </div>
-        <div class="seg stv-region" id="stv-region" role="group" aria-label="סינון לפי ארץ">
-          <button type="button" data-r="" aria-pressed="true">הכל</button>
-          <button type="button" data-r="EY" aria-pressed="false">ארץ ישראל</button>
-          <button type="button" data-r="BV" aria-pressed="false">בבל</button>
-        </div>
       </div>
-      <div class="stv-chips" id="stv-gens" role="group" aria-label="סינון לפי דור"></div>
+      <div class="stv-active" id="stv-active"></div>
+    </div>
+    <div class="stv-fpanel" id="stv-fpanel" role="dialog" aria-modal="true" aria-labelledby="stv-fp-title" hidden>
+      <div class="stv-fp-box">
+        <div class="stv-fp-head">
+          <h3 id="stv-fp-title">סינון</h3>
+          <button type="button" class="stv-fp-clear" id="stv-fp-clear">ניקוי</button>
+        </div>
+        <div class="stv-fp-scroll">
+          <h4>מקור</h4>
+          <div class="stv-opts" id="stv-kind" role="group" aria-label="סינון לפי מקור"></div>
+          <h4>ארץ</h4>
+          <div class="stv-opts" id="stv-region" role="group" aria-label="סינון לפי ארץ"></div>
+          <h4>דור</h4>
+          <div class="stv-opts gens" id="stv-gens" role="group" aria-label="סינון לפי דור"></div>
+        </div>
+        <button type="button" class="stv-fp-go" id="stv-fp-go">הצגת התוצאות</button>
+      </div>
     </div>
     <div class="stv-body" id="stv-body" aria-live="polite"></div>
   </section>

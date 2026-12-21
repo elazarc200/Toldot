@@ -66,6 +66,23 @@
     const ids = new Set(SETS[k].people.map((p) => p.id));
     SETS[k].links = ALL_LINKS.filter((l) => ids.has(l.a.id) && ids.has(l.b.id));
   }
+  // in the royal tree, the sages a king or priest is linked to appear in grey, with a grey line; a click opens the sage
+  {
+    const ghosts = new Map();
+    const ghostOf = (p) => {
+      if (!ghosts.has(p.id)) ghosts.set(p.id, { ...p, ghost: true, ctx: "ghost", links: [] });
+      return ghosts.get(p.id);
+    };
+    for (const l of ALL_LINKS) {
+      if (!!l.a.ctx === !!l.b.ctx) continue;
+      const a = l.a.ctx ? l.a : ghostOf(l.a), b = l.b.ctx ? l.b : ghostOf(l.b);
+      const gl = { ...l, a, b, ghost: true };
+      a.links.push(gl);
+      b.links.push(gl);
+      SETS.royal.links.push(gl);
+    }
+    SETS.royal.people.push(...ghosts.values());
+  }
   let SET = "main";
   let people = SETS.main.people;
   let links = SETS.main.links;
@@ -352,14 +369,14 @@
         const my = (y2 - y1) * 0.5;
         d = `M${top.x},${y1} C${top.x},${y1 + my} ${bot.x},${y2 - my} ${bot.x},${y2}`;
       }
-      const cls = `edge ${l.type}${l.uncertain ? " uncertain" : ""}`;
+      const cls = `edge ${l.type}${l.uncertain ? " uncertain" : ""}${l.ghost ? " ghost" : ""}`;
       l.el = el("path", { class: cls, d }, gEdges);
     }
 
     // nodes
     for (const p of people) {
       const g = el("g", {
-        class: `node p-${p.period}${isNasi(p) ? " nasi" : ""}${isRG(p) ? " rg" : ""}${isCtx(p) ? " ctx" : ""}`,
+        class: `node p-${p.period}${isNasi(p) ? " nasi" : ""}${isRG(p) ? " rg" : ""}${isCtx(p) ? " ctx" : ""}${p.ghost ? " ghost" : ""}`,
         transform: `translate(${p.x},${p.y})`,
         tabindex: "0",
         role: "button",
@@ -577,7 +594,7 @@
   svg.addEventListener("click", (e) => {
     if (moved) return;
     const n = e.target.closest(".node");
-    if (n) select(n.dataset.id, { centre: false });
+    if (n) select(n.dataset.id, { centre: n.classList.contains("ghost") });
     else if (selected) select(null);
   });
   svg.addEventListener("keydown", (e) => {
@@ -591,7 +608,7 @@
   svg.addEventListener("focusin", (e) => {
     const n = e.target.closest(".node");
     if (!n) return;
-    const p = byId.get(n.dataset.id);
+    const p = people.find((q) => q.id === n.dataset.id) || byId.get(n.dataset.id);
     const r = svgSize();
     const sx = p.x * view.k + view.x, sy = p.y * view.k + view.y;
     if (sx < 60 || sx > r.width - 60 || sy < 60 || sy > r.height - 60) centreOn(p, view.k);
@@ -617,7 +634,7 @@
     const n = e.target.closest(".node");
     if (!n || n.dataset.id === hoverId) return;
     hoverId = n.dataset.id;
-    if (!selected) highlight(byId.get(hoverId));
+    if (!selected) highlight(people.find((q) => q.id === hoverId));
   });
   gNodes.addEventListener("pointerout", (e) => {
     if (e.pointerType !== "mouse") return;
@@ -2207,34 +2224,76 @@
     d.append(s, box);
     body.appendChild(d);
   }
+  // the filter panel: every option shows how many results it would give with the other filters as they are
+  const KINDS = [["", "כל המקורות"], ["משנה", "משנה"], ["בבלי", "תלמוד בבלי"], ["ירושלמי", "תלמוד ירושלמי"], ["מדרש", "מדרשים"], ["זוהר", "זוהר"]];
+  const REGIONS = [["", "הכל"], ["EY", "ארץ ישראל"], ["BV", "בבל"]];
+  const stvMatch = (x, words, skip) =>
+    (skip === "row" || stvRow < 0 || x.row === stvRow) && (skip === "region" || !stvRegion || x.region === stvRegion) &&
+    (skip === "kind" || !stvKind || x.info.kind === stvKind) && words.every((w) => x.hay.includes(w));
+  function optBtn(box, label, sub, n, on, click) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "stv-opt";
+    b.setAttribute("aria-pressed", String(on));
+    b.disabled = !n && !on;
+    const l = document.createElement("span");
+    l.className = "o-l";
+    l.textContent = label;
+    if (sub) { const y = document.createElement("small"); y.textContent = sub; l.appendChild(y); }
+    const c = document.createElement("b");
+    c.className = "o-n";
+    c.textContent = n;
+    b.append(l, c);
+    b.addEventListener("click", click);
+    box.appendChild(b);
+  }
+  function drawFilterPanel(all, words) {
+    const isQ = stvMode === "quotes";
+    const count = (skip, test) => all.filter((x) => stvMatch(x, words, skip) && test(x)).length;
+    const kb = $("#stv-kind"), rb = $("#stv-region"), gb = $("#stv-gens");
+    kb.textContent = rb.textContent = gb.textContent = "";
+    for (const [k, label] of KINDS) optBtn(kb, label, "", count("kind", (x) => !k || x.info.kind === k), stvKind === k, () => { stvKind = k; drawStories(); });
+    for (const [r, label] of REGIONS) optBtn(rb, label, "", count("region", (x) => !r || x.region === r), stvRegion === r, () => { stvRegion = r; drawStories(); });
+    optBtn(gb, "כל הדורות", "", count("row", () => true), stvRow < 0, () => { stvRow = -1; drawStories(); });
+    for (const r of D.rows) {
+      if (!all.some((x) => x.row === r.row)) continue;
+      optBtn(gb, r.label, r.years, count("row", (x) => x.row === r.row), stvRow === r.row, () => { stvRow = r.row; drawStories(); });
+    }
+    const n = all.filter((x) => stvMatch(x, words)).length;
+    $("#stv-fp-go").textContent = `הצגת ${n} ${isQ ? "אמרות" : "סיפורים"}`;
+  }
+  function openFilters(open) {
+    const p = $("#stv-fpanel"), btn = $("#stv-fbtn");
+    p.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("fp-on", open);
+    if (open) $("#stv-fp-go").focus();
+    else btn.focus();
+  }
   function buildStories() {
     if (!stvBuilt) {
       stvBuilt = true;
       const items = allStories(), quotes = allQuotes();
       $("#stv-n-s").textContent = items.length;
       $("#stv-n-q").textContent = quotes.length;
-      const chips = $("#stv-gens");
-      const mk = (row, label, years) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "stv-chip";
-        b.dataset.row = row;
-        const l = document.createElement("span");
-        l.textContent = label;
-        b.appendChild(l);
-        if (years) { const y = document.createElement("small"); y.textContent = years; b.appendChild(y); }
-        b.addEventListener("click", () => { stvRow = +row; drawStories(); });
-        chips.appendChild(b);
-      };
-      mk(-1, "כל הדורות");
-      for (const r of D.rows.filter((r) => items.some((x) => x.row === r.row) || quotes.some((x) => x.row === r.row))) mk(r.row, r.label, r.years);
       const seg = (sel, attr, set) => { for (const b of $$(sel + " button")) b.addEventListener("click", () => { set(b.dataset[attr]); drawStories(); }); };
-      seg("#stv-region", "r", (v) => (stvRegion = v));
-      seg("#stv-kind", "k", (v) => (stvKind = v));
       seg("#stv-sort", "s", (v) => (stvSort = v));
       seg("#stv-mode", "m", (v) => (stvMode = v));
       let tm = 0;
       $("#stv-q").addEventListener("input", (e) => { clearTimeout(tm); tm = setTimeout(() => { stvQ = e.target.value; drawStories(); }, 140); });
+      $("#stv-fbtn").addEventListener("click", () => openFilters(true));
+      $("#stv-fp-go").addEventListener("click", () => openFilters(false));
+      $("#stv-fp-clear").addEventListener("click", () => { stvKind = ""; stvRegion = ""; stvRow = -1; drawStories(); });
+      $("#stv-fpanel").addEventListener("click", (e) => { if (e.target.id === "stv-fpanel") openFilters(false); });
+      $("#stv-fpanel").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.stopPropagation(); openFilters(false); } });
+      $("#stv-active").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-clear]");
+        if (!b) return;
+        if (b.dataset.clear === "kind") stvKind = "";
+        if (b.dataset.clear === "region") stvRegion = "";
+        if (b.dataset.clear === "row") stvRow = -1;
+        drawStories();
+      });
       buildStories.items = items;
       buildStories.quotes = quotes;
     }
@@ -2244,19 +2303,36 @@
     const isQ = stvMode === "quotes";
     const all = isQ ? buildStories.quotes : buildStories.items;
     const press = (sel, attr, v) => { for (const b of $$(sel + " button")) b.setAttribute("aria-pressed", String(b.dataset[attr] === v)); };
-    press("#stv-region", "r", stvRegion);
-    press("#stv-kind", "k", stvKind);
     press("#stv-sort", "s", stvSort);
     press("#stv-mode", "m", stvMode);
-    for (const b of $$("#stv-gens .stv-chip")) b.setAttribute("aria-pressed", String(+b.dataset.row === stvRow));
     $("#stv-title").textContent = isQ ? "מדור אמרות" : "מדור סיפורים";
     const qi = $("#stv-q");
-    qi.placeholder = isQ ? "חיפוש בתוך האמרות: שלום, תורה, הלל…" : "חיפוש בתוך הסיפורים: פרה, ירושלים, רבי עקיבא…";
+    qi.placeholder = isQ ? "חיפוש בתוך האמרות: שלום, תורה, הלל…" : "חיפוש בתוך הסיפורים: פרה, ירושלים…";
     qi.setAttribute("aria-label", isQ ? "חיפוש בתוך האמרות" : "חיפוש בתוך הסיפורים");
     const words = snorm(stvQ).split(/\s+/).filter(Boolean);
-    const list = all.filter((x) =>
-      (stvRow < 0 || x.row === stvRow) && (!stvRegion || x.region === stvRegion) && (!stvKind || x.info.kind === stvKind) &&
-      words.every((w) => x.hay.includes(w)));
+    const list = all.filter((x) => stvMatch(x, words));
+    drawFilterPanel(all, words);
+    // the active filters, as small removable tags; the number of results, always
+    const act = $("#stv-active");
+    act.textContent = "";
+    const tag = (key, label) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "stv-tag";
+      b.dataset.clear = key;
+      b.setAttribute("aria-label", "הסרת הסינון: " + label);
+      b.textContent = label + " ×";
+      act.appendChild(b);
+    };
+    if (stvKind) tag("kind", KINDS.find((k) => k[0] === stvKind)[1]);
+    if (stvRegion) tag("region", REGIONS.find((k) => k[0] === stvRegion)[1]);
+    if (stvRow >= 0) tag("row", D.rows.find((r) => r.row === stvRow).label);
+    const nf = act.children.length;
+    act.hidden = !nf;
+    $("#stv-fcount").hidden = !nf;
+    $("#stv-fcount").textContent = nf;
+    const what = isQ ? "אמרות" : "סיפורים";
+    $("#stv-total").textContent = list.length === all.length ? `${all.length} ${what}` : `${list.length} ${what} מתוך ${all.length}`;
     // groups: generations, or books in the order of the Shas
     const groups = new Map();
     const sorted = stvSort === "src" ? [...list].sort((a, b) => a.info.order - b.info.order || a.row - b.row) : list;
@@ -2312,13 +2388,9 @@
       e.textContent = words.length ? `לא נמצא דבר עבור "${stvQ.trim()}" בבחירה הזאת.` : (isQ ? "אין אמרות בבחירה הזאת." : "אין סיפורים בבחירה הזאת.");
       body.appendChild(e);
     }
-    const what = isQ ? "אמרות" : "סיפורים";
-    const filtered = stvRow >= 0 || stvRegion || stvKind || words.length;
-    $("#stv-sub").textContent = filtered
-      ? `${list.length} ${what} בבחירה הזאת, מתוך ${all.length}.`
-      : isQ
-        ? `${all.length} אמרות של החכמים – מפרקי אבות, מן התלמודים ומן המדרשים. כל אמרה עם מקור שנפתח בספריא.`
-        : `${all.length} סיפורים מן המשנה, התלמוד הבבלי והירושלמי, המדרשים והזוהר. לכל סיפור יש מקור ושפה פשוטה.`;
+    $("#stv-sub").textContent = isQ
+      ? "אמרות החכמים – מפרקי אבות, מן התלמודים ומן המדרשים. כל אמרה עם מקור שנפתח בספריא."
+      : "סיפורים מן המשנה, התלמוד הבבלי והירושלמי, המדרשים והזוהר. לכל סיפור יש מקור ושפה פשוטה.";
   }
 
   // ── map: where the sages lived, generation by generation ──
@@ -2654,33 +2726,48 @@
       ...(WF.countries || []).map(([n, x, y]) => [n, null, null, "country-name", x, y]),
     ].map(([n, lat, lon, cls, x0, y0]) => { const [x, y] = lat == null ? [x0, y0] : proj(WF, { lat, lon }); return { n, x, y, cls }; });
     const stage = $("#world-stage");
-    // pointer: one finger pans, two fingers pinch
-    const ptr = new Map();
-    let pinch = null, moved = 0;
-    stage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".world-card, .world-legend")) return;
-      ptr.set(e.pointerId, [e.clientX, e.clientY]);
+    // dragging: touch events on touch screens (the most reliable inside an app's web view), pointer events for a mouse or pen
+    let moved = 0, last = null, pinch = null;
+    const r0 = () => stage.getBoundingClientRect();
+    const startPan = (pts) => {
       moved = 0;
-      if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: W.k }; }
-    });
-    stage.addEventListener("pointermove", (e) => {
-      if (!ptr.has(e.pointerId)) return;
-      const [px, py] = ptr.get(e.pointerId);
-      ptr.set(e.pointerId, [e.clientX, e.clientY]);
-      if (ptr.size === 1) {
-        W.tx += e.clientX - px; W.ty += e.clientY - py;
-        moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
-        // capture only once it is a drag, so a tap still reaches the place under the finger
-        if (moved > 4 && !stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+      if (pts.length === 1) { last = pts[0]; pinch = null; }
+      else if (pts.length >= 2) {
+        const [a, b] = pts;
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, k: W.k };
+        last = null;
+      }
+    };
+    const movePan = (pts) => {
+      if (pts.length === 1 && last) {
+        const [x, y] = pts[0];
+        W.tx += x - last[0]; W.ty += y - last[1];
+        moved += Math.abs(x - last[0]) + Math.abs(y - last[1]);
+        last = [x, y];
         drawWorld();
-      } else if (ptr.size === 2 && pinch) {
-        const [a, b] = [...ptr.values()];
-        const r = stage.getBoundingClientRect();
+      } else if (pts.length >= 2 && pinch) {
+        const [a, b] = pts, r = r0();
         wZoomAt(pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
         moved = 99;
       }
+    };
+    const tps = (e) => [...e.touches].map((t) => [t.clientX, t.clientY]);
+    const onCard = (e) => e.target.closest && e.target.closest(".world-card, .world-legend");
+    stage.addEventListener("touchstart", (e) => { if (onCard(e)) return; startPan(tps(e)); }, { passive: true });
+    stage.addEventListener("touchmove", (e) => { if (onCard(e)) return; e.preventDefault(); movePan(tps(e)); }, { passive: false });
+    stage.addEventListener("touchend", (e) => { const p = tps(e); if (p.length) startPan(p), (moved = 99); else last = pinch = null; });
+    let mouseDown = false;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || onCard(e)) return;
+      mouseDown = true;
+      startPan([[e.clientX, e.clientY]]);
     });
-    const up = (e) => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; };
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch" || !mouseDown) return;
+      movePan([[e.clientX, e.clientY]]);
+      if (moved > 4 && !stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+    });
+    const up = (e) => { if (e.pointerType !== "touch") mouseDown = false; };
     stage.addEventListener("pointerup", up);
     stage.addEventListener("pointercancel", up);
     stage.addEventListener("wheel", (e) => {
@@ -2713,10 +2800,10 @@
       closeWorld();
       openPage(byId.get(g.dataset.go));
     });
-    addEventListener("resize", () => { if (!$("#world").hidden) fitWorld(true); });
+    new ResizeObserver(() => { if (!$("#world").hidden) fitWorld(true); }).observe(stage);
   }
   function wZoomAt(k, cx, cy) {
-    k = Math.max(1, Math.min(28, k));
+    k = Math.max(W.kmin || 1, Math.min(28, k));
     const s = W.fit * W.k, s2 = W.fit * k;
     W.tx = cx - (cx - W.tx) * (s2 / s);
     W.ty = cy - (cy - W.ty) * (s2 / s);
@@ -2727,7 +2814,9 @@
   function fitWorld(keep) {
     const r = $("#world-stage").getBoundingClientRect();
     W.fit = Math.min(r.width / WF.w, r.height / WF.h);
-    if (keep) return drawWorld();
+    // never smaller than the window: the map always covers it, with nothing empty around
+    W.kmin = Math.max(r.width / WF.w, r.height / WF.h) / W.fit;
+    if (keep) { W.k = Math.max(W.k, W.kmin); return drawWorld(); }
     const wide = r.width / r.height > 1.3;
     W.k = Math.max(1, Math.max(r.width / WF.w, r.height / WF.h) / W.fit);
     const s = W.fit * W.k;
