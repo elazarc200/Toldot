@@ -163,7 +163,7 @@ abbahu|רבי אבהו|A3||ראש ישיבה|קיסריה|נפטר כ־309|תל�
 ami|רבי אמי|A3||ראש ישיבה, כהן|טבריה||עם רבי אסי נקראו "כהני ארעא דישראל" ו"דייני ארעא דישראל".||tib
 assi|רבי אסי|A3||כהן|טבריה||עלה מבבל. בן זוגו של רבי אמי.||tib
 chiya_abba|רבי חייא בר אבא|A3|||||עלה מבבל. תלמיד רבי יוחנן.||
-yitzchak_nafcha|רבי יצחק נפחא|A3|||||בעל הלכה ואגדה.||tib
+yitzchak_nafcha|רבי יצחק נפחא|A3|||טבריה||תלמיד רבי יוחנן, בעל הלכה ואגדה. ישב לפניו רבי חלבו, ורבי אמי ורבי אסי שאלו לפניו.||tib
 levi_aggada|רבי לוי|A3|||||מגדולי בעלי האגדה.||
 abba_kahana|רבי אבא בר כהנא|A3|||||בעל אגדה. בן זוגו של רבי לוי.||
 shimon_pazi|רבי שמעון בן פזי|A3|||||בעל אגדה.||
@@ -409,7 +409,8 @@ T rav > rav_huna rav_yehuda rav_chisda ada_ahava giddel yirmeya_abba chiya_ashi 
 P rav > chiya_rav
 H rav > chanan_rava
 T shmuel > rav_yehuda rav_nachman matna elazar_pedat
-T rav > elazar_pedat?
+T rav > elazar_pedat
+T chanina_chama > elazar_pedat
 S rav > rav_huna > rav_chisda > rabba_bar_huna : ראשות ישיבת סורא
 T rav_yehuda > zeira
 
@@ -466,4 +467,6 @@ T shmuel_nachmani > chanina_pappa
 C ila ~ zeira
 T rav_huna > chelbo
 T chelbo > berechya
+T yitzchak_nafcha shmuel_nachmani ami > chelbo
+C chelbo ~ yose_chanina
 T yirmeya > chizkiya_a5?
