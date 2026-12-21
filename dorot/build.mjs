@@ -240,6 +240,10 @@ function readStories() {
       // the kind of the first source: Bavli, Yerushalmi, Midrash or Zohar
       const kind = { Bavli: "בבלי", Yerushalmi: "ירושלמי", Midrash: "מדרש", Zohar: "זוהר" }[line.slice(5).trim().split(" ")[0]];
       if (cur && kind && !cur.kind) cur.kind = kind;
+    } else if (cur && line.startsWith("רקע:")) {
+      (cur.intro ||= []).push(line.slice(4).trim());
+    } else if (cur && line.startsWith("מפרשים:")) {
+      cur.by = line.slice(8).trim();
     } else if (cur && line.startsWith("מסר:")) {
       cur.lesson = line.slice(4).trim();
     } else if (cur && line.trim()) {
@@ -280,6 +284,7 @@ function readQuotes() {
       if (!cur.src.length) errors.push(`quotes: no source for ${key} (run tools/sources.py)`);
       ((about ? said : out)[pid] ||= []).push(cur);
     } else if (line.startsWith("= ") && cur) cur.note = line.slice(2).trim();
+    else if (line.startsWith("רקע:") && cur) cur.pre = line.slice(4).trim();
     else if (line.startsWith("הקשר:") && cur) cur.ctx = line.slice(5).trim();
     else if (line.startsWith("אומר:") && cur) {
       const by = line.slice(5).trim();

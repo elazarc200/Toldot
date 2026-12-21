@@ -1288,9 +1288,19 @@
     $("#sv-title").textContent = st.title;
     const easy = $("#sv-easy");
     easy.textContent = "";
+    if (st.intro) {
+      const box = hx("aside", "sv-intro");
+      box.appendChild(hx("b", null, "רקע"));
+      for (const line of st.intro) box.appendChild(rich(hx("p"), line));
+      easy.appendChild(box);
+    }
+    // "== x" is a scene heading, "@who: words" is a line of speech with its speaker
     for (const line of st.text) {
-      const para = document.createElement("p");
-      rich(para, line);
+      if (line.startsWith("== ")) { easy.appendChild(hx("h3", "sv-scene", line.slice(3))); continue; }
+      const say = line.match(/^@([^:]+):\s*(.*)$/);
+      const para = hx("p", say ? "sv-say" : null);
+      if (say) para.appendChild(hx("b", "sv-who-says", say[1]));
+      rich(para, say ? say[2] : line);
       easy.appendChild(para);
     }
     if (st.lesson) {
@@ -1302,6 +1312,7 @@
       rich(les, st.lesson);
       easy.appendChild(les);
     }
+    if (st.by) easy.appendChild(hx("p", "sv-by", "הביאור על פי: " + st.by));
     const orig = $("#sv-src");
     orig.textContent = "";
     for (const src of st.src) {
@@ -2535,7 +2546,7 @@
     }
     const items = [...seen.values()];
     for (const x of items) {
-      x.hay = snorm([x.st.title, ...(x.st.text || []).map(bare), ...x.st.src.map((s) => s.he + " " + (s.text || "")), ...x.who.map((q) => q.name + " " + (q.aliases || []).join(" "))].join(" "));
+      x.hay = snorm([x.st.title, ...(x.st.intro || []).map(bare), ...(x.st.text || []).map(bare), ...x.st.src.map((s) => s.he + " " + (s.text || "")), ...x.who.map((q) => q.name + " " + (q.aliases || []).join(" "))].join(" "));
     }
     return items;
   }
@@ -2544,7 +2555,7 @@
     for (const p of ALL) {
       (D.quotes && D.quotes[p.id] || []).forEach((q, i) => {
         out.push({ q, i, p, who: [p], row: GEN_ROW.get(p.gen), region: p.region, info: srcInfo(q.src[0] || {}),
-          hay: snorm([bare(q.text), bare(q.ctx || ""), bare(q.note || ""), p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
+          hay: snorm([bare(q.text), bare(q.pre || ""), bare(q.ctx || ""), bare(q.note || ""), p.name, (p.aliases || []).join(" "), q.src[0] ? q.src[0].he : ""].join(" ")) });
       });
     }
     return out;
@@ -2579,13 +2590,7 @@
     const b = document.createElement("blockquote");
     rich(b, q.text);
     f.appendChild(b);
-    if (q.ctx) f.appendChild(ctxLine(q.ctx));
-    if (q.note) {
-      const n = document.createElement("p");
-      n.className = "qt-note";
-      rich(n, q.note);
-      f.appendChild(n);
-    }
+    moreBox(f, q, b);
     const cap = document.createElement("figcaption");
     if (withWho) {
       const w = document.createElement("button");
@@ -2662,13 +2667,7 @@
       who.append("— ", w);
     } else who.textContent = "— " + q.by;
     f.appendChild(who);
-    if (q.ctx) f.appendChild(ctxLine(q.ctx));
-    if (q.note) {
-      const n = document.createElement("p");
-      n.className = "qt-note";
-      rich(n, q.note);
-      f.appendChild(n);
-    }
+    moreBox(f, q, bq);
     const cap = document.createElement("figcaption");
     srcLinks(q, cap);
     f.appendChild(cap);
@@ -2687,12 +2686,34 @@
     });
     return el;
   }
-  const bare = (text) => String(text).replace(/\s*\{\{.*?\}\}/g, "");
-  function ctxLine(text) {
+  const bare = (text) => String(text).replace(/\s*\{\{.*?\}\}/g, "").replace(/^(== |@)/, "");
+  function moreBox(f, q, before) {
+    if (!q.pre && !q.ctx && !q.note) return;
+    const parts = [];
+    if (q.pre) {
+      const p = rich(hx("p", "qt-pre"), q.pre);
+      f.insertBefore(p, before);
+      parts.push(p);
+    }
+    if (q.ctx) parts.push(f.appendChild(ctxLine(q.ctx, q.pre ? "ביאור" : "הקשר")));
+    if (q.note) parts.push(f.appendChild(rich(hx("p", "qt-note"), q.note)));
+    const b = hx("button", "qt-more");
+    b.type = "button";
+    const set = (open) => {
+      f.classList.toggle("open", open);
+      for (const p of parts) p.hidden = !open;
+      b.setAttribute("aria-expanded", String(open));
+      b.textContent = open ? "סגירה" : "הרחבה";
+    };
+    b.addEventListener("click", () => set(!f.classList.contains("open")));
+    set(false);
+    f.appendChild(b);
+  }
+  function ctxLine(text, label = "הקשר") {
     const c = document.createElement("p");
     c.className = "qt-ctx";
     const l = document.createElement("b");
-    l.textContent = "הקשר";
+    l.textContent = label;
     c.append(l, " ");
     rich(c, text);
     return c;

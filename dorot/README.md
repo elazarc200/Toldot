@@ -8,3 +8,4 @@
 - `site/`: האתר עצמו (`index.html`, `style.css`, `app.js`, גופן Heebo).
 
 הרצה מקומית: `cd dorot/site && python3 -m http.server`, ואז פותחים את http://localhost:8000
+Stories and quotes: follow dorot/tools/STORY_GUIDE.md and keep dorot/tools/check_stories.py passing.

@@ -1474,3 +1474,21 @@ svg.rolef.focus .node.hl, svg.rolef .node.sel { opacity: 1; }
    the whole screen and leave the tree stuck. The tree and the maps have their own zoom. */
 html, body { touch-action: pan-x pan-y; }
 .eras-col, .eras-col * { touch-action: none; }
+
+/* story: background box, scene headings, speech with its speaker */
+.sv-easy .sv-intro { margin: 0 0 20px; padding: 12px 16px; background: var(--ground); border-radius: 14px; color: var(--ink-2); }
+.sv-easy .sv-intro b { display: block; font-size: 13px; color: var(--c); margin-bottom: 4px; }
+.sv-easy .sv-intro p { font-size: 15.5px; line-height: 1.75; margin: 0 0 8px; }
+.sv-easy .sv-intro p:last-child { margin: 0; }
+.sv-easy .sv-scene { margin: 26px 0 10px; font-size: 16px; color: var(--c); }
+.sv-easy .sv-say { padding-inline-start: 14px; border-inline-start: 3px solid var(--t); }
+.sv-who-says { display: block; font-size: 14px; font-weight: 700; color: var(--c); line-height: 1.5; }
+.sv-easy .sv-by { font-size: 13px; color: var(--ink-3); margin-top: 10px; }
+/* quotes: the arrow that opens a card */
+.qt-more { align-self: flex-start; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--ink-2); background: var(--ground); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; min-height: 34px; cursor: pointer; }
+.qt-more::after { content: " ▾"; }
+.qt.open .qt-more::after { content: " ▴"; }
+.qt.open { grid-column: 1 / -1; box-shadow: 0 8px 24px rgba(31, 28, 23, .1); }
+.qt-pre { margin: 0; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+.qt.open .qt-ctx, .qt.open .qt-note { font-size: 15px; line-height: 1.7; }
+.qt [hidden] { display: none; }
