@@ -74,7 +74,7 @@ ukva2|רבנא עוקבא השני|B4|BV|ריש גלותא|בבל|כ־320–340|
 huna_mar_ukvan|הונא בר מר עוקבן|B5|BV|ריש גלותא|בבל|כ־340–360|||rg
 natan3|נתן השלישי|B5|BV|ריש גלותא|בבל|כ־360–380|||rg
 kahana1_rg|כהנא ראש הגולה|B6|BV|ריש גלותא|בבל|כ־380–400|||rg
-mar_zutra_b|מר זוטרא השני (ריש גלותא)|B7|BV|ריש גלותא|בבל|כ־445–455|||rg
+mar_zutra_b|מר זוטרא הראשון (ריש גלותא)|B7|BV|ריש גלותא|בבל|כ־445–455|||rg
 kahana2_rg|כהנא השני|B8|BV|ריש גלותא|בבל|כ־455–465|||rg
 huna_mar_rg|רב הונא מר|B8|BV|ריש גלותא|בבל|כ־465–470|ריש גלותא. לפי אגרת רב שרירא הוצא להורג בימי רדיפות פירוז מלך פרס.||rg
 huna_kahana_rg|רב הונא בר רב כהנא|B8|BV|ריש גלותא|בבל|כ־484–508|||rg
@@ -89,9 +89,9 @@ yechezkel|רב יחזקאל|B1|BV||פומבדיתא||אביהם של רב יהו
 shmuel_marta|רב שמואל בר מרתא|B1|BV|||||||sura
 eliezer_zeira|אליעזר זעירא|B1|BV||נהרדעא||||pumb
 rami_yechezkel|רמי בר יחזקאל|B2|BV||פומבדיתא||אחיו של רב יהודה.||pumb
-anan_tachlifa|רב ענן בר תחליפא|B2|BV||||לפי המסורת, "תנא דבי אליהו" נמסר לו מאליהו הנביא.|רב ענן|pumb
+anan_tachlifa|רב ענן|B2|BV||נהרדעא||תלמידו המובהק של שמואל. לפי התלמוד היה אליהו מצוי אצלו, ומכאן "סדר אליהו רבה וזוטא".|רב ענן בר תחליפא|pumb
 rav_eina|רב עינא|B2|BV|||||||pumb
-nachmani|נחמני|B2|BV||||אביו של אביי ואחיו של רבה בר נחמני.||pumb
+nachmani|כיילי|B2|BV||||אביו של אביי ואחיו של רבה בר נחמני. מת לפני שנולד אביי.|נחמני|pumb
 kahana_b2|רב כהנא (השני)|B2|BV||סורא||מתלמידי רב.||sura
 huna_chiya|רב הונא בר חייא|B3|BV|ראש ישיבה|פומבדיתא||עמד בראש ישיבת פומבדיתא לזמן מה.||pumb
 yitzchak_ry|רב יצחק בריה דרב יהודה|B3|BV|||||בנו של רב יהודה.||pumb
@@ -246,7 +246,9 @@ P yose_bun > shmuel_yose_bun
 T mana > avin_tib?
 P yechezkel > rav_yehuda rami_yechezkel
 P rav_yehuda > yitzchak_ry
-T rav_yehuda > rachava anan_tachlifa? rav_eina?
+T rav_yehuda > rachava rav_eina?
+T shmuel > anan_tachlifa
+T rav > anan_tachlifa?
 T rav > kahana_b2
 P nachmani > abaye
 K rabba > nachmani : אחיו / אחיו
@@ -256,8 +258,11 @@ K rami_chama > ukva_chama : אחיו / אחיו
 K shmuel > mari_rachel : נכדו, בן בתו / סבו
 W abaye = choma
 P abaye > bibi_abaye
-T rava > ada_abba bibi? safra? avya?
-T rachava > avimi? ifa?
+T rava > ada_abba bibi? avya?
+P rachava > avimi ifa
+P choma > avimi ifa
+W rachava = choma
+T rabba > avimi ifa
 K avimi > ifa : אחיו / אחיו
 P ameimar > mar_bar_ameimar
 T ameimar > gamda? huna_manoach?
@@ -268,4 +273,47 @@ C rafram2 ~ avahu_kallah : ראש כלה אצלו
 C amemar_yanuka ~ mesharsheya_pakod : נהרגו על קידוש השם
 C huna_mar_rg ~ amemar_yanuka : רדיפות פירוז
 T rav_huna > huna_chiya?
-T akiva > yeshevav?
+T yehoshua > yeshevav
+C akiva ~ yeshevav : חברו
+K chonyo1 > menashe_kg : אחיו / אחיו
+C onkelos ~ rg_yavne : חברו, וכשמת רבן גמליאל עשה לו כבוד מלכים
+C yehuda_dama ~ yeshevav? : לפי מדרש עשרה הרוגי מלכות
+K yitzchak_ry > choma : נכדתו (בת בנו איסי) / סבה
+T r_abba1 > safra
+C safra ~ abaye rava
+P avya > acha_avya?
+T idi_avin1 > rav_papa?
+T rava > rechumi1
+C kahana_pumb ~ rav_kahana2? : יש המזהים את שניהם כאדם אחד
+C yemar ~ mareimar? : רבים מזהים את רב יימר עם מרימר
+T rava > huna_manoach gamda
+T rav_kahana2 > yemar
+C yemar ~ rav_ashi
+C acha_abaye ~ ravina1
+K yose_zimra > rebbi : מחותנו (בתו נישאה לבנו של רבי) / מחותנו
+T yose_zimra > elazar_pedat? yochanan?
+T rebbi > ilfa
+T ryb_levi > yaakov_idi
+T chanina_chama > zeiri
+T rav_huna > shmuel_ry
+T rav_huna rav_yehuda > r_abba1
+T r_yannai > chanina_b
+T rav_yehuda > oshaya_b?
+T shimon_pazi > chilkiya
+C chilkiya ~ pinchas_a4
+T ami abbahu > zerika
+C zerika ~ yirmeya
+T acha > shimon_karsena
+T yose_zevida > yehuda_shalom
+C yehuda_shalom ~ matanya_yudan : בר פלוגתא
+C chananya_tzippori ~ mana : חבר ובר פלוגתא
+T mana > yosta_shunem?
+C akavya ~ shmaya avtalyon : בני דור אחד
+C nachum_madai ~ admon chanan_nechba : דייני ירושלים
+T hillel > ben_bagbag? ben_heh?
+C yehuda_beteira ~ akiva
+C nehorai ~ meir? : יש המזהים אותו עם רבי מאיר
+C yosef_matityahu ~ agrippa2 : התכתבו
+P mareimar > yehuda_mareimar2
+C yehuda_mareimar2 ~ mar_bar_ashi acha_difti
+C abba3 ~ rav_ashi
