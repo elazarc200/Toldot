@@ -2621,6 +2621,254 @@
   const about = $("#about");
   $$("[data-open-about]").forEach((b) => b.addEventListener("click", () => about.showModal()));
 
+  // ── the floating map of the whole world of the sages: pan and zoom, from Rome to Media ──
+  const W = { built: false, k: 1, tx: 0, ty: 0, fit: 1, pts: [], sel: null, ret: null };
+  const WF = G.all;
+  function worldPlaces() {
+    const home = cityGroups(-1);
+    const visits = new Map();
+    for (const v of D.visits || []) {
+      const p = byId.get(v.pid);
+      if (!p) continue;
+      if (!visits.has(v.place)) visits.set(v.place, []);
+      visits.get(v.place).push({ ...v, p });
+    }
+    const out = [];
+    for (const pl of D.places || []) {
+      const h = home.get(pl.name) || [], v = visits.get(pl.name) || [];
+      if (!h.length && !v.length) continue;
+      const [x, y] = proj(WF, pl);
+      out.push({ pl, x, y, home: h, visits: v, n: h.length + new Set(v.map((a) => a.pid)).size });
+    }
+    return out.sort((a, b) => b.n - a.n);
+  }
+  function buildWorld() {
+    if (W.built) return;
+    W.built = true;
+    const s = $("#world-svg");
+    s.innerHTML = `<g id="w-geo"><rect class="sea" x="-4000" y="-4000" width="${WF.w + 8000}" height="${WF.h + 8000}"/><path class="land" d="${WF.land}"/><path class="lake" d="${WF.lakes}"/><path class="river" d="${WF.rivers}"/><path class="border" d="${WF.borders}"/></g><g id="w-names"></g><g id="w-pts"></g>`;
+    W.pts = worldPlaces();
+    W.names = [
+      ["הים התיכון", 34.2, 22, "sea-name"], ["הים השחור", 42.6, 34.5, "sea-name"], ["הים האדום", 27.9, 34.6, "sea-name"], ["המפרץ הפרסי", 28.6, 49.2, "sea-name"],
+      ["הים האגאי", 38.4, 25.2, "sea-name"], ["נילוס", 27.8, 31.2, "water-name"], ["פרת", 35.0, 39.3, "water-name"], ["חידקל", 35.6, 43.4, "water-name"],
+      ...(WF.countries || []).map(([n, x, y]) => [n, null, null, "country-name", x, y]),
+    ].map(([n, lat, lon, cls, x0, y0]) => { const [x, y] = lat == null ? [x0, y0] : proj(WF, { lat, lon }); return { n, x, y, cls }; });
+    const stage = $("#world-stage");
+    // pointer: one finger pans, two fingers pinch
+    const ptr = new Map();
+    let pinch = null, moved = 0;
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".world-card, .world-legend")) return;
+      ptr.set(e.pointerId, [e.clientX, e.clientY]);
+      moved = 0;
+      if (ptr.size === 2) { const [a, b] = [...ptr.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: W.k }; }
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!ptr.has(e.pointerId)) return;
+      const [px, py] = ptr.get(e.pointerId);
+      ptr.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptr.size === 1) {
+        W.tx += e.clientX - px; W.ty += e.clientY - py;
+        moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
+        // capture only once it is a drag, so a tap still reaches the place under the finger
+        if (moved > 4 && !stage.hasPointerCapture(e.pointerId)) stage.setPointerCapture(e.pointerId);
+        drawWorld();
+      } else if (ptr.size === 2 && pinch) {
+        const [a, b] = [...ptr.values()];
+        const r = stage.getBoundingClientRect();
+        wZoomAt(pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+        moved = 99;
+      }
+    });
+    const up = (e) => { ptr.delete(e.pointerId); if (ptr.size < 2) pinch = null; };
+    stage.addEventListener("pointerup", up);
+    stage.addEventListener("pointercancel", up);
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const r = stage.getBoundingClientRect();
+      wZoomAt(W.k * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0022)), e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    s.addEventListener("click", (e) => {
+      if (moved > 6) return;
+      const g = e.target.closest("[data-place]");
+      showPlace(g ? g.dataset.place : null);
+    });
+    s.addEventListener("keydown", (e) => {
+      const g = e.target.closest("[data-place]");
+      if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showPlace(g.dataset.place, true); }
+    });
+    const mid = () => { const r = stage.getBoundingClientRect(); return [r.width / 2, r.height / 2]; };
+    $("#w-in").addEventListener("click", () => wZoomAt(W.k * 1.6, ...mid()));
+    $("#w-out").addEventListener("click", () => wZoomAt(W.k / 1.6, ...mid()));
+    $("#w-fit").addEventListener("click", () => fitWorld(false));
+    $("#w-close").addEventListener("click", closeWorld);
+    $("#world").addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); if (W.sel) showPlace(null); else closeWorld(); }
+      if (e.key === "+" || e.key === "=") wZoomAt(W.k * 1.4, ...mid());
+      if (e.key === "-") wZoomAt(W.k / 1.4, ...mid());
+    });
+    $("#world-card").addEventListener("click", (e) => {
+      const g = e.target.closest("[data-go]");
+      if (!g) return;
+      closeWorld();
+      openPage(byId.get(g.dataset.go));
+    });
+    addEventListener("resize", () => { if (!$("#world").hidden) fitWorld(true); });
+  }
+  function wZoomAt(k, cx, cy) {
+    k = Math.max(1, Math.min(28, k));
+    const s = W.fit * W.k, s2 = W.fit * k;
+    W.tx = cx - (cx - W.tx) * (s2 / s);
+    W.ty = cy - (cy - W.ty) * (s2 / s);
+    W.k = k;
+    drawWorld();
+  }
+  // first view: the whole map on a wide screen; on a narrow one, the Land of Israel and its neighbours
+  function fitWorld(keep) {
+    const r = $("#world-stage").getBoundingClientRect();
+    W.fit = Math.min(r.width / WF.w, r.height / WF.h);
+    if (keep) return drawWorld();
+    const wide = r.width / r.height > 1.3;
+    W.k = Math.max(1, Math.max(r.width / WF.w, r.height / WF.h) / W.fit);
+    const s = W.fit * W.k;
+    const [ex, ey] = proj(WF, wide ? { lat: 35.5, lon: 30 } : { lat: 32.6, lon: 37.5 });
+    W.tx = r.width / 2 - ex * s;
+    W.ty = r.height / 2 - ey * s;
+    drawWorld();
+  }
+  function drawWorld() {
+    const stage = $("#world-stage").getBoundingClientRect();
+    const s = W.fit * W.k;
+    // the map never leaves a gap: when it is bigger than the window it covers it, when smaller it is centred
+    const clampT = (t, size, view) => (size >= view ? Math.min(0, Math.max(view - size, t)) : (view - size) / 2);
+    W.tx = clampT(W.tx, WF.w * s, stage.width);
+    W.ty = clampT(W.ty, WF.h * s, stage.height);
+    $("#w-geo").setAttribute("transform", `translate(${W.tx.toFixed(1)},${W.ty.toFixed(1)}) scale(${s.toFixed(5)})`);
+    $("#w-geo").style.setProperty("--sw", (1 / s).toFixed(4));
+    const X = (x) => x * s + W.tx, Y = (y) => y * s + W.ty;
+    const gn = $("#w-names");
+    gn.textContent = "";
+    const boxes = [];
+    const free = (b) => !boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    for (const nm of W.names) {
+      if (nm.cls !== "country-name" && W.k > 9) continue;
+      el("text", { class: nm.cls, x: X(nm.x).toFixed(1), y: Y(nm.y).toFixed(1), "text-anchor": "middle" }, gn).textContent = nm.n;
+    }
+    const gp = $("#w-pts");
+    gp.textContent = "";
+    // markers first (biggest under), then labels where there is room
+    const shown = [];
+    for (const d of W.pts) {
+      const x = X(d.x), y = Y(d.y);
+      if (x < -40 || y < -40 || x > stage.width + 40 || y > stage.height + 40) continue;
+      const r = Math.min(16, 4 + Math.sqrt(d.n) * 2.2) * Math.min(1.25, 0.8 + W.k * 0.05);
+      const g = el("g", { class: "w-pt " + d.pl.region + (d.home.length ? "" : " visit-only") + (W.sel === d.pl.name ? " on" : ""), "data-place": d.pl.name, tabindex: 0, role: "button",
+        "aria-label": `${d.pl.name}: ${d.home.length ? d.home.length + " ישבו בה" : ""}${d.home.length && d.visits.length ? ", " : ""}${d.visits.length ? d.visits.length + " ביקורים" : ""}` }, gp);
+      el("circle", { class: "w-hit", cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(r + 6, 14) }, g);
+      el("circle", { class: "w-dot", cx: x.toFixed(1), cy: y.toFixed(1), r: r.toFixed(1) }, g);
+      if (d.home.length && d.visits.length) el("circle", { class: "w-ring", cx: x.toFixed(1), cy: y.toFixed(1), r: (r + 3.5).toFixed(1) }, g);
+      if (d.n > 1 && r >= 8) el("text", { class: "w-n", x: x.toFixed(1), y: (y + 4).toFixed(1), "text-anchor": "middle" }, g).textContent = d.n;
+      boxes.push([x - r, y - r, x + r, y + r]);
+      shown.push({ d, x, y, r, g });
+    }
+    for (const { d, x, y, r, g } of shown) {
+      const w = d.pl.name.length * 7.6 + 6;
+      // try the label on the left, then on the right, then above
+      for (const [ax, ay, anchor] of [[x - r - 4, y + 4.5, "end"], [x + r + 4, y + 4.5, "start"], [x, y - r - 6, "middle"]]) {
+        const bx = anchor === "end" ? ax - w : anchor === "start" ? ax : ax - w / 2;
+        const b = [bx, ay - 13, bx + w, ay + 3];
+        if (W.sel !== d.pl.name && !free(b)) continue;
+        boxes.push(b);
+        el("text", { class: "w-label", x: ax.toFixed(1), y: ay.toFixed(1), "text-anchor": anchor }, g).textContent = d.pl.name;
+        break;
+      }
+    }
+  }
+  function showPlace(name, focus) {
+    W.sel = name;
+    const card = $("#world-card");
+    drawWorld();
+    if (!name) { card.hidden = true; return; }
+    const d = W.pts.find((x) => x.pl.name === name);
+    card.textContent = "";
+    const top = document.createElement("div");
+    top.className = "wc-top";
+    const h = document.createElement("h3");
+    h.textContent = name;
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "wc-x";
+    x.setAttribute("aria-label", "סגירת הכרטיס");
+    x.textContent = "×";
+    x.addEventListener("click", () => showPlace(null));
+    top.append(h, x);
+    card.appendChild(top);
+    if (d.pl.note) {
+      const n = document.createElement("p");
+      n.className = "wc-note";
+      n.textContent = d.pl.note;
+      card.appendChild(n);
+    }
+    const list = (title, items, render) => {
+      if (!items.length) return;
+      const t = document.createElement("h4");
+      t.textContent = title;
+      const ul = document.createElement("ul");
+      for (const it of items) { const li = document.createElement("li"); render(li, it); ul.appendChild(li); }
+      card.append(t, ul);
+    };
+    const chipOf = (p) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "wc-sage";
+      b.dataset.go = p.id;
+      b.style.setProperty("--c", colorOf(p)[0]);
+      b.textContent = p.name;
+      const g = D.rows.find((r) => r.row === p.row);
+      if (g) { const sm = document.createElement("small"); sm.textContent = g.label; b.appendChild(sm); }
+      return b;
+    };
+    list(d.home.length === 1 ? "ישב כאן" : `ישבו כאן (${d.home.length})`, d.home, (li, p) => li.appendChild(chipOf(p)));
+    // one entry per sage, with every source that puts him here
+    const byP = new Map();
+    for (const v of d.visits) { if (!byP.has(v.pid)) byP.set(v.pid, []); byP.get(v.pid).push(v); }
+    list(byP.size === 1 ? "ביקור" : `ביקורים ומסעות (${byP.size})`, [...byP.values()], (li, vs) => {
+      li.className = "wc-visit";
+      li.appendChild(chipOf(vs[0].p));
+      for (const v of vs) {
+        const n = document.createElement("span");
+        n.className = "wc-vnote";
+        n.textContent = v.note + " ";
+        for (const s of v.src) {
+          const a = document.createElement("a");
+          a.className = "qt-src";
+          a.href = s.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = s.he;
+          n.appendChild(a);
+        }
+        li.appendChild(n);
+      }
+    });
+    card.hidden = false;
+    if (focus) card.querySelector("button, a")?.focus();
+  }
+  function openWorld() {
+    buildWorld();
+    W.ret = document.activeElement;
+    $("#world").hidden = false;
+    document.body.classList.add("world-on");
+    fitWorld(false);
+    $("#w-close").focus();
+  }
+  function closeWorld() {
+    $("#world").hidden = true;
+    document.body.classList.remove("world-on");
+    W.ret?.focus?.();
+  }
+  $("#world-open").addEventListener("click", openWorld);
+
   function fromHash() {
     const h = decodeURIComponent(location.hash.slice(1));
     if (h.startsWith("story/")) {

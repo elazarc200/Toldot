@@ -1,0 +1,33 @@
+# Journeys: a sage who is told to have been in a place that is not his home. pid|place|source (Kind Title | phrase | count)|what happened
+# Every source is located in the text by tools/sources.py.
+rg_yavne|רומי|Midrash Shemot Rabbah | רבי עקיבא שהלכו לרומי | 1|ארבעת הזקנים ברומי
+yehoshua|רומי|Midrash Shemot Rabbah | רבי עקיבא שהלכו לרומי | 1|ארבעת הזקנים ברומי
+raba|רומי|Midrash Shemot Rabbah | רבי עקיבא שהלכו לרומי | 1|ארבעת הזקנים ברומי
+akiva|רומי|Midrash Shemot Rabbah | רבי עקיבא שהלכו לרומי | 1|ארבעת הזקנים ברומי
+eliezer|רומי|Midrash Devarim Rabbah | מעשה שהיו רבותינו ברומי | 1|רבי אליעזר, רבי יהושע ורבן גמליאל ברומי
+matya_charash|רומי|Bavli Sanhedrin | אחר רבי מתיא לרומי | 1|"הלך אחר רבי מתיא לרומי" – עמד שם בראש ישיבה
+raba|רומי|Bavli Yoma | שאל רבי מתיא בן חרש את רבי אלעזר בן עזריה ברומי | 1|נשאל ברומי על ארבעה חלוקי כפרה
+rashbi|רומי|Bavli Meilah | שאל רבי מתיא בן חרש את רבי שמעון בן יוחאי בעיר רומי | 1|נשאל ברומי בידי רבי מתיא בן חרש; ראו גם "בן תמליון"
+elazar_ry|רומי|Bavli Meilah | אני ראיתיה בעיר רומי | 1|"אני ראיתיה בעיר רומי" – ראה את הפרוכת
+meir|רומי|Bavli Avodah Zarah | חקקו לדמותיה דרבי מאיר אפיתחא דרומי | 1|הציל את גיסתו, ודמותו נחקקה על שער רומי
+yehoshua_perachya|אלכסנדריה|Bavli Sanhedrin | אזל יהושע בן פרחיה | 1|ברח לאלכסנדריה מפני ינאי המלך
+yehuda_tabai|אלכסנדריה|Yerushalmi Chagigah | עובדא דאלכסנדריאה | 1|לפי הירושלמי, הוא שברח לאלכסנדריה
+elazar_ry|אלכסנדריה|Bavli Sanhedrin | נכנסתי לאלכסנדריא של מצרים | 1|"פעם אחת נכנסתי לאלכסנדריא של מצרים"
+rashbi|צידון|Bavli Niddah | מצאני חנינא בן חכינאי בצידן | 1|פגש בצידון את רבי חנניה בן חכינאי
+chananya_chachinai|צידון|Bavli Niddah | מצאני חנינא בן חכינאי בצידן | 1|פגש בצידון את רבי שמעון
+rashbi|צידון|Bavli Chullin | ראיתי נחש ששתה ציר בצידן | 1|"אני ראיתי נחש ששתה ציר בצידן"
+reish_lakish|צידון|Bavli Shabbat | הורה ריש לקיש בצידן | 1|"הורה ריש לקיש בצידן"
+yochanan|צידון|Bavli Berakhot | שאל רבי יוסי את רבי יוחנן בצידן | 1|נשאל בצידון
+yehuda_beteira|נציבין|Bavli Sanhedrin | אחר רבי יהודה בן בתירה לנציבין | 1|ישיבתו בנציבין
+yose_chalafta|נציבין|Bavli Yevamot | פעם אחת הלכתי לנציבין | 1|"פעם אחת הלכתי לנציבין"
+simlai|נציבין|Bavli Avodah Zarah | דריש רבי שמלאי בנציבין | 1|"דריש רבי שמלאי בנציבין"
+akiva|גינזק|Bavli Avodah Zarah | רבי עקיבא איקלע לגינזק | 1|"רבי עקיבא איקלע לגינזק"
+akiva|נהרדעא|Bavli Yevamot | כשירדתי לנהרדעא לעבר השנה | 1|"כשירדתי לנהרדעא לעבר השנה"
+chiya_abba|לודקיא|Bavli Shabbat | פעם אחת נתארחתי אצל בעל הבית בלודקיא | 1|התארח בלודקיא אצל בעל הבית שכיבד את השבת
+matya_charash|לודקיא|Midrash Avot DeRabbi Natan | הלך ר מתיא בן חרש | 1|ביקר את רבי ישמעאל בלודקיא
+akiva|קפוטקיא|Midrash Kohelet Rabbah | וכשבאתי למדינת קפוטקיא | 1|ראה בקפוטקיא את התלמיד שניצל מן הים
+natan|קפוטקיא|Midrash Shir HaShirim Rabbah | מעשה שבאתי למדינת | 1|"מעשה שבאתי למדינת קפוטקיא"
+eliezer|אנטוכיא|Midrash Vayikra Rabbah | שהלכו לחולות אנטוכיא | 1|יצאו לאסוף צדקה לתלמידי חכמים
+yehoshua|אנטוכיא|Midrash Vayikra Rabbah | שהלכו לחולות אנטוכיא | 1|יצאו לאסוף צדקה לתלמידי חכמים
+akiva|אנטוכיא|Midrash Vayikra Rabbah | שהלכו לחולות אנטוכיא | 1|יצאו לאסוף צדקה לתלמידי חכמים
+afes|אנטוכיא|Midrash Bereshit Rabbah | דרש רבי אפס באנטוכיא | 1|"דרש רבי אפס באנטוכיא"

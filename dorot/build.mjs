@@ -322,6 +322,15 @@ for (const p of people) {
   if (!p.place && extraPlace.has(p.id)) p.place = extraPlace.get(p.id);
   if (raw && !p.cities.length && !["דרום הארץ", "בבל", "מצרים"].includes(raw)) errors.push(`place without coordinates: ${p.id} ${raw}`);
 }
+// journeys outside a sage's home, each with its source: data/visit-sources.json (written by tools/sources.py)
+const VISITS = existsSync(join(here, "data", "visit-sources.json")) ? JSON.parse(readFileSync(join(here, "data", "visit-sources.json"), "utf8")) : [];
+{
+  const ids = new Set(people.map((p) => p.id)), names = new Set(PLACES.map((p) => p.name));
+  for (const v of VISITS) {
+    if (!ids.has(v.pid)) errors.push(`visits: unknown person ${v.pid}`);
+    if (!names.has(v.place)) errors.push(`visits: place without coordinates ${v.place}`);
+  }
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -342,6 +351,7 @@ const data = {
     }),
   stories,
   quotes,
+  visits: VISITS,
   bios,
   people,
   links: deduped.map(({ uncertain, label, ...l }) => ({ ...l, ...(label ? { label } : {}), ...(uncertain ? { uncertain: true } : {}) })),

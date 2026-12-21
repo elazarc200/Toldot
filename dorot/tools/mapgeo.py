@@ -20,6 +20,8 @@ FRAMES = {
     "ey": (34.3, 35.95, 31.3, 33.32, 560),
     "bv": (43.3, 45.35, 31.85, 33.6, 620),
     "ov": (33.6, 48.2, 29.2, 37.6, 360),
+    # the whole world of the sages, from Rome to Media, for the floating map
+    "all": (10.5, 49.5, 27.5, 43.6, 1600),
 }
 # today's places, in grey, so the reader can find their way: (name, lat, lon)
 MODERN = {
@@ -33,13 +35,15 @@ MODERN = {
 }
 # country names, in dark grey: (name, lat, lon)
 COUNTRIES = {
+    "all": [("איטליה", 42.6, 13.2), ("יוון", 39.3, 21.9), ("טורקיה", 39.0, 33.0), ("מצרים", 28.6, 30.4), ("לוב", 29.4, 21.0),
+            ("סוריה", 35.2, 38.6), ("עיראק", 33.2, 42.5), ("איראן", 33.8, 48.6), ("ירדן", 30.8, 36.6), ("ערב הסעודית", 28.7, 41.5)],
     "ey": [("לבנון", 33.2, 35.42), ("סוריה", 32.93, 35.875), ("ירדן", 31.75, 35.8)],
     "bv": [("עיראק", 33.5, 44.95)],
 }
 # drawn: international lines, the Lebanon line and the Golan ceasefire line; not the 1949 armistice lines
 BORDER_KINDS = ("International boundary", "Indefinite", "Line of control")
 
-RIVERS = {"Jordan", "Tigris", "Dicle", "Euphrates", "Firat", "Al Furat", "Hindiyah Channel", "Shatt al Hillah", "Gharraf Canal", "Shatt al Arab"}
+RIVERS = {"Nile", "Jordan", "Tigris", "Dicle", "Euphrates", "Firat", "Al Furat", "Hindiyah Channel", "Shatt al Hillah", "Gharraf Canal", "Shatt al Arab"}
 
 
 def load(name):

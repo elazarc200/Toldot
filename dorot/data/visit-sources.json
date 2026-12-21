@@ -1,0 +1,374 @@
+[
+ {
+  "pid": "rg_yavne",
+  "place": "רומי",
+  "note": "ארבעת הזקנים ברומי",
+  "src": [
+   {
+    "he": "שמות רבה ל, ט",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Shemot_Rabbah.30.9"
+   }
+  ]
+ },
+ {
+  "pid": "yehoshua",
+  "place": "רומי",
+  "note": "ארבעת הזקנים ברומי",
+  "src": [
+   {
+    "he": "שמות רבה ל, ט",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Shemot_Rabbah.30.9"
+   }
+  ]
+ },
+ {
+  "pid": "raba",
+  "place": "רומי",
+  "note": "ארבעת הזקנים ברומי",
+  "src": [
+   {
+    "he": "שמות רבה ל, ט",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Shemot_Rabbah.30.9"
+   }
+  ]
+ },
+ {
+  "pid": "akiva",
+  "place": "רומי",
+  "note": "ארבעת הזקנים ברומי",
+  "src": [
+   {
+    "he": "שמות רבה ל, ט",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Shemot_Rabbah.30.9"
+   }
+  ]
+ },
+ {
+  "pid": "eliezer",
+  "place": "רומי",
+  "note": "רבי אליעזר, רבי יהושע ורבן גמליאל ברומי",
+  "src": [
+   {
+    "he": "דברים רבה ב, כד",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Devarim_Rabbah.2.24"
+   }
+  ]
+ },
+ {
+  "pid": "matya_charash",
+  "place": "רומי",
+  "note": "\"הלך אחר רבי מתיא לרומי\" – עמד שם בראש ישיבה",
+  "src": [
+   {
+    "he": "סנהדרין לב:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Sanhedrin.32b.10"
+   }
+  ]
+ },
+ {
+  "pid": "raba",
+  "place": "רומי",
+  "note": "נשאל ברומי על ארבעה חלוקי כפרה",
+  "src": [
+   {
+    "he": "יומא פו.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Yoma.86a.6"
+   }
+  ]
+ },
+ {
+  "pid": "rashbi",
+  "place": "רומי",
+  "note": "נשאל ברומי בידי רבי מתיא בן חרש; ראו גם \"בן תמליון\"",
+  "src": [
+   {
+    "he": "מעילה יז.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Meilah.17a.10"
+   }
+  ]
+ },
+ {
+  "pid": "elazar_ry",
+  "place": "רומי",
+  "note": "\"אני ראיתיה בעיר רומי\" – ראה את הפרוכת",
+  "src": [
+   {
+    "he": "מעילה יז:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Meilah.17b.7"
+   }
+  ]
+ },
+ {
+  "pid": "meir",
+  "place": "רומי",
+  "note": "הציל את גיסתו, ודמותו נחקקה על שער רומי",
+  "src": [
+   {
+    "he": "עבודה זרה יח:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Avodah_Zarah.18b.3"
+   }
+  ]
+ },
+ {
+  "pid": "yehoshua_perachya",
+  "place": "אלכסנדריה",
+  "note": "ברח לאלכסנדריה מפני ינאי המלך",
+  "src": [
+   {
+    "he": "סנהדרין קז:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Sanhedrin.107b.12"
+   }
+  ]
+ },
+ {
+  "pid": "yehuda_tabai",
+  "place": "אלכסנדריה",
+  "note": "לפי הירושלמי, הוא שברח לאלכסנדריה",
+  "src": [
+   {
+    "he": "ירושלמי חגיגה ב, ב",
+    "cat": "ירושלמי",
+    "url": "https://www.sefaria.org.il/Jerusalem_Talmud_Chagigah.2.2.5"
+   }
+  ]
+ },
+ {
+  "pid": "elazar_ry",
+  "place": "אלכסנדריה",
+  "note": "\"פעם אחת נכנסתי לאלכסנדריא של מצרים\"",
+  "src": [
+   {
+    "he": "סנהדרין קיא.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Sanhedrin.111a.7"
+   }
+  ]
+ },
+ {
+  "pid": "rashbi",
+  "place": "צידון",
+  "note": "פגש בצידון את רבי חנניה בן חכינאי",
+  "src": [
+   {
+    "he": "נדה נב:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Niddah.52b.6"
+   }
+  ]
+ },
+ {
+  "pid": "chananya_chachinai",
+  "place": "צידון",
+  "note": "פגש בצידון את רבי שמעון",
+  "src": [
+   {
+    "he": "נדה נב:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Niddah.52b.6"
+   }
+  ]
+ },
+ {
+  "pid": "rashbi",
+  "place": "צידון",
+  "note": "\"אני ראיתי נחש ששתה ציר בצידן\"",
+  "src": [
+   {
+    "he": "חולין מט:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Chullin.49b.11"
+   }
+  ]
+ },
+ {
+  "pid": "reish_lakish",
+  "place": "צידון",
+  "note": "\"הורה ריש לקיש בצידן\"",
+  "src": [
+   {
+    "he": "שבת מה:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Shabbat.45b.10"
+   }
+  ]
+ },
+ {
+  "pid": "yochanan",
+  "place": "צידון",
+  "note": "נשאל בצידון",
+  "src": [
+   {
+    "he": "ברכות לג.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Berakhot.33a.31"
+   }
+  ]
+ },
+ {
+  "pid": "yehuda_beteira",
+  "place": "נציבין",
+  "note": "ישיבתו בנציבין",
+  "src": [
+   {
+    "he": "סנהדרין לב:",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Sanhedrin.32b.10"
+   }
+  ]
+ },
+ {
+  "pid": "yose_chalafta",
+  "place": "נציבין",
+  "note": "\"פעם אחת הלכתי לנציבין\"",
+  "src": [
+   {
+    "he": "יבמות קב.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Yevamot.102a.8"
+   }
+  ]
+ },
+ {
+  "pid": "simlai",
+  "place": "נציבין",
+  "note": "\"דריש רבי שמלאי בנציבין\"",
+  "src": [
+   {
+    "he": "עבודה זרה לו.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Avodah_Zarah.36a.2"
+   }
+  ]
+ },
+ {
+  "pid": "akiva",
+  "place": "גינזק",
+  "note": "\"רבי עקיבא איקלע לגינזק\"",
+  "src": [
+   {
+    "he": "עבודה זרה לד.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Avodah_Zarah.34a.4"
+   }
+  ]
+ },
+ {
+  "pid": "akiva",
+  "place": "נהרדעא",
+  "note": "\"כשירדתי לנהרדעא לעבר השנה\"",
+  "src": [
+   {
+    "he": "יבמות קטו.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Yevamot.115a.8"
+   }
+  ]
+ },
+ {
+  "pid": "chiya_abba",
+  "place": "לודקיא",
+  "note": "התארח בלודקיא אצל בעל הבית שכיבד את השבת",
+  "src": [
+   {
+    "he": "שבת קיט.",
+    "cat": "בבלי",
+    "url": "https://www.sefaria.org.il/Shabbat.119a.7"
+   }
+  ]
+ },
+ {
+  "pid": "matya_charash",
+  "place": "לודקיא",
+  "note": "ביקר את רבי ישמעאל בלודקיא",
+  "src": [
+   {
+    "he": "אבות דרבי נתן כט, ה",
+    "cat": "אבות דרבי נתן",
+    "url": "https://www.sefaria.org.il/Avot_DeRabbi_Natan.29.5"
+   }
+  ]
+ },
+ {
+  "pid": "akiva",
+  "place": "קפוטקיא",
+  "note": "ראה בקפוטקיא את התלמיד שניצל מן הים",
+  "src": [
+   {
+    "he": "קהלת רבה יא, א, א",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Kohelet_Rabbah.11.1.1"
+   }
+  ]
+ },
+ {
+  "pid": "natan",
+  "place": "קפוטקיא",
+  "note": "\"מעשה שבאתי למדינת קפוטקיא\"",
+  "src": [
+   {
+    "he": "שיר השירים רבה ז, ב, ג",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Shir_HaShirim_Rabbah.7.2.3"
+   }
+  ]
+ },
+ {
+  "pid": "eliezer",
+  "place": "אנטוכיא",
+  "note": "יצאו לאסוף צדקה לתלמידי חכמים",
+  "src": [
+   {
+    "he": "ויקרא רבה ה, ד",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Vayikra_Rabbah.5.4"
+   }
+  ]
+ },
+ {
+  "pid": "yehoshua",
+  "place": "אנטוכיא",
+  "note": "יצאו לאסוף צדקה לתלמידי חכמים",
+  "src": [
+   {
+    "he": "ויקרא רבה ה, ד",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Vayikra_Rabbah.5.4"
+   }
+  ]
+ },
+ {
+  "pid": "akiva",
+  "place": "אנטוכיא",
+  "note": "יצאו לאסוף צדקה לתלמידי חכמים",
+  "src": [
+   {
+    "he": "ויקרא רבה ה, ד",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Vayikra_Rabbah.5.4"
+   }
+  ]
+ },
+ {
+  "pid": "afes",
+  "place": "אנטוכיא",
+  "note": "\"דרש רבי אפס באנטוכיא\"",
+  "src": [
+   {
+    "he": "בראשית רבה י, ד",
+    "cat": "מדרש רבה",
+    "url": "https://www.sefaria.org.il/Bereshit_Rabbah.10.4"
+   }
+  ]
+ }
+]

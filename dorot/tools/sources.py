@@ -301,6 +301,25 @@ def main():
     print(f"quotes: {len(qout)}, without source: {len(qmiss)}")
     for m in qmiss:
         print("QUOTE NOT FOUND:", m)
+    # journeys: pid|place|Kind Title | phrase | count|note
+    vout, vmiss = [], []
+    for line in open(ROOT / "data" / "visits.txt", encoding="utf8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [x.strip() for x in line.split("|")]
+        pid, place, kt, phrase, count, note = parts[0], parts[1], parts[2], parts[3], int(parts[4] or 1), parts[5]
+        kind, title = kt.split(" ", 1)
+        r = locate(kind, title, phrase, count)
+        if r:
+            r.pop("text", None)
+            vout.append({"pid": pid, "place": place, "note": note, "src": [r]})
+        else:
+            vmiss.append(line)
+    json.dump(vout, open(ROOT / "data" / "visit-sources.json", "w", encoding="utf8"), ensure_ascii=False, indent=1)
+    print(f"journeys: {len(vout)}, without source: {len(vmiss)}")
+    for m in vmiss:
+        print("JOURNEY NOT FOUND:", m)
     stories = parse_stories(ROOT / "data" / "stories.txt")
     out, missing = {}, []
     for st in stories:

@@ -101,6 +101,10 @@
         <button type="button" class="map-all" id="map-all" aria-pressed="true">כל הדורות</button>
         <button type="button" class="map-step" id="map-next" aria-label="הדור הבא">←</button>
       </div>
+      <button type="button" class="world-open" id="world-open" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5M10 2.5C7.8 4.6 6.8 7.1 6.8 10s1 5.4 3.2 7.5"/></svg>
+        <span>מפה כוללת – מרומי ועד מדי</span>
+      </button>
     </div>
     <div class="map-frames">
       <figure class="map-frame ey" id="frame-ey"><figcaption>ארץ ישראל</figcaption></figure>
@@ -179,6 +183,32 @@
   </div>
   <div class="sp-inner" id="sp-inner"></div>
 </article>
+
+<div id="world" class="world" hidden role="dialog" aria-modal="true" aria-labelledby="world-title">
+  <div class="world-bar">
+    <div class="world-head">
+      <p class="map-kicker">כל המקומות שבהם ישבו וביקרו החכמים</p>
+      <h2 id="world-title">מפה כוללת</h2>
+    </div>
+    <div class="world-tools">
+      <button type="button" class="w-btn" id="w-in" aria-label="הגדלה">+</button>
+      <button type="button" class="w-btn" id="w-out" aria-label="הקטנה">−</button>
+      <button type="button" class="w-btn w-fit" id="w-fit" aria-label="כל המפה">כל המפה</button>
+      <button type="button" class="w-btn w-close" id="w-close" aria-label="סגירה">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="world-stage" id="world-stage">
+    <svg id="world-svg" role="group" aria-label="מפה של אגן הים התיכון ומסופוטמיה עם מקומות החכמים"></svg>
+    <div class="world-legend" aria-hidden="true">
+      <span><i class="lg-home"></i>מקום מושב</span>
+      <span><i class="lg-visit"></i>ביקור או מסע (עם מקור)</span>
+      <span class="lg-hint">גוררים כדי לזוז, צובטים או גוללים כדי להגדיל</span>
+    </div>
+    <aside class="world-card" id="world-card" hidden aria-live="polite"></aside>
+  </div>
+</div>
 
 <article id="story-view" class="story-view" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title">
   <div class="sv-bar">
