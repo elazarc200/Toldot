@@ -482,7 +482,19 @@
   // ── pan & zoom ──
   const view = { x: 0, y: 0, k: 1 };
   const K_MIN = 0.12, K_MAX = 2.4;
+  let good = { x: 0, y: 0, k: 1 };
   const apply = () => {
+    // never leave the chart in a broken state: a bad number goes back to the last good view,
+    // and some of the tree always stays on the screen
+    if (![view.x, view.y, view.k].every(Number.isFinite) || view.k <= 0) Object.assign(view, good);
+    const r = svgSize();
+    if (r.width && r.height && bounds) {
+      const m = Math.min(90, r.width / 4, r.height / 4);
+      const lim = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      view.x = lim(view.x, m - (bounds.x + bounds.w) * view.k, r.width - m - bounds.x * view.k);
+      view.y = lim(view.y, m - (bounds.y + bounds.h) * view.k, r.height - m - bounds.y * view.k);
+    }
+    good = { ...view };
     vp.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.k})`);
     syncEras();
     scheduleRail();
@@ -495,44 +507,76 @@
     view.k = k;
     apply();
   };
-  const animateTo = (target, ms = 380) => {
+  // one animation at a time. The target may be a function: it is read again on every frame,
+  // so the move ends in the right place even while the sheet or the keyboard is still moving
+  let anim = 0, animTarget = null, follow = null;
+  const stopAnim = () => {
+    cancelAnimationFrame(anim);
+    anim = 0;
+    animTarget = null;
+  };
+  const animateTo = (target, ms = 380, keep = null) => {
+    stopAnim();
+    stopGlide();
+    follow = keep;
+    const get = typeof target === "function" ? target : () => target;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      Object.assign(view, target);
+      Object.assign(view, get());
       apply();
       return;
     }
     const from = { ...view };
     const t0 = performance.now();
     const step = (t) => {
-      const u = Math.min(1, (t - t0) / ms);
+      const u = Math.max(0, Math.min(1, (t - t0) / ms));
       const e = 1 - Math.pow(1 - u, 3);
-      view.x = from.x + (target.x - from.x) * e;
-      view.y = from.y + (target.y - from.y) * e;
-      view.k = from.k + (target.k - from.k) * e;
+      const to = (animTarget = get());
+      view.x = from.x + (to.x - from.x) * e;
+      view.y = from.y + (to.y - from.y) * e;
+      view.k = from.k + (to.k - from.k) * e;
       apply();
-      if (u < 1) requestAnimationFrame(step);
+      if (u < 1) anim = requestAnimationFrame(step);
+      else stopAnim();
     };
-    requestAnimationFrame(step);
+    animTarget = get();
+    anim = requestAnimationFrame(step);
   };
   const isPhone = () => matchMedia("(max-width: 720px)").matches;
   const panelOpen = () => !$("#panel").hidden;
   // the period column covers the right edge of the chart
   // the reading line: the current generation is the row under it (higher when the phone sheet is open)
   const readLine = () => (isPhone() && panelOpen() ? 0.22 : 0.4);
-  const colW = () => $("#eras-col").offsetWidth || 0;
-  const visibleCentre = () => {
+  const colW = () => (eraMode === "off" ? 0 : $("#eras-col").offsetWidth || 0);
+  // the part of the chart that nothing covers: not the period column, not the card
+  const freeArea = () => {
     const r = svgSize();
-    const cw = colW();
-    let cx = (r.width - cw) / 2, cy = r.height / 2;
+    let x1 = 0, x2 = r.width - colW(), y2 = r.height;
     if (panelOpen()) {
-      if (isPhone()) cy = (r.height - $("#panel").getBoundingClientRect().height) / 2;
-      else cx = (r.width - cw + $("#panel").getBoundingClientRect().width) / 2; // panel covers the left side
+      const q = $("#panel").getBoundingClientRect();
+      if (isPhone()) y2 = Math.min(y2, q.top - r.top);
+      else x1 = Math.max(0, q.right - r.left); // the panel covers the left side
     }
-    return { cx, cy };
+    return { x1, x2, y1: 0, y2: Math.max(0, y2), cx: (x1 + x2) / 2, cy: Math.max(0, y2) / 2 };
   };
   const centreOn = (p, k = Math.max(view.k, isPhone() ? 0.8 : 0.95)) => {
-    const { cx, cy } = visibleCentre();
-    animateTo({ k, x: cx - p.x * k, y: cy - p.y * k });
+    animateTo(() => {
+      const { cx, cy } = freeArea();
+      return { k, x: cx - p.x * k, y: cy - p.y * k };
+    }, 380, { p, k });
+  };
+  // the sheet, the keyboard or the window changed size: the sage in focus stays in the free part
+  const refocus = () => {
+    if (!follow || anim || gest || currentView !== "chart" || !selected) return;
+    const { p, k } = follow;
+    const a = freeArea();
+    if (a.y2 < p.h * k + 12) return; // the card covers nearly everything
+    if (Math.abs(a.cx - p.x * k - view.x) + Math.abs(a.cy - p.y * k - view.y) > 2) centreOn(p, k);
+  };
+  // after a tap on a sage: move the chart only if the card that opened hides him
+  const ensureFree = (p) => {
+    const a = freeArea(), k = view.k;
+    const x = p.x * k + view.x, y = p.y * k + view.y, w = (p.w / 2) * k, h = (p.h / 2) * k;
+    if (x - w < a.x1 + 4 || x + w > a.x2 - 4 || y - h < a.y1 + 4 || y + h > a.y2 - 4) centreOn(p, k);
   };
   const fitAll = () => {
     const r = svgSize();
@@ -554,8 +598,6 @@
     animateTo({ k, x, y: r.height * readLine() - rowMid(row) * k });
   };
 
-  let drag = null;
-  const pointers = new Map();
   let moved = false;
   // momentum: a flick keeps the chart gliding, like a scrolled list
   let samples = [], glide = 0;
@@ -585,58 +627,119 @@
     };
     glide = requestAnimationFrame(step);
   };
-  svg.addEventListener("pointerdown", (e) => {
-    stopGlide();
-    samples = [];
-    if (e.button !== 0 && e.pointerType === "mouse") return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    svg.setPointerCapture(e.pointerId);
-    moved = false;
-    if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
-    else if (pointers.size === 2) {
-      const [p1, p2] = [...pointers.values()];
-      drag = { pinch: Math.hypot(p1.x - p2.x, p1.y - p2.y), k: view.k };
-    }
-  });
-  svg.addEventListener("pointermove", (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (!drag) return;
-    const r = svgSize();
-    if (pointers.size >= 2 && drag.pinch) {
-      const [p1, p2] = [...pointers.values()];
-      const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-      zoomAt((drag.k * dist) / drag.pinch, (p1.x + p2.x) / 2 - r.left, (p1.y + p2.y) / 2 - r.top);
-      moved = true;
-    } else if (pointers.size === 1 && !drag.pinch) {
-      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      if (!moved && Math.hypot(dx, dy) < 5) return;
-      moved = true;
-      svg.classList.add("dragging");
-      view.x = drag.vx + dx;
-      view.y = drag.vy + dy;
-      samples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-      if (samples.length > 8) samples.shift();
-      apply();
-    }
-  });
-  const endPointer = (e) => {
-    const wasSingleDrag = pointers.size === 1 && drag && !drag.pinch && moved;
-    pointers.delete(e.pointerId);
-    svg.classList.remove("dragging");
-    if (wasSingleDrag && e.type === "pointerup") startGlide();
-    if (pointers.size === 1) {
-      const [p] = [...pointers.values()];
-      drag = { x: p.x, y: p.y, vx: view.x, vy: view.y };
-    } else if (!pointers.size) drag = null;
+  // Gestures. On touch screens the browser's own list of touches is read on every event, so a finger that
+  // was lifted without notice can never stay "stuck"; a mouse or pen uses pointer events.
+  // The chart point under the fingers at the start stays under them all along, for one finger or two.
+  const chartEl = $("#chart-view");
+  const inZone = (t) => !!t && !!t.closest && !t.closest(".zoom, .legend, .eras-tab");
+  let gest = null, pinched = false, frame = 0;
+  const applySoon = () => {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; apply(); });
   };
-  svg.addEventListener("pointerup", endPointer);
-  svg.addEventListener("pointercancel", endPointer);
+  const measureG = (pts) => {
+    const r = svgSize();
+    const [a, b] = pts;
+    const n = Math.min(2, pts.length);
+    return {
+      key: pts.slice(0, 2).map((p) => p.id).join(),
+      n,
+      x: (n === 2 ? (a.x + b.x) / 2 : a.x) - r.left,
+      y: (n === 2 ? (a.y + b.y) / 2 : a.y) - r.top,
+      d: n === 2 ? Math.max(40, Math.hypot(a.x - b.x, a.y - b.y)) : 0,
+    };
+  };
+  const baseG = (pts) => {
+    if (!pts.length) return void (gest = null);
+    const m = measureG(pts);
+    gest = { ...m, k: view.k, wx: (m.x - view.x) / view.k, wy: (m.y - view.y) / view.k };
+    samples = [];
+    if (m.n === 2) pinched = moved = true;
+  };
+  const startG = (pts, first) => {
+    stopGlide();
+    stopAnim();
+    follow = null;
+    if (first) moved = pinched = false;
+    baseG(pts);
+  };
+  const moveG = (pts) => {
+    if (!pts.length) return;
+    const m = measureG(pts);
+    if (!gest || gest.key !== m.key) return baseG(pts); // a finger was added or lifted: go on from here, no jump
+    if (m.n === 1 && !moved) {
+      if (Math.hypot(m.x - gest.x, m.y - gest.y) < 6) return;
+      moved = true;
+      hideHint();
+      return baseG(pts);
+    }
+    if (m.n === 2) view.k = Math.max(K_MIN, Math.min(K_MAX, (gest.k * m.d) / gest.d));
+    view.x = m.x - gest.wx * view.k;
+    view.y = m.y - gest.wy * view.k;
+    if (m.n === 1) {
+      samples.push({ x: m.x, y: m.y, t: performance.now() });
+      if (samples.length > 8) samples.shift();
+    }
+    applySoon();
+  };
+  const endG = (pts, flick) => {
+    if (pts.length) return baseG(pts);
+    const glideOn = flick && gest && gest.n === 1 && moved && !pinched;
+    gest = null;
+    if (glideOn) startGlide();
+  };
+  const touchPts = (e) => [...e.touches].filter((t) => chartEl.contains(t.target) && inZone(t.target)).map((t) => ({ id: t.identifier, x: t.clientX, y: t.clientY }));
+  chartEl.addEventListener("touchstart", (e) => {
+    if (!inZone(e.target)) return;
+    const pts = touchPts(e);
+    startG(pts, pts.length === 1);
+  }, { passive: true });
+  chartEl.addEventListener("touchmove", (e) => {
+    if (!inZone(e.target)) return;
+    if (e.cancelable) e.preventDefault();
+    moveG(touchPts(e));
+  }, { passive: false });
+  chartEl.addEventListener("touchend", (e) => { if (inZone(e.target)) endG(touchPts(e), true); });
+  chartEl.addEventListener("touchcancel", (e) => { if (inZone(e.target)) endG(touchPts(e), false); });
+  let mouseId = null;
+  const mousePt = (e) => [{ id: "m", x: e.clientX, y: e.clientY }];
+  chartEl.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0 || !inZone(e.target)) return;
+    mouseId = e.pointerId;
+    startG(mousePt(e), true);
+  });
+  chartEl.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== mouseId) return;
+    if (!e.buttons) return endMouse(e); // the button was released outside the window
+    moveG(mousePt(e));
+    if (moved && !chartEl.hasPointerCapture(e.pointerId)) {
+      chartEl.setPointerCapture(e.pointerId);
+      svg.classList.add("dragging");
+    }
+  });
+  const endMouse = (e) => {
+    if (e.pointerId !== mouseId) return;
+    mouseId = null;
+    svg.classList.remove("dragging");
+    endG([], e.type === "pointerup");
+  };
+  chartEl.addEventListener("pointerup", endMouse);
+  chartEl.addEventListener("pointercancel", endMouse);
+  // the click that ends a drag or a pinch is not a click
+  chartEl.addEventListener("click", (e) => {
+    if (moved && e.detail && inZone(e.target)) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }, true);
+  // Safari's own page zoom
+  for (const t of ["gesturestart", "gesturechange"]) chartEl.addEventListener(t, (e) => e.preventDefault());
   svg.addEventListener(
     "wheel",
     (e) => {
       e.preventDefault();
       stopGlide();
+      stopAnim();
+      follow = null;
       const r = svgSize();
       if (e.ctrlKey || e.metaKey) {
         zoomAt(view.k * Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top);
@@ -650,13 +753,17 @@
     },
     { passive: false },
   );
+  const zoomTo = (k, cx, cy) => {
+    const v = animTarget || view; // quick repeated presses add up
+    k = Math.max(K_MIN, Math.min(K_MAX, k));
+    animateTo({ k, x: cx - ((cx - v.x) * k) / v.k, y: cy - ((cy - v.y) * k) / v.k }, 200);
+  };
   svg.addEventListener("dblclick", (e) => {
     if (e.target.closest(".node")) return;
     const r = svgSize();
-    zoomAt(view.k * 1.6, e.clientX - r.left, e.clientY - r.top);
+    zoomTo(view.k * 1.6, e.clientX - r.left, e.clientY - r.top);
   });
   svg.addEventListener("click", (e) => {
-    if (moved) return;
     const n = e.target.closest(".node");
     if (n) select(n.dataset.id, { centre: n.classList.contains("ghost") });
     else if (selected) select(null);
@@ -680,21 +787,17 @@
 
   $$("[data-zoom]").forEach((b) =>
     b.addEventListener("click", () => {
-      const r = svgSize();
       const z = b.dataset.zoom;
       if (z === "fit") return fitAll();
-      const k = view.k * (z === "in" ? 1.35 : 1 / 1.35);
-      const target = { k: Math.max(K_MIN, Math.min(K_MAX, k)) };
-      target.x = r.width / 2 - ((r.width / 2 - view.x) * target.k) / view.k;
-      target.y = r.height / 2 - ((r.height / 2 - view.y) * target.k) / view.k;
-      animateTo(target, 200);
+      const { cx, cy } = freeArea();
+      zoomTo((animTarget || view).k * (z === "in" ? 1.35 : 1 / 1.35), cx, cy);
     }),
   );
 
   // hover preview (mouse only)
   let hoverId = null;
   gNodes.addEventListener("pointerover", (e) => {
-    if (e.pointerType !== "mouse" || drag) return;
+    if (e.pointerType !== "mouse" || gest) return;
     const n = e.target.closest(".node");
     if (!n || n.dataset.id === hoverId) return;
     hoverId = n.dataset.id;
@@ -873,7 +976,10 @@
       if (push) history.replaceState(null, "", location.pathname + location.search);
       return;
     }
-    if (!!p.ctx !== (SET === "royal")) useSet(p.ctx ? "royal" : "main");
+    if (!!p.ctx !== (SET === "royal")) {
+      useSet(p.ctx ? "royal" : "main"); // clears the selection
+      selected = p;
+    }
     if (currentView === "list" && p.ctx) setView("chart");
     p.el.classList.add("sel");
     highlight(p);
@@ -881,12 +987,18 @@
     const card = $(`.card[data-id="${p.id}"]`);
     if (card) card.setAttribute("aria-current", "true");
     if (push) history.replaceState(null, "", "#" + p.id.replace(/_/g, "-"));
-    if (centre && currentView === "chart") requestAnimationFrame(() => centreOn(p));
+    if (currentView === "chart") requestAnimationFrame(() => {
+      if (selected !== p) return;
+      if (centre) centreOn(p);
+      else if (!follow) ensureFree(p);
+    });
   }
 
   // ── panel ──
   const panel = $("#panel");
   function closePanel() {
+    follow = null;
+    sheetFrac = 0;
     panel.hidden = true;
     panel.classList.remove("expanded");
     panel.style.height = "";
@@ -896,12 +1008,24 @@
   const SNAP = [0.34, 0.55, 0.92];
   // the sheet stops under the header, so the search never covers it
   const sheetMax = () => innerHeight - $(".bar").getBoundingClientRect().bottom - 6;
+  let sheetFrac = 0;
   function sheetTo(frac) {
+    sheetFrac = frac;
     panel.style.height = Math.round(Math.min(frac * innerHeight, sheetMax())) + "px";
     const ex = frac > 0.7;
     panel.classList.toggle("expanded", ex);
     $("#sheet-toggle").setAttribute("aria-expanded", String(ex));
     $("#sheet-toggle").setAttribute("aria-label", ex ? "הקטנת הכרטיס" : "הגדלת הכרטיס");
+  }
+  // the phone's keyboard opening or closing changes the height of the page
+  addEventListener("resize", () => {
+    if (!isPhone()) panel.style.height = "";
+    else if (sheetFrac && !panel.hidden && !sheetDrag.on) sheetTo(sheetFrac);
+  });
+  {
+    const ro = new ResizeObserver(() => refocus());
+    ro.observe(svg);
+    ro.observe(panel);
   }
   $("#sheet-toggle").addEventListener("click", () => {
     if (sheetDrag.moved) return;
@@ -1372,7 +1496,18 @@
   // swipe between stories on touch screens
   {
     let x0 = null, y0 = 0;
-    sv.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    // a finger on a row that scrolls sideways is scrolling it, not turning the page
+    const onRow = (t) => {
+      for (let n = t; n && n !== sv; n = n.parentElement)
+        if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return true;
+      return !!(t.closest && t.closest(".sv-more"));
+    };
+    sv.addEventListener("touchstart", (e) => {
+      if (e.touches.length > 1 || onRow(e.target)) { x0 = null; return; }
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+    }, { passive: true });
+    sv.addEventListener("touchcancel", () => { x0 = null; });
     sv.addEventListener("touchend", (e) => {
       if (x0 == null) return;
       const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
@@ -1799,7 +1934,8 @@
   function focusSearched(p) {
     if (isPhone() && !panel.hidden) sheetTo(SNAP[0]);
     requestAnimationFrame(() => {
-      centreOn(p, Math.max(view.k, isPhone() ? 1.15 : 1.25));
+      const a = freeArea();
+      centreOn(p, Math.min(isPhone() ? 1.15 : 1.25, (a.x2 - a.x1 - 24) / p.w));
       const n = p.el;
       if (!n) return;
       n.classList.remove("pulse");
@@ -1828,10 +1964,12 @@
       renderResults();
     }
   });
-  qList.addEventListener("pointerdown", (e) => {
+  // choose on the click, not on the touch: otherwise the list closes under the finger,
+  // and the click lands on the generation strip beneath it and sends the tree away
+  for (const t of ["pointerdown", "mousedown"]) qList.addEventListener(t, (e) => e.preventDefault()); // keep the keyboard until then
+  qList.addEventListener("click", (e) => {
     const li = e.target.closest("li[data-id]");
     if (!li) return;
-    e.preventDefault();
     choose(byId.get(li.dataset.id));
   });
   qInput.addEventListener("blur", () => setTimeout(() => {
@@ -3151,7 +3289,7 @@
       if (pts.length === 1) { last = pts[0]; pinch = null; }
       else if (pts.length >= 2) {
         const [a, b] = pts;
-        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, k: W.k };
+        pinch = { d: Math.max(40, Math.hypot(a[0] - b[0], a[1] - b[1])), k: W.k, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 };
         last = null;
       }
     };
@@ -3164,7 +3302,10 @@
         drawWorld();
       } else if (pts.length >= 2 && pinch) {
         const [a, b] = pts, r = r0();
-        wZoomAt(pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top);
+        const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2;
+        W.tx += x - pinch.x; W.ty += y - pinch.y; // the map follows the two fingers as they move
+        pinch.x = x; pinch.y = y;
+        wZoomAt(pinch.k * Math.max(40, Math.hypot(a[0] - b[0], a[1] - b[1])) / pinch.d, x - r.left, y - r.top);
         moved = 99;
       }
     };
@@ -3173,6 +3314,7 @@
     stage.addEventListener("touchstart", (e) => { if (onCard(e)) return; startPan(tps(e)); }, { passive: true });
     stage.addEventListener("touchmove", (e) => { if (onCard(e)) return; e.preventDefault(); movePan(tps(e)); }, { passive: false });
     stage.addEventListener("touchend", (e) => { const p = tps(e); if (p.length) startPan(p), (moved = 99); else last = pinch = null; });
+    stage.addEventListener("touchcancel", () => { last = pinch = null; });
     let mouseDown = false;
     stage.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "touch" || onCard(e)) return;

@@ -1469,3 +1469,8 @@ svg.rolef.focus .node.hl, svg.rolef .node.sel { opacity: 1; }
 .gloss{font-size:.78em;color:#8a847a;font-weight:400;font-style:normal;margin-inline:.15em}
 .sv-lesson{margin-top:1.4em;padding-top:.9em;border-top:1px solid var(--line,#e6e1d6);font-size:.88em;font-weight:400;color:#7a756c;line-height:1.7}
 .sv-lesson b{font-weight:600;color:#8d877c;margin-inline-end:.35em;font-size:.86em;letter-spacing:.02em}
+
+/* the page itself never zooms: two fingers that touch the header, the strip or the card must not blow up
+   the whole screen and leave the tree stuck. The tree and the maps have their own zoom. */
+html, body { touch-action: pan-x pan-y; }
+.eras-col, .eras-col * { touch-action: none; }
