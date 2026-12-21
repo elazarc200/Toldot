@@ -8,6 +8,7 @@ downloaded into a local folder given as the first argument, laid out as:
   bavli/<Tractate>.json   (William Davidson Edition - Aramaic)
   yer/<Jerusalem Talmud Tractate>.json   (merged)
   mid/<Book>.json   (merged)
+  zohar/Zohar.json   (Vocalized Zohar, Israel 2013); a source names the section, e.g. "Zohar Idra Zuta"
 
   python3 tools/sources.py /path/to/sefaria-folder
 """
@@ -35,6 +36,19 @@ HE = {
     "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "משנה אבות", "Ruth Rabbah": "רות רבה",
     "Esther Rabbah": "אסתר רבה", "Midrash Tanchuma": "מדרש תנחומא", "Shemot Rabbah": "שמות רבה",
     "Devarim Rabbah": "דברים רבה", "Bamidbar Rabbah": "במדבר רבה",
+}
+
+
+ZOHAR_HE = {
+    "Introduction": "הקדמה", "Bereshit": "בראשית", "Noach": "נח", "Lech Lecha": "לך לך", "Vayera": "וירא",
+    "Chayei Sara": "חיי שרה", "Toldot": "תולדות", "Vayetzei": "ויצא", "Vayishlach": "וישלח", "Vayeshev": "וישב",
+    "Miketz": "מקץ", "Vayigash": "ויגש", "Vayechi": "ויחי", "Shemot": "שמות", "Vaera": "וארא", "Bo": "בא",
+    "Beshalach": "בשלח", "Yitro": "יתרו", "Mishpatim": "משפטים", "Terumah": "תרומה", "Tetzaveh": "תצוה",
+    "Ki Tisa": "כי תשא", "Vayakhel": "ויקהל", "Pekudei": "פקודי", "Vayikra": "ויקרא", "Tzav": "צו",
+    "Achrei Mot": "אחרי מות", "Kedoshim": "קדושים", "Emor": "אמור", "Behar": "בהר", "Bamidbar": "במדבר",
+    "Nasso": "נשא", "Idra Rabba": "האדרא רבא", "Beha'alotcha": "בהעלותך", "Sh'lach": "שלח לך", "Korach": "קרח",
+    "Chukat": "חקת", "Balak": "בלק", "Pinchas": "פנחס", "Vaetchanan": "ואתחנן", "Ha'Azinu": "האזינו",
+    "Idra Zuta": "האדרא זוטא",
 }
 
 
@@ -70,6 +84,12 @@ _cache = {}
 def segments(kind, title):
     key = (kind, title)
     if key not in _cache:
+        if kind == "Zohar":
+            if "zohar" not in _cache:
+                _cache["zohar"] = json.load(open(SEF / "zohar" / "Zohar.json"))["text"]
+            data = _cache["zohar"][title]
+            _cache[key] = list(flatten(data))
+            return _cache[key]
         folder = {"Bavli": "bavli", "Yerushalmi": "yer", "Midrash": "mid"}[kind]
         fname = ("Jerusalem Talmud " + title) if kind == "Yerushalmi" else title
         data = json.load(open(SEF / folder / f"{fname}.json"))["text"]
@@ -158,6 +178,10 @@ def locate(kind, title, phrase, count):
                 ch = p1.split(".")
                 he = f"ירושלמי {HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch)
                 sef = f"Jerusalem Talmud {title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else "")
+            elif kind == "Zohar":
+                ch = p1.split(".")
+                he = f"זוהר, {ZOHAR_HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch + [str(s1)])
+                sef = f"Zohar, {title}.{p1}.{s1}" + (f"-{s2}" if p1 == p2 and s2 != s1 else "")
             else:
                 ch = p1.split(".")
                 he = f"{HE.get(title, title)} " + ", ".join(gem(int(x)) for x in ch + [str(s1)])

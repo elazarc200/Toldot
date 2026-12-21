@@ -456,14 +456,49 @@ dialog::backdrop { background: rgba(31, 28, 23, .35); }
 .chart .zoom { inset-inline-start: auto; inset-inline-end: 16px; }
 body.panel-on .chart .zoom { inset-inline-end: calc(var(--panel-w) + 16px); }
 
-.era-dlg { max-width: 560px; }
-.era-dlg form { padding: 22px 26px 24px; font-size: 15.5px; line-height: 1.65; }
-.era-dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.era-dlg h2 { margin: 0; font-size: 22px; }
+.era-dlg { max-width: 640px; width: calc(100vw - 24px); padding: 0; max-height: calc(100dvh - 32px); }
+.era-dlg form { padding: 0 26px 24px; font-size: 15.5px; line-height: 1.65; max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; }
+.era-dlg-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; margin: 0 -26px 14px; padding: 14px 18px 12px; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.era-nav { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.eh-now { text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.era-count { display: block; font-size: 11.5px; letter-spacing: .06em; color: var(--ink-3); }
+.era-dlg h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+.era-years { display: block; font-size: 13.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.era-arrow { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; text-align: start; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.era-arrow.next { justify-self: end; text-align: end; }
+.era-arrow:hover { background: var(--ground); border-color: var(--line-2); }
+.era-arrow:active { transform: scale(.97); }
+.era-arrow:focus-visible, .era-go:focus-visible { outline: 2px solid var(--tannaim); outline-offset: 2px; }
+.era-arrow[hidden] { display: inline-flex; visibility: hidden; }
+.en-ico { font-size: 18px; line-height: 1; color: var(--ink-2); }
+.en-txt { display: flex; flex-direction: column; min-width: 0; }
+.en-label { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.en-years { font-size: 11.5px; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .era-dlg h3 { margin: 14px 0 6px; font-size: 14px; color: var(--ink-3); }
 .era-dlg p { margin: 0 0 6px; }
 .era-dlg ul { margin: 0; padding-inline-start: 20px; }
-.era-dlg .close { border: 0; background: var(--ground); width: 36px; height: 36px; border-radius: 50%; font-size: 15px; }
+.era-dlg .era-dlg-head .close { position: static; inset: auto; flex: none; border: 0; background: var(--ground); width: 40px; height: 40px; border-radius: 50%; font-size: 15px; cursor: pointer; }
+.era-ch-title { font-size: 20px; font-weight: 700; line-height: 1.35; margin: 4px 0 12px !important; color: var(--ink); text-wrap: balance; }
+.era-sec { font-size: 13px !important; letter-spacing: .08em; color: var(--ink-2) !important; margin: 18px 0 6px !important; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.era-next { margin: 16px 0 4px !important; padding: 12px 14px; border-inline-start: 3px solid var(--zugot); background: var(--zugot-t); border-radius: 10px; border-start-start-radius: 0; border-end-start-radius: 0; font-style: italic; color: var(--ink-2); }
+.era-facts { margin-top: 18px; padding: 12px 14px; background: var(--ground); border-radius: 12px; font-size: 14.5px; }
+.era-facts h3 { margin-top: 10px !important; }
+.era-go { display: block; width: 100%; margin-top: 16px; min-height: 48px; border: 0; border-radius: 12px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; font-size: 15.5px; cursor: pointer; }
+.era-go:hover { background: var(--ink-2); }
+@media (max-width: 560px) {
+  .era-dlg form { padding: 0 16px 18px; }
+  .era-dlg-head { margin: 0 -16px 12px; padding: 10px 10px; gap: 6px; }
+  .era-nav { grid-template-columns: 1fr 1fr; grid-template-areas: "now now" "prev next"; row-gap: 8px; }
+  .eh-now { grid-area: now; }
+  #era-prev { grid-area: prev; }
+  #era-next { grid-area: next; }
+  .era-arrow { padding: 6px 8px; gap: 6px; width: 100%; }
+  .era-dlg-head { align-items: flex-start; }
+  .en-label { font-size: 12px; }
+  .en-years { font-size: 10.5px; }
+  .era-dlg h2 { font-size: 19px; }
+  .era-ch-title { font-size: 18px; }
+}
 
 @media (max-width: 720px) {
   .eras-col { width: 116px; }

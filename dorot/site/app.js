@@ -992,7 +992,7 @@
     const era = mk("section", "sp-era");
     era.append(mk("h2", null, "התקופה"), mk("p", "sp-era-title", `${row.label} · ${row.years}`));
     if (e) {
-      if (e.story) era.appendChild(mk("p", "sp-era-story", e.story));
+      if (e.chapter) renderChapter(e.chapter, era, false);
       const dl = mk("dl", "sp-era-dl");
       for (const [k, v] of [["גדולי הדור", e.leaders], ["השלטון", e.rulers]]) {
         if (!v) continue;
@@ -1446,37 +1446,57 @@
   }
   // the full story of a generation, with the rulers and high priests of the royal tree
   const eraDlg = $("#era-dlg");
+  // a generation's chapter: sections (ארץ ישראל / בבל), paragraphs and the bridge to the next chapter
+  function hx(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function renderChapter(ch, into, big = true) {
+    if (ch.title) into.appendChild(hx("p", "era-ch-title", ch.title));
+    for (const part of ch.parts) {
+      if (part.h) into.appendChild(hx("h3", "era-sec", part.h));
+      else if (part.p) into.appendChild(hx("p", "era-story", part.p));
+      else if (part.next && big) into.appendChild(hx("p", "era-next", part.next));
+    }
+  }
   function openEra(row) {
     const r = D.rows[row];
     const e = eraByRow.get(row);
-    $("#era-title").textContent = `${r.label} · ${r.years}`;
+    $("#era-title").textContent = r.label;
+    $("#era-years").textContent = r.years;
+    $("#era-count").textContent = `פרק ${row + 1} מתוך ${maxRow + 1}`;
+    for (const [sel, to] of [["#era-prev", row - 1], ["#era-next", row + 1]]) {
+      const btn = $(sel);
+      const t = D.rows[to];
+      btn.hidden = !t;
+      if (!t) continue;
+      btn.dataset.row = to;
+      btn.querySelector(".en-label").textContent = t.label;
+      btn.querySelector(".en-years").textContent = t.years;
+      btn.setAttribute("aria-label", (to < row ? "לתקופה הקודמת: " : "לתקופה הבאה: ") + t.label + ", " + t.years);
+    }
     const body = $("#era-body");
     body.textContent = "";
     if (e) {
-      if (e.story) {
-        const s = document.createElement("p");
-        s.className = "era-story";
-        s.textContent = e.story;
-        body.appendChild(s);
+      if (e.chapter) renderChapter(e.chapter, body);
+      const facts = hx("div", "era-facts");
+      for (const [k, v] of [["גדולי הדור", e.leaders], ["השלטון", e.rulers]]) {
+        const p = hx("p");
+        p.append(hx("b", null, k + ": "), v);
+        facts.appendChild(p);
       }
-      const add = (k, v) => {
-        const p = document.createElement("p");
-        const b = document.createElement("b");
-        b.textContent = k + ": ";
-        p.append(b, v);
-        body.appendChild(p);
-      };
-      add("גדולי הדור", e.leaders);
-      add("השלטון", e.rulers);
-      const h = document.createElement("h3");
-      h.textContent = "מה קרה";
-      const ul = document.createElement("ul");
-      for (const ev of e.events) {
-        const li = document.createElement("li");
-        li.textContent = ev;
-        ul.appendChild(li);
-      }
-      body.append(h, ul);
+      const ul = hx("ul");
+      for (const ev of e.events) ul.appendChild(hx("li", null, ev));
+      facts.append(hx("h3", null, "אירועים מרכזיים"), ul);
+      body.appendChild(facts);
+    }
+    if (D.rows[row + 1]) {
+      const go = hx("button", "era-go", `להמשך הסיפור: ${D.rows[row + 1].label} ←`);
+      go.type = "button";
+      go.dataset.row = row + 1;
+      body.appendChild(go);
     }
     const royals = SETS.royal.people.filter((p) => p.row === row);
     if (royals.length) {
@@ -1490,9 +1510,25 @@
       }
       body.append(h, chips);
     }
-    eraDlg.showModal();
+    const go = body.querySelector(".era-go");
+    if (go) body.appendChild(go);
+    if (!eraDlg.open) eraDlg.showModal();
+    eraDlg.querySelector("form").scrollTop = 0;
+    eraRow = row;
   }
+  let eraRow = 0;
+  eraDlg.addEventListener("keydown", (e) => {
+    // in RTL the left arrow moves forward in time
+    if (e.key === "ArrowLeft" && D.rows[eraRow + 1]) { e.preventDefault(); openEra(eraRow + 1); }
+    if (e.key === "ArrowRight" && eraRow > 0) { e.preventDefault(); openEra(eraRow - 1); }
+  });
   eraDlg.addEventListener("click", (e) => {
+    const nav = e.target.closest("[data-row]");
+    if (nav) {
+      e.preventDefault();
+      openEra(+nav.dataset.row);
+      return;
+    }
     const b = e.target.closest("[data-go]");
     if (b) {
       eraDlg.close();

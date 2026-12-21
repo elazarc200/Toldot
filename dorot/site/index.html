@@ -139,7 +139,14 @@
 
 <dialog id="era-dlg" class="era-dlg" aria-labelledby="era-title">
   <form method="dialog">
-    <div class="era-dlg-head"><h2 id="era-title"></h2><button class="close" value="close" aria-label="סגירה">✕</button></div>
+    <div class="era-dlg-head">
+      <div class="era-nav">
+        <button type="button" class="era-arrow" id="era-prev" data-row=""><span class="en-ico" aria-hidden="true">→</span><span class="en-txt"><span class="en-label"></span><span class="en-years"></span></span></button>
+        <div class="eh-now"><span class="era-count" id="era-count"></span><h2 id="era-title"></h2><span class="era-years" id="era-years"></span></div>
+        <button type="button" class="era-arrow next" id="era-next" data-row=""><span class="en-txt"><span class="en-label"></span><span class="en-years"></span></span><span class="en-ico" aria-hidden="true">←</span></button>
+      </div>
+      <button class="close" value="close" aria-label="סגירה">✕</button>
+    </div>
     <div id="era-body"></div>
   </form>
 </dialog>

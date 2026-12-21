@@ -189,12 +189,23 @@ for (const l of links) {
 
 const stories = readStories();
 const bios = readBios();
-const eraStories = new Map(
-  readFileSync(join(here, "data", "era-stories.txt"), "utf8")
-    .split("\n")
-    .filter((l) => l.trim() && !l.startsWith("#"))
-    .map((l) => [+l.slice(0, l.indexOf("|")), l.slice(l.indexOf("|") + 1).trim()]),
-);
+// era-stories.txt: "## row | title", paragraphs, "### section" headings, "> " bridge to the next chapter
+const eraStories = new Map();
+{
+  let cur = null;
+  for (const raw of readFileSync(join(here, "data", "era-stories.txt"), "utf8").split("\n")) {
+    const l = raw.trim();
+    if (!l || l.startsWith("# ")) continue;
+    if (l.startsWith("## ")) {
+      const [row, title] = l.slice(3).split("|").map((x) => x.trim());
+      cur = { title: bidi(title), parts: [] };
+      eraStories.set(+row, cur);
+    } else if (!cur) continue;
+    else if (l.startsWith("### ")) cur.parts.push({ h: bidi(l.slice(4)) });
+    else if (l.startsWith("> ")) cur.parts.push({ next: bidi(l.slice(2)) });
+    else cur.parts.push({ p: bidi(l) });
+  }
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
@@ -294,7 +305,7 @@ const data = {
     .filter((l) => l.trim() && !l.startsWith("#"))
     .map((l) => {
       const [row, leaders, rulers, events] = l.split("|");
-      return { row: +row, leaders, rulers: bidi(rulers), events: events.split(";").map((e) => bidi(e.trim())), story: bidi(eraStories.get(+row) || "") };
+      return { row: +row, leaders, rulers: bidi(rulers), events: events.split(";").map((e) => bidi(e.trim())), chapter: eraStories.get(+row) || null };
     }),
   stories,
   bios,
