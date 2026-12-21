@@ -36,6 +36,9 @@ HE = {
     "Shir HaShirim Rabbah": "שיר השירים רבה", "Pirkei Avot": "אבות", "Ruth Rabbah": "רות רבה",
     "Esther Rabbah": "אסתר רבה", "Midrash Tanchuma": "מדרש תנחומא", "Shemot Rabbah": "שמות רבה",
     "Devarim Rabbah": "דברים רבה", "Bamidbar Rabbah": "במדבר רבה",
+    # Mishnah (kept with the midrash files; the badge says משנה)
+    "Mishnah Eduyot": "עדויות", "Mishnah Bikkurim": "ביכורים", "Mishnah Berakhot": "ברכות",
+    "Mishnah Rosh Hashanah": "ראש השנה", "Mishnah Avodah Zarah": "עבודה זרה", "Mishnah Sukkah": "סוכה",
 }
 
 
@@ -79,6 +82,8 @@ def category(kind, title):
         return CAT[kind]
     if title in MID_CAT:
         return MID_CAT[title]
+    if title.startswith("Mishnah "):
+        return "משנה"
     if title.endswith("Rabbah"):
         return "מדרש רבה"
     return HE.get(title, "מדרש")
