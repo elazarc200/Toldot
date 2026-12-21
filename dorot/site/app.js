@@ -1449,7 +1449,7 @@
     if (bio) {
       const sb = mk("section", "sp-bio");
       sb.setAttribute("aria-labelledby", "sp-bio-h");
-      const h = mk("h2", null, ["bruria", "yalta", "rachel"].includes(p.id) ? "סיפור חייה" : "סיפור חייו");
+      const h = mk("h2", null, ["bruria", "yalta", "rachel", "bat_chisda", "choma", "shlomtzion", "alexandra"].includes(p.id) ? "סיפור חייה" : "סיפור חייו");
       h.id = "sp-bio-h";
       sb.appendChild(h);
       for (const para of bio) sb.appendChild(mk("p", null, para));
