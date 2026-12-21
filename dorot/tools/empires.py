@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Who ruled where, generation by generation, for the big map.
 
-Usage: python3 -I tools/empires.py <dir with historical-basemaps geojson>
+Usage: python3 -I tools/empires.py <dir with historical-basemaps geojson> <dir with Natural Earth geojson>
 Reads world_<year>.geojson from aourednik/historical-basemaps (GPL-3.0 data, simplified here),
 keeps the part inside the "all" map frame, groups states into the powers that matter for the
 story (Rome, the Ptolemies, the Seleucids, Parthia, the Sasanians, Judea...), and writes
@@ -11,14 +11,41 @@ by hand below from the standard historical atlases.
 import json, math, sys
 from pathlib import Path
 from shapely.geometry import shape, box, Polygon
-from shapely.ops import unary_union
+from shapely.ops import unary_union, linemerge
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1])
-LO0, LO1, LA0, LA1, WIDTH = -10.5, 68.0, 22.0, 56.5, 3000  # the "all" frame of tools/mapgeo.py
+NE = Path(sys.argv[2])
+LO0, LO1, LA0, LA1, WIDTH = -10.5, 78.0, 22.0, 56.5, 3300  # the "all" frame of tools/mapgeo.py
 KX = math.cos(math.radians((LA0 + LA1) / 2))
 S = WIDTH / ((LO1 - LO0) * KX)
 FRAME = box(LO0, LA0, LO1, LA1)
+
+# The source's borders are drawn freehand and spill into the sea; every power is cut to the land of the base
+# map (the page clips them to its land path); here the land is used to place each label on land.
+_TOL = (LO1 - LO0) / WIDTH * 0.8
+LAND = unary_union([shape(f["geometry"]).intersection(FRAME) for f in json.load(open(NE / "ne_10m_land.geojson"))["features"]
+                    if shape(f["geometry"]).intersects(FRAME)]).simplify(_TOL, preserve_topology=True).buffer(0)
+
+
+def _euphrates():
+    """The Euphrates from Armenia to the Gulf (Natural Earth), north to south: the Roman-Parthian border."""
+    fs = json.load(open(NE / "ne_10m_rivers_lake_centerlines.geojson"))["features"]
+    m = linemerge(unary_union([shape(f["geometry"]) for f in fs if f["properties"].get("name") in ("Euphrates", "Firat", "Al Furat")]))
+    parts = list(m.geoms) if hasattr(m, "geoms") else [m]
+    # chain the pieces from the source (northmost start) downstream
+    out, cur = [], max(parts, key=lambda g: g.coords[0][1])
+    while cur is not None:
+        cs = list(cur.coords)
+        out += cs if not out else cs[1:]
+        parts.remove(cur)
+        end = cs[-1]
+        nxt = [g for g in parts if abs(g.coords[0][0] - end[0]) < 0.01 and abs(g.coords[0][1] - end[1]) < 0.01 and len(g.coords) > 4]
+        cur = max(nxt, key=lambda g: len(g.coords)) if nxt else None
+    return out + [(48.0, 30.4), (48.6, 29.9)]  # the Shatt al-Arab to the Gulf
+
+
+EUPH = _euphrates()
 
 # source name -> power
 POWER = {
@@ -58,19 +85,18 @@ HASMONEAN_EARLY = [(34.7, 31.95), (34.95, 32.3), (35.1, 32.55), (35.55, 32.45), 
 # Syria) was Ptolemaic and northern Syria Seleucid; after Panium (200 BCE) Coele-Syria was Seleucid.
 AREAS = {
     "coele": box(34.25, 30.6, 37.5, 34.8),
-    # for 300 BCE, out of Antigonus' kingdom: Coele-Syria (to the Eleutherus river and the edge of the desert) for
-    # Ptolemy, northern Syria up to the Amanus and the Taurus for Seleucus
-    "coele301": Polygon([(33.9, 31.4), (34.5, 30.4), (35.3, 29.9), (36.2, 30.6), (36.8, 32.2), (36.9, 33.4), (36.6, 34.4),
-                         (36.2, 34.9), (35.6, 35.0), (35.4, 34.9), (33.9, 34.9)]),
-    "nsyria301": Polygon([(35.4, 34.9), (35.6, 35.0), (36.2, 34.9), (36.6, 34.4), (36.9, 33.4), (38.5, 33.6), (40.5, 34.6),
-                          (41.5, 35.5), (42.6, 37.2), (40.5, 37.6), (38.4, 37.7), (37.0, 37.3), (36.2, 37.0), (35.8, 36.7),
-                          (35.5, 36.2), (35.3, 35.6)]),
-    # Babylonia and southern Mesopotamia: Parthian even after Severus took the north (Osroene, Nisibis) in 198
-    "smesop": Polygon([(41.0, 34.5), (43.0, 33.5), (44.2, 31.5), (46.0, 30.0), (48.6, 29.4), (49.5, 33.0), (45.5, 36.4),
-                       (43.3, 36.2), (42.0, 35.4)]),
-    # Mesopotamia east of the Euphrates: Parthian before Trajan's war (116-117) and again after it
-    "mesop": Polygon([(37.8, 37.9), (38.2, 36.6), (39.2, 35.9), (40.4, 35.0), (41.5, 34.4), (43.0, 33.5), (44.2, 31.5),
-                      (46.0, 30.0), (48.6, 29.4), (49.5, 33.0), (45.5, 38.5), (40.0, 38.6)]),
+    # 300 BCE, out of Antigonus' kingdom: south of the Eleutherus river (about 34.8°N) to Ptolemy, the rest of
+    # Syria up to the Amanus and the Taurus (about 37°N) to Seleucus. The outer lines are the source's own.
+    # Ptolemaic Coele-Syria: the coast and the hills to the edge of the desert (Hauran, Damascus, Gilead, Moab)
+    "coele301": Polygon([(30.0, 28.0), (35.4, 28.0), (35.6, 29.5), (36.0, 30.4), (36.4, 31.5), (36.6, 32.4), (36.9, 33.2),
+                         (37.0, 34.0), (36.8, 34.8), (30.0, 34.8)]),
+    # the rest of Antigonus' Syria, desert included, south of the Amanus and the Taurus: Seleucid
+    "nsyria301": Polygon([(30.0, 28.0), (46.0, 28.0), (46.0, 37.4), (38.0, 37.6), (36.6, 37.1), (36.0, 36.9), (30.0, 36.9)]),
+    # Mesopotamia east of the Euphrates (the river itself is the line): Parthian before Trajan's war (116-117)
+    # and again after it
+    "mesop": Polygon(EUPH + [(50.0, 29.5), (50.0, 39.5), (38.6, 39.5)]).buffer(0),
+    # Babylonia and southern Mesopotamia: Parthian even after Severus took the north (Osroene, Nisibis, Singara) in 198
+    "smesop": Polygon([c for c in EUPH if c[1] < 35.0] + [(50.0, 29.5), (50.0, 36.6), (45.5, 36.5), (43.3, 36.0), (42.0, 35.4)]).buffer(0),
 }
 
 # One snapshot per stretch of generations. rows: the generations (D.rows) it covers.
@@ -188,13 +214,18 @@ for sn in SNAPS:
         groups.setdefault("judea", []).append(poly)
     shapes = []
     for k, gs in groups.items():
-        u = unary_union(gs).simplify(0.03, preserve_topology=True)
+        u = unary_union(gs).simplify(0.03, preserve_topology=True).buffer(0)
         if u.is_empty:
             continue
-        at, area = label_at(u)
+        # the page clips the shapes to the land path itself; here the land only places the label and sizes it
+        on_land = u if k == "judea" else u.intersection(LAND)
+        if on_land.is_empty:
+            continue
+        at, area = label_at(on_land)
         shapes.append({"k": k, "d": path(u), "at": at, "a": round(area, 2)})
     labels = []
     for name, g in others:
+        g = g.intersection(LAND)
         if name in OTHER_HE and g.area > 1.5:
             at, _ = label_at(g)
             labels.append({"n": OTHER_HE[name], "at": at})

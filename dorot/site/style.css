@@ -1312,12 +1312,10 @@ body.fp-on { overflow: hidden; }
 .wt-keys span { display: inline-flex; align-items: center; gap: 6px; }
 .wt-keys i { width: 14px; height: 10px; border-radius: 3px; display: inline-block; opacity: .75; }
 .world.emp-off .wt-body, .world.emp-off .wt-sep, .world.emp-off #wt-year, .world.emp-off .wt-more { display: none; }
-@media (min-width: 721px) { .wt-more { display: none; } }
 @media (max-width: 720px) {
   .w-time { inset-inline: 8px; inset-block-end: max(8px, env(safe-area-inset-bottom)); width: auto; padding: 6px 8px 8px; }
   .wt-body { display: none; max-height: 34vh; overflow-y: auto; }
   .w-time.open .wt-body { display: block; }
-  .world-card:not([hidden]) ~ .w-time { display: none; }
   .wt-head b { font-size: 15.5px; }
 }
 @media (prefers-reduced-motion: reduce) { #w-emp .emp-snap { transition: none; } #w-emp .emp.conq { animation: none; } }
@@ -1358,3 +1356,20 @@ body.fp-on { overflow: hidden; }
 @media (min-width: 721px) {
   .world-card { inset-inline-end: auto; inset-inline-start: 10px; inset-block-start: 54px; max-height: calc(100% - 64px); }
 }
+
+/* the generation slider sits at the top of the map (nothing important is drawn there), the legend at the bottom */
+.w-time { inset-block-start: 10px; inset-block-end: auto; }
+.world-legend { inset-block-start: auto; inset-block-end: 10px; }
+.wt-body { max-height: 40vh; overflow-y: auto; }
+@media (min-width: 721px) {
+  .w-time { inset-inline-start: auto; inset-inline-end: 10px; width: min(480px, calc(100% - 480px)); min-width: 320px; }
+  .world-card { inset-block-start: 10px; max-height: calc(100% - 64px); }
+}
+@media (max-width: 720px) {
+  .w-time { inset-inline: 8px; inset-block-start: 8px; inset-block-end: auto; }
+  .world-legend { inset-inline-start: 8px; inset-block-end: max(8px, env(safe-area-inset-bottom)); }
+  .world-card:not([hidden]) ~ .world-legend { display: none; }
+}
+#w-names .country-name.today { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; fill: #8f877a; opacity: .85; paint-order: stroke; stroke: rgba(251, 249, 244, .7); stroke-width: 3px; }
+.wt-body { display: none; }
+.w-time.open .wt-body { display: block; }

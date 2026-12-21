@@ -2813,7 +2813,7 @@
     if (W.built) return;
     W.built = true;
     const s = $("#world-svg");
-    s.innerHTML = `<g id="w-geo"><rect class="sea" x="-4000" y="-4000" width="${WF.w + 8000}" height="${WF.h + 8000}"/><path class="land" d="${WF.land}"/><g id="w-emp"></g><path class="lake" d="${WF.lakes}"/><path class="river" d="${WF.rivers}"/><path class="border" d="${WF.borders}"/></g><g id="w-names"></g><g id="w-pts"></g>`;
+    s.innerHTML = `<defs><clipPath id="w-landclip"><path d="${WF.land}"/></clipPath></defs><g id="w-geo"><rect class="sea" x="-4000" y="-4000" width="${WF.w + 8000}" height="${WF.h + 8000}"/><path class="land" d="${WF.land}"/><g id="w-emp" clip-path="url(#w-landclip)"></g><path class="lake" d="${WF.lakes}"/><path class="river" d="${WF.rivers}"/><path class="border" d="${WF.borders}"/></g><g id="w-names"></g><g id="w-pts"></g>`;
     W.pts = worldPlaces();
     W.names = [
       ["הים התיכון", 34.2, 22, "sea-name"], ["הים השחור", 42.6, 34.5, "sea-name"], ["הים האדום", 27.9, 34.6, "sea-name"], ["המפרץ הפרסי", 28.6, 49.2, "sea-name"],
@@ -2963,8 +2963,7 @@
       }
     }
     for (const nm of W.names) {
-      if (nm.cls !== "country-name" && W.k > 9) continue;
-      if (snap && nm.cls === "country-name") continue;
+      if (nm.cls === "country-name" || W.k > 9) continue;
       el("text", { class: nm.cls, x: X(nm.x).toFixed(1), y: Y(nm.y).toFixed(1), "text-anchor": "middle" }, gn).textContent = nm.n;
     }
     const gp = $("#w-pts");
@@ -2976,6 +2975,7 @@
       if (x < -40 || y < -40 || x > stage.width + 40 || y > stage.height + 40) continue;
       const r = Math.min(16, 4 + Math.sqrt(d.n) * 2.2) * Math.min(1.25, 0.8 + W.k * 0.05);
       const dim = snap && !d.home.some((p) => p.row === W.row) && !d.visits.some((v) => v.p.row === W.row);
+      if (dim && W.sel !== d.pl.name) continue;
       const g = el("g", { class: "w-pt " + d.pl.region + (d.home.length ? "" : " visit-only") + (W.sel === d.pl.name ? " on" : "") + (dim ? " dim" : ""), "data-place": d.pl.name, tabindex: 0, role: "button",
         "aria-label": `${d.pl.name}: ${d.home.length ? d.home.length + " ישבו בה" : ""}${d.home.length && d.visits.length ? ", " : ""}${d.visits.length ? d.visits.length + " ביקורים" : ""}` }, gp);
       el("circle", { class: "w-hit", cx: x.toFixed(1), cy: y.toFixed(1), r: Math.max(r + 6, 14) }, g);
@@ -2998,15 +2998,25 @@
         break;
       }
     }
+    // today's countries, so the reader knows where things are: last, only where nothing else is
+    for (const nm of W.names) {
+      if (nm.cls !== "country-name") continue;
+      const x = X(nm.x), y = Y(nm.y);
+      if (x < -60 || y < -20 || x > stage.width + 60 || y > stage.height + 20) continue;
+      const w = nm.n.length * 8.4 + 8;
+      const b = [x - w / 2, y - 12, x + w / 2, y + 4];
+      if (!free(b)) continue;
+      boxes.push(b);
+      el("text", { class: "country-name" + (snap ? " today" : ""), x: x.toFixed(1), y: y.toFixed(1), "text-anchor": "middle" }, gn).textContent = nm.n;
+    }
   }
   // ---- who ruled where, generation by generation ----
   const EM = window.EMPIRES;
   const EMC = { rome: "#c0584a", byzantium: "#4f7fc0", ptolemaic: "#d9a23a", seleucid: "#4f7fc0", parthia: "#1f9a7a", sasanian: "#8a5fb8", judea: "#e07b39", other: "#b9b2a3" };
-  const EMN = { rome: "רומא", byzantium: "רומא המזרחית (ביזנטיון)", ptolemaic: "בית תלמי", seleucid: "בית סלווקוס", parthia: "האימפריה הפרתית", sasanian: "פרס הסאסאנית" };
+  const EMN = { rome: "רומא", byzantium: "ביזנטיון", ptolemaic: "בית תלמי", seleucid: "בית סלווקוס", parthia: "האימפריה הפרתית", sasanian: "פרס הסאסאנית" };
   const JUDEA = { s300: "יהודה", s250: "יהודה", s160: "יהודה החשמונאית", s100: "ממלכת החשמונאים", s40: "יהודה (בחסות רומא)" };
   function empName(k, snap) {
     if (k === "judea") return JUDEA[snap.key] || "יהודה";
-    if (k === "rome" && snap.shapes.some((x) => x.k === "byzantium")) return "רומא המערבית";
     return EMN[k] || "";
   }
   W.emp = true;
@@ -3037,7 +3047,14 @@
     $("#wt-more").addEventListener("click", () => {
       const open = $("#w-time").classList.toggle("open");
       $("#wt-more").setAttribute("aria-expanded", String(open));
+      $("#wt-more").textContent = open ? "הסתרה" : "מה קרה?";
     });
+    // on a wide screen the text starts open; on a phone, folded
+    if (matchMedia("(min-width: 721px)").matches) {
+      $("#w-time").classList.add("open");
+      $("#wt-more").setAttribute("aria-expanded", "true");
+      $("#wt-more").textContent = "הסתרה";
+    }
     setRow(W.row, true);
   }
   function setRow(i, first) {
@@ -3060,7 +3077,7 @@
       keys.textContent = "";
       const seen = new Set();
       for (const sh of [...sn.shapes].sort((a, b) => b.a - a.a)) {
-        const nm = empName(sh.k, sn) || (sh.k === "other" ? "ממלכות אחרות" : "");
+        const nm = sh.k === "byzantium" ? "ביזנטיון (רומא המזרחית)" : empName(sh.k, sn) || (sh.k === "other" ? "ממלכות אחרות" : "");
         if (!nm || seen.has(nm)) continue;
         seen.add(nm);
         const pk = powerOf(sh.k);
@@ -3089,9 +3106,16 @@
   function powerOf(k) {
     return D.powers && D.powers[k] ? k : null;
   }
+  function foldTime() {
+    if (matchMedia("(min-width: 721px)").matches) return;
+    $("#w-time").classList.remove("open");
+    $("#wt-more").setAttribute("aria-expanded", "false");
+    $("#wt-more").textContent = "מה קרה?";
+  }
   function showEmpire(k, focus) {
     const pw = D.powers && D.powers[k];
     if (!pw) return;
+    foldTime();
     W.sel = null;
     W.selEmp = k;
     drawWorld();
@@ -3179,6 +3203,7 @@
     const card = $("#world-card");
     drawWorld();
     if (!name) { card.hidden = true; return; }
+    foldTime();
     const d = W.pts.find((x) => x.pl.name === name);
     card.textContent = "";
     const top = document.createElement("div");
