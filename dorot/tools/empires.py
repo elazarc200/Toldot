@@ -46,6 +46,7 @@ def _euphrates():
 
 
 EUPH = _euphrates()
+GROW = 0.45  # degrees a power may grow outwards to meet the coast
 
 # source name -> power
 POWER = {
@@ -75,11 +76,22 @@ OTHER_HE = {"Nabatean Kingdom": "הנבטים", "Armenia": "ארמניה",
             "Franks": "הפרנקים", "Vandals": "הוונדלים"}
 
 # Judea, drawn by hand (lon, lat). Small temple state; Hasmonean kingdom at its height (Alexander Yannai).
-JUDEA_SMALL = [(34.93, 31.95), (35.12, 32.08), (35.42, 32.08), (35.55, 31.8), (35.45, 31.45), (35.1, 31.45), (34.9, 31.65)]
-HASMONEAN = [(34.25, 31.28), (34.45, 31.55), (34.7, 31.95), (34.95, 32.85), (35.15, 33.08), (35.6, 33.25),
-             (35.95, 33.05), (36.1, 32.5), (36.05, 31.85), (35.8, 31.25), (35.4, 30.95), (34.85, 31.05)]
-HASMONEAN_EARLY = [(34.7, 31.95), (34.95, 32.3), (35.1, 32.55), (35.55, 32.45), (35.6, 31.8), (35.45, 31.25),
-                   (34.95, 31.3), (34.65, 31.7)]
+# Yehud of the Persian and Ptolemaic period: the hills around Jerusalem, from Mizpah and Jericho to Beth-Zur and En-Gedi
+JUDEA_SMALL = [(34.95, 31.95), (35.15, 32.0), (35.45, 31.95), (35.52, 31.75), (35.42, 31.45), (35.1, 31.5), (34.95, 31.7)]
+# Simon's state, about 140 BCE: Judea with Lydda, Gezer and the port of Jaffa
+HASMONEAN_EARLY = [(34.74, 32.06), (34.95, 32.15), (35.2, 32.1), (35.5, 32.05), (35.55, 31.75), (35.45, 31.45),
+                   (35.1, 31.45), (34.85, 31.6), (34.7, 31.85)]
+# Alexander Yannai at his height (about 80 BCE): the coast from Raphia to Carmel, Samaria, Galilee, the Golan,
+# Gilead and Perea, Moab's edge and Idumea
+HASMONEAN = [(34.25, 31.3), (34.45, 31.55), (34.65, 31.8), (34.78, 32.15), (34.9, 32.55), (35.0, 32.8), (35.15, 32.8),
+             (35.2, 33.0), (35.35, 33.15), (35.6, 33.25), (35.85, 33.15), (36.05, 32.8), (35.95, 32.35), (35.95, 31.85),
+             (35.8, 31.4), (35.6, 31.05), (35.2, 30.95), (34.8, 31.05), (34.5, 31.2)]
+# Herod's kingdom (37-4 BCE): the coast from Gaza to Caesarea and Dor (not Ascalon or Ptolemais), Samaria, Galilee,
+# the Golan, Batanea, Trachonitis and Auranitis, Perea east of the Jordan, Idumea
+HEROD = [(34.42, 31.47), (34.6, 31.72), (34.75, 32.05), (34.85, 32.4), (34.9, 32.65), (35.0, 32.75), (35.12, 32.75),
+         (35.2, 32.95), (35.28, 33.1), (35.55, 33.27), (35.8, 33.35), (36.2, 33.45), (36.7, 33.15), (36.75, 32.7),
+         (36.3, 32.55), (35.95, 32.62), (35.75, 32.45), (35.85, 32.1), (35.8, 31.75), (35.62, 31.5), (35.55, 31.2),
+         (35.3, 31.0), (35.0, 31.0), (34.75, 31.2), (34.5, 31.25)]
 
 # Corrections to the source: after Ipsus (301 BCE) Coele-Syria (the Land of Israel, Phoenicia and southern
 # Syria) was Ptolemaic and northern Syria Seleucid; after Panium (200 BCE) Coele-Syria was Seleucid.
@@ -95,6 +107,10 @@ AREAS = {
     # Mesopotamia east of the Euphrates (the river itself is the line): Parthian before Trajan's war (116-117)
     # and again after it
     "mesop": Polygon(EUPH + [(50.0, 29.5), (50.0, 39.5), (38.6, 39.5)]).buffer(0),
+    # the north Arabian desert west of the lower Euphrates: never Roman (the source keeps Trajan's line to the Gulf)
+    "arabdesert": Polygon([(38.8, 34.3)] + [c for c in EUPH if c[1] < 34.4] + [(48.6, 29.6), (48.0, 26.5), (38.8, 26.5)]).buffer(0),
+    # everything east of the Euphrates (Mesopotamia, Iran and beyond)
+    "east": Polygon(EUPH + [(48.6, 29.6), (48.6, 20.0), (90.0, 20.0), (90.0, 45.0), (38.6, 45.0)]).buffer(0),
     # Babylonia and southern Mesopotamia: Parthian even after Severus took the north (Osroene, Nisibis, Singara) in 198
     "smesop": Polygon([c for c in EUPH if c[1] < 35.0] + [(50.0, 29.5), (50.0, 36.6), (45.5, 36.5), (43.3, 36.0), (42.0, 35.4)]).buffer(0),
 }
@@ -110,17 +126,17 @@ SNAPS = [
     {"key": "s160", "file": "bc200", "rows": [2], "moves": [("coele", "ptolemaic", "seleucid")], "move2": "seleucid", "year": "כ־170–140 לפנה״ס", "judea": ("early", "judea"),
      "move": "judea",
      "text": "מאז קרב פניון (200 לפנה״ס) הארץ בידי בית סלווקוס. גזירות אנטיוכוס הרביעי (167 לפנה״ס) מעוררות את מרד החשמונאים. המקדש מטוהר (164), ובשנת 142 לפנה״ס יהודה משתחררת מעול הסלווקים."},
-    {"key": "s100", "file": "bc100", "rows": [3, 4], "moves": [("coele", "ptolemaic", "seleucid")], "year": "כ־140–60 לפנה״ס", "judea": ("hasmonean", "judea"),
+    {"key": "s100", "file": "bc100", "rows": [3, 4], "moves": [("coele", "ptolemaic", "seleucid"), ("east", "seleucid", "parthia")], "year": "כ־140–60 לפנה״ס", "judea": ("hasmonean", "judea"),
      "move": "judea",
      "text": "ממלכת החשמונאים מתרחבת: יוחנן הורקנוס כובש את אדום ואת השומרון, ואלכסנדר ינאי מגיע עד הגולן ועד חוף הים. ממלכת הסלווקים מתפוררת, ורומא מתקרבת מן המערב."},
-    {"key": "s40", "file": "bc1", "rows": [5, 6], "year": "63 לפנה״ס עד ראשית הספירה", "judea": ("source", "judea"),
+    {"key": "s40", "file": "bc1", "rows": [5, 6], "year": "63 לפנה״ס עד ראשית הספירה", "judea": ("herod", "judea"),
      "move": "rome",
      "text": "פומפיוס כובש את ירושלים (63 לפנה״ס), ויהודה נעשית חסות רומית. הפרתים פולשים לארץ (40 לפנה״ס) ונהדפים; הורדוס מולך בחסות רומא (37–4 לפנה״ס). הפרת הוא הגבול בין רומא לפרתיה, ויהודי בבל חיים תחת הפרתים."},
-    {"key": "s100c", "file": "100", "rows": [7, 8, 9], "moves": [("mesop", "rome", "parthia")], "year": "כ־10–135", "move": "rome",
+    {"key": "s100c", "file": "100", "rows": [7, 8, 9], "moves": [("mesop", "rome", "parthia"), ("arabdesert", "rome", "none")], "year": "כ־10–135", "move": "rome",
      "text": "יהודה פרובינקיה רומית. המרד הגדול וחורבן הבית (70), מרד התפוצות (115–117) ומרד בר כוכבא (132–135). בבבל שולטים הפרתים, וראש הגולה מנהיג את היהודים."},
-    {"key": "s200c", "file": "200", "rows": [10, 11, 12], "moves": [("smesop", "rome", "parthia")], "year": "135–220",
+    {"key": "s200c", "file": "200", "rows": [10, 11, 12], "moves": [("smesop", "rome", "parthia"), ("arabdesert", "rome", "none")], "year": "135–220",
      "text": "רומא בשיא כוחה, ובימי בית סוורוס נוחה ליהודים; רבי יהודה הנשיא חותם את המשנה. ספטימיוס סוורוס כובש את צפון מסופוטמיה מידי הפרתים (198)."},
-    {"key": "s300c", "file": "300", "rows": [13, 14, 15, 16], "year": "220–350", "move": "sasanian",
+    {"key": "s300c", "file": "300", "rows": [13, 14, 15, 16], "moves": [("arabdesert", "rome", "none")], "year": "220–350", "move": "sasanian",
      "text": "ארדשיר הראשון מפיל את הפרתים ומייסד את הממלכה הסאסאנית (224). שבור הראשון נלחם ברומא ומחריב את נהרדעא (259). ברומא: משבר המאה השלישית, ואחריו קונסטנטינוס מכיר בנצרות (313)."},
     {"key": "s400c", "file": "400", "rows": [17, 18, 19], "year": "350–460", "move": "byzantium",
      "text": "האימפריה הרומית נחלקת (395), והמזרח – ביזנטיון – נוצרי. הנשיאות בארץ ישראל מתבטלת (כ־425), והתלמוד הירושלמי נחתם. בבבל ממשיכות הישיבות תחת השלטון הסאסאני."},
@@ -197,7 +213,8 @@ for sn in SNAPS:
             if part.is_empty:
                 continue
             it[2] = it[2].difference(a)
-            extra.append([it[0] + " (moved)", to, part])
+            if to != "none":
+                extra.append([it[0] + " (moved)", to, part])
         items += extra
     groups, others = {}, []
     for name, k, g in items:
@@ -208,13 +225,22 @@ for sn in SNAPS:
         groups.setdefault(k, []).append(g)
     jd = sn.get("judea")
     if jd and jd[0] != "source":
-        poly = Polygon({"small": JUDEA_SMALL, "early": HASMONEAN_EARLY, "hasmonean": HASMONEAN}[jd[0]])
+        poly = Polygon({"small": JUDEA_SMALL, "early": HASMONEAN_EARLY, "hasmonean": HASMONEAN, "herod": HEROD}[jd[0]])
         for k in list(groups):
             groups[k] = [g.difference(poly) for g in groups[k]]
         groups.setdefault("judea", []).append(poly)
+    raw = {k: unary_union(gs).buffer(0) for k, gs in groups.items()}
+    raw = {k: u for k, u in raw.items() if not u.is_empty}
+    order = sorted(raw, key=lambda k: (k == "other", k != "judea", -raw[k].area))
+    claimed = Polygon()
     shapes = []
-    for k, gs in groups.items():
-        u = unary_union(gs).simplify(0.03, preserve_topology=True).buffer(0)
+    for k in order:
+        u = raw[k]
+        if k != "judea":
+            rivals = unary_union([v for kk, v in raw.items() if kk != k])
+            u = u.buffer(GROW, join_style=1).difference(rivals.difference(u)).difference(claimed).union(u.difference(claimed))
+        claimed = claimed.union(u)
+        u = u.simplify(0.02, preserve_topology=True).buffer(0)
         if u.is_empty:
             continue
         # the page clips the shapes to the land path itself; here the land only places the label and sizes it
