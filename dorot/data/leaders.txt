@@ -1,0 +1,22 @@
+# נשיאים וגדולי הדור, לטור שליד עץ המלכות: דור (מספר שורה) | מזהים
+0|shimon_hatzadik
+1|antigonos
+2|yose_yoezer yose_yochanan
+3|yehoshua_perachya nitai
+4|shimon_shetach yehuda_tabai
+5|shmaya avtalyon
+6|hillel shammai
+7|rg_zaken ribaz
+8|rg_yavne eliezer yehoshua
+9|akiva yishmael tarfon
+10|rashbag2 meir rashbi
+11|rebbi
+12|rg3 chiya
+13|rav shmuel ryb_levi
+14|yochanan rav_huna rav_yehuda
+15|zeira rabba rav_yosef
+16|abaye rava
+17|rav_papa mana
+18|rav_ashi rg6
+19|mar_bar_ashi acha_difti
+20|ravina2 rav_yose

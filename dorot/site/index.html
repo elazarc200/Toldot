@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>סדר הדורות: משמעון הצדיק ועד סוף האמוראים</title>
+<meta name="claude:search" content="תרשים אינטראקטיבי של סדר הדורות של חכמי המשנה והתלמוד, משמעון הצדיק דרך הזוגות והתנאים ועד אחרוני האמוראים בארץ ישראל ובבל. אפשר לחפש חכם, לראות את רבותיו, תלמידיו ומשפחתו, ולהציג את שרשרת הקבלה. אילן יוחסין של חכמים בצבעים לפי תקופה, עם תצוגת רשימה לטלפון.">
+<meta name="description" content="תרשים אינטראקטיבי של שלשלת חכמי המשנה והתלמוד: הזוגות, התנאים ואמוראי ארץ ישראל ובבל, עם רבותיהם, תלמידיהם ומשפחותיהם.">
+<meta name="theme-color" content="#f4f0e6">
+<link rel="preload" href="fonts/heebo-600.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#list-view" data-view-link="list">דילוג לרשימת הדורות</a>
+
+<header class="bar">
+  <div class="brand">
+    <h1>סדר הדורות</h1>
+    <p>משמעון הצדיק ועד סוף האמוראים</p>
+  </div>
+
+  <div class="search" role="search">
+    <label class="sr" for="q">חיפוש חכם</label>
+    <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="חיפוש חכם: רבי עקיבא, רבא…" autocomplete="off" spellcheck="false"
+           role="combobox" aria-expanded="false" aria-controls="q-results" aria-autocomplete="list">
+    <kbd class="search-key" aria-hidden="true">/</kbd>
+    <ul id="q-results" class="results" role="listbox" hidden></ul>
+  </div>
+
+  <div class="views" role="tablist" aria-label="תצוגה">
+    <button role="tab" id="tab-chart" aria-selected="true" aria-controls="chart-view" data-view="chart">חכמים</button>
+    <button role="tab" id="tab-royal" aria-selected="false" aria-controls="chart-view" data-view="royal"><span class="t-full">מלכות וכהונה</span><span class="t-short">מלכות</span></button>
+    <button role="tab" id="tab-map" aria-selected="false" aria-controls="map-view" data-view="map">מפה</button>
+    <button role="tab" id="tab-stories" aria-selected="false" aria-controls="stories-view" data-view="stories">סיפורים</button>
+    <button role="tab" id="tab-list" aria-selected="false" aria-controls="list-view" data-view="list">רשימה</button>
+  </div>
+
+  <button class="ghost about-btn" type="button" data-open-about aria-label="מקורות ומידע על האתר"><span class="ab-text">מקורות</span><svg class="ab-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2v.1"/></svg></button>
+</header>
+
+<nav class="rail" aria-label="דורות">
+  <ol id="rail"></ol>
+</nav>
+
+<main class="stage">
+  <section id="chart-view" class="chart" role="tabpanel" aria-labelledby="tab-chart">
+    <svg id="svg" role="group" aria-label="תרשים הדורות. גררו להזזה, גלגלו עם Ctrl או צבטו לשינוי גודל.">
+      <g id="viewport">
+        <g id="bands"></g>
+        <g id="edges"></g>
+        <g id="nodes"></g>
+      </g>
+    </svg>
+
+    <div class="zoom" role="group" aria-label="גודל התצוגה">
+      <button type="button" data-zoom="in" aria-label="הגדלה">+</button>
+      <button type="button" data-zoom="out" aria-label="הקטנה">−</button>
+      <button type="button" id="eras-toggle" aria-label="עמודת התקופות: מלאה" title="עמודת התקופות">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3.5" width="14" height="13" rx="2"/><path d="M12 3.5v13"/></svg>
+      </button>
+      <button type="button" data-zoom="fit" aria-label="כל התרשים">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>
+      </button>
+    </div>
+
+    <details class="legend" id="legend">
+      <summary>מקרא וסינון</summary>
+      <div class="legend-body">
+        <h3>תקופות</h3>
+        <ul class="periods" id="legend-periods"></ul>
+        <div class="lg-h"><h3>קשרים</h3><span class="lg-all"><button type="button" data-all="edge" data-v="1">הכל</button><button type="button" data-all="edge" data-v="0">כלום</button></span></div>
+        <ul class="edge-toggles" id="edge-toggles"></ul>
+        <div class="lg-h"><h3>תפקידים</h3><span class="lg-all"><button type="button" data-all="role" data-v="0">ניקוי</button></span></div>
+        <p class="lg-note">סמנו תפקיד כדי להבליט רק את בעליו</p>
+        <ul class="marks role-toggles" id="role-toggles">
+          <li><label><input type="checkbox" data-role="nasi"><span class="mk mk-nasi" aria-hidden="true"></span>נשיא <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="head"><span class="mk mk-head" aria-hidden="true"></span>ראש ישיבה <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="rg"><span class="mk mk-rg" aria-hidden="true"></span>ריש גלותא <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="abd"><span class="mk mk-abd" aria-hidden="true"></span>אב בית דין <b class="lg-n"></b></label></li>
+          <li><label><input type="checkbox" data-role="ctx"><span class="mk mk-ctx" aria-hidden="true"></span>דמות רקע או אסכולה <b class="lg-n"></b></label></li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="eras-col" id="eras-col" aria-label="התקופה של כל דור"></div>
+    <button type="button" class="eras-tab" id="eras-tab" aria-controls="eras-col" aria-expanded="true" aria-label="סגירת סרגל התקופות" title="סגירת סרגל התקופות">
+      <span class="et-label" aria-hidden="true">תקופות</span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3"/><path class="et-bar" d="M12.5 3.5v13"/><path class="et-fill" d="M12.5 3.5h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-2z"/></svg>
+    </button>
+    <p class="hint" id="hint">לחצו על חכם כדי לראות את רבותיו, תלמידיו ומשפחתו</p>
+  </section>
+
+  <section id="map-view" class="mapv" role="tabpanel" aria-labelledby="tab-map" hidden>
+    <div class="map-head">
+      <div class="map-when">
+        <p class="map-kicker" id="map-kicker">איפה חיו החכמים</p>
+        <h2 id="map-title">כל הדורות</h2>
+        <p class="map-sub" id="map-sub"></p>
+      </div>
+      <div class="map-ctrl">
+        <button type="button" class="map-step" id="map-prev" aria-label="הדור הקודם">→</button>
+        <button type="button" class="map-all" id="map-all" aria-pressed="true">כל הדורות</button>
+        <button type="button" class="map-step" id="map-next" aria-label="הדור הבא">←</button>
+      </div>
+      <button type="button" class="world-open" id="world-open" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5M10 2.5C7.8 4.6 6.8 7.1 6.8 10s1 5.4 3.2 7.5"/></svg>
+        <span>מפה כוללת – מרומי ועד מדי</span>
+      </button>
+    </div>
+    <div class="map-frames">
+      <figure class="map-frame ey" id="frame-ey"><figcaption>ארץ ישראל</figcaption></figure>
+      <figure class="map-frame bv" id="frame-bv"><figcaption>בבל</figcaption></figure>
+    </div>
+    <div class="map-cities" id="map-cities"></div>
+    <p class="map-note">מיקום הערים בארץ ישראל מבוסס על זיהוי מקובל. בבבל רוב המקומות מזוהים רק בקירוב (לפי Babylonia Judaica של אופנהיימר), ולכן מיקומם משוער. קווי החוף, הנהרות והאגמים: Natural Earth.</p>
+  </section>
+
+  <section id="stories-view" class="stv" role="tabpanel" aria-labelledby="tab-stories" hidden>
+    <div class="stv-head">
+      <p class="map-kicker">מכל הדורות, עם מקור לכל אחד</p>
+      <h2 id="stv-title">מדור סיפורים</h2>
+      <div class="seg stv-mode" id="stv-mode" role="group" aria-label="סיפורים או ציטוטים">
+        <button type="button" data-m="stories" aria-pressed="true">סיפורים <b id="stv-n-s"></b></button>
+        <button type="button" data-m="quotes" aria-pressed="false">ציטוטים <b id="stv-n-q"></b></button>
+      </div>
+      <p class="stv-sub" id="stv-sub"></p>
+    </div>
+    <div class="stv-filters">
+      <div class="stv-bar">
+        <label class="stv-search">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+          <input id="stv-q" type="search" autocomplete="off" spellcheck="false" aria-label="חיפוש בתוך הסיפורים" placeholder="חיפוש בתוך הסיפורים: פרה, ירושלים…">
+        </label>
+        <button type="button" class="stv-fbtn" id="stv-fbtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="stv-fpanel">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M5.5 10h9M8 15h4"/></svg>
+          <span>סינון</span><b class="stv-fcount" id="stv-fcount" hidden></b>
+        </button>
+      </div>
+      <div class="stv-status">
+        <p class="stv-total" id="stv-total" aria-live="polite"></p>
+        <div class="seg stv-sort" id="stv-sort" role="group" aria-label="סדר">
+          <button type="button" data-s="gen" aria-pressed="true">לפי הדורות</button>
+          <button type="button" data-s="src" aria-pressed="false">לפי הספרים</button>
+        </div>
+      </div>
+      <div class="stv-active" id="stv-active"></div>
+    </div>
+    <div class="stv-fpanel" id="stv-fpanel" role="dialog" aria-modal="true" aria-labelledby="stv-fp-title" hidden>
+      <div class="stv-fp-box">
+        <div class="stv-fp-head">
+          <h3 id="stv-fp-title">סינון</h3>
+          <button type="button" class="stv-fp-clear" id="stv-fp-clear">ניקוי</button>
+        </div>
+        <div class="stv-fp-scroll">
+          <h4>מקור</h4>
+          <div class="stv-opts" id="stv-kind" role="group" aria-label="סינון לפי מקור"></div>
+          <h4>ארץ</h4>
+          <div class="stv-opts" id="stv-region" role="group" aria-label="סינון לפי ארץ"></div>
+          <h4>דור</h4>
+          <div class="stv-opts gens" id="stv-gens" role="group" aria-label="סינון לפי דור"></div>
+        </div>
+        <button type="button" class="stv-fp-go" id="stv-fp-go">הצגת התוצאות</button>
+      </div>
+    </div>
+    <div class="stv-body" id="stv-body" aria-live="polite"></div>
+  </section>
+
+  <section id="list-view" class="list" role="tabpanel" aria-labelledby="tab-list" hidden tabindex="-1"></section>
+</main>
+
+<aside class="panel" id="panel" aria-labelledby="p-name" hidden>
+  <div class="panel-head">
+    <button class="sheet-toggle" id="sheet-toggle" type="button" aria-expanded="false" aria-label="הגדלת הכרטיס"><span></span></button>
+    <button class="close" type="button" data-close-panel aria-label="סגירה">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+    <button class="open-page" id="open-page" type="button">לעמוד המלא <span aria-hidden="true">←</span></button>
+    <p class="p-gen" id="p-gen"></p>
+    <h2 id="p-name" tabindex="-1"></h2>
+    <p class="p-aliases" id="p-aliases"></p>
+  </div>
+  <div class="panel-body" id="p-body"></div>
+</aside>
+
+<article class="sage-page" id="sage-page" hidden aria-labelledby="sp-name" tabindex="-1">
+  <div class="sp-top">
+    <button class="sp-back" type="button" data-close-page><span aria-hidden="true">→</span> חזרה לעץ</button>
+    <nav class="sp-nav" aria-label="חכמים נוספים בדור">
+      <button type="button" id="sp-prev"></button>
+      <button type="button" id="sp-next"></button>
+    </nav>
+  </div>
+  <div class="sp-inner" id="sp-inner"></div>
+</article>
+
+<div id="world" class="world" hidden role="dialog" aria-modal="true" aria-labelledby="world-title">
+  <div class="world-bar">
+    <div class="world-head">
+      <p class="map-kicker">כל המקומות שבהם ישבו וביקרו החכמים</p>
+      <h2 id="world-title">מפה כוללת</h2>
+    </div>
+    <div class="world-tools">
+      <button type="button" class="w-btn" id="w-in" aria-label="הגדלה">+</button>
+      <button type="button" class="w-btn" id="w-out" aria-label="הקטנה">−</button>
+      <button type="button" class="w-btn w-fit" id="w-fit" aria-label="כל המפה">כל המפה</button>
+      <button type="button" class="w-btn w-close" id="w-close" aria-label="סגירה">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="world-stage" id="world-stage">
+    <svg id="world-svg" role="group" aria-label="מפה של אגן הים התיכון ומסופוטמיה עם מקומות החכמים"></svg>
+    <div class="world-legend" aria-hidden="true">
+      <span><i class="lg-home"></i>מקום מושב</span>
+      <span><i class="lg-visit"></i>ביקור או מסע (עם מקור)</span>
+      <span class="lg-hint">גוררים כדי לזוז, צובטים או גוללים כדי להגדיל</span>
+    </div>
+    <aside class="world-card" id="world-card" hidden aria-live="polite"></aside>
+    <button type="button" class="wt-pill" id="wt-pill" aria-expanded="false" aria-controls="w-time"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5l4.5-2 5 2 4.5-2v11l-4.5 2-5-2-4.5 2z"/><path d="M7.5 3.5v11M12.5 5.5v11"/></svg><span id="wt-pill-t">ממלכות לפי דורות</span></button>
+    <section class="w-time" id="w-time" aria-label="ממלכות לפי דורות" hidden>
+      <div class="wt-row">
+        <button type="button" class="wt-win" id="wt-min" aria-label="מזעור (הממלכות נשארות על המפה)" title="מזעור"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button>
+        <button type="button" class="wt-win" id="wt-off" aria-label="סגירה והסתרת הממלכות" title="סגירה"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
+        <button type="button" class="wt-step" id="wt-prev" aria-label="הדור הקודם"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button>
+        <input type="range" id="wt-range" min="0" max="20" step="1" value="0" aria-label="דור">
+        <button type="button" class="wt-step" id="wt-next" aria-label="הדור הבא"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button>
+      </div>
+      <div class="wt-cap" aria-live="polite">
+        <div class="wt-head"><b id="wt-gen"></b><span id="wt-gyears"></span><span class="wt-sep">·</span><span id="wt-year"></span>
+          <button type="button" class="wt-more" id="wt-more" aria-expanded="false" aria-controls="wt-body">מה קרה?</button></div>
+        <div class="wt-body" id="wt-body">
+          <p id="wt-text"></p>
+          <div class="wt-keys" id="wt-keys"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<article id="story-view" class="story-view" hidden role="dialog" aria-modal="true" aria-labelledby="sv-title">
+  <div class="sv-bar">
+    <button type="button" class="sv-back" id="sv-back"><span aria-hidden="true">→</span> חזרה ל<span id="sv-who"></span></button>
+    <div class="sv-pager">
+      <button type="button" class="sv-pg" id="sv-prev" aria-label="הסיפור הקודם">→</button>
+      <span class="sv-count" id="sv-count" aria-live="polite"></span>
+      <button type="button" class="sv-pg" id="sv-next" aria-label="הסיפור הבא">←</button>
+    </div>
+  </div>
+  <div class="sv-scroll" id="sv-scroll">
+    <div class="sv-inner">
+      <div class="sv-hero" id="sv-hero"></div>
+      <p class="sv-kicker" id="sv-kicker"></p>
+      <h1 class="sv-title" id="sv-title"></h1>
+      <div class="seg sv-seg" role="group" aria-label="שפת הסיפור">
+        <button type="button" data-mode="easy" aria-pressed="true">בשפה פשוטה</button>
+        <button type="button" data-mode="src" aria-pressed="false">לשון המקור</button>
+      </div>
+      <div class="sv-easy" id="sv-easy"></div>
+      <div class="sv-src" id="sv-src" lang="he"></div>
+      <p class="story-ref sv-ref" id="sv-ref"></p>
+      <section class="sv-people" id="sv-people" aria-labelledby="sv-people-h" hidden>
+        <h2 id="sv-people-h">דמויות בסיפור</h2>
+        <p class="sv-people-n">לחיצה על דמות מראה אותה בעץ</p>
+        <div class="chips" id="sv-people-list"></div>
+      </section>
+      <nav class="sv-more" id="sv-more" aria-labelledby="sv-more-h"></nav>
+    </div>
+  </div>
+</article>
+
+<article id="quotes-view" class="story-view qv" hidden role="dialog" aria-modal="true" aria-labelledby="qv-title">
+  <div class="sv-bar">
+    <button type="button" class="sv-back" id="qv-back"><span aria-hidden="true">→</span> חזרה ל<span id="qv-who"></span></button>
+  </div>
+  <div class="sv-scroll" id="qv-scroll">
+    <div class="sv-inner qv-inner" id="qv-inner"></div>
+  </div>
+</article>
+
+<dialog id="era-dlg" class="era-dlg" aria-labelledby="era-title">
+  <form method="dialog">
+    <div class="era-dlg-head">
+      <div class="era-nav">
+        <button type="button" class="era-arrow" id="era-prev" data-row=""><span class="en-ico" aria-hidden="true">→</span><span class="en-txt"><span class="en-label"></span><span class="en-years"></span></span></button>
+        <div class="eh-now"><span class="era-count" id="era-count"></span><h2 id="era-title"></h2><span class="era-years" id="era-years"></span></div>
+        <button type="button" class="era-arrow next" id="era-next" data-row=""><span class="en-txt"><span class="en-label"></span><span class="en-years"></span></span><span class="en-ico" aria-hidden="true">←</span></button>
+      </div>
+      <button class="close" value="close" aria-label="סגירה">✕</button>
+    </div>
+    <div id="era-body"></div>
+  </form>
+</dialog>
+
+<dialog id="about" aria-labelledby="about-title">
+  <form method="dialog" class="about">
+    <h2 id="about-title">על התרשים ומקורותיו</h2>
+    <p>התרשים מסדר את חכמי ישראל לפי דורות, משמעון הצדיק, משיירי כנסת הגדולה, דרך הזוגות והתנאים, ועד אחרוני האמוראים בבבל בסוף המאה החמישית. כל שורה בתרשים היא דור. מתקופת האמוראים ואילך החכמים מחולקים לשני טורים: ארץ ישראל מימין ובבל משמאל.</p>
+    <p>בתוך דור אחד יכולות להיות כמה שכבות: מי שקדם נמצא למעלה, ומי שבא אחריו למטה (אב ובנו, רב ותלמידו מאותו דור, כהן גדול והבא אחריו). קו מקווקו מפריד בין השכבות.</p>
+    <h3>על מה מבוססים הנתונים</h3>
+    <ul>
+      <li>שלשלת הקבלה במשנה, מסכת אבות פרקים א–ב.</li>
+      <li>סדר ראשי הישיבות בסורא ובפומבדיתא, לפי אגרת רב שרירא גאון.</li>
+      <li>חלוקת הדורות לפי קטגוריות הדורות בוויקיפדיה העברית, ובדיקה מול נתוני ספריא.</li>
+    </ul>
+    <h3>חשוב לדעת</h3>
+    <p>השנים משוערות, ובחלק מהמקרים יש מחלוקת בין החוקרים ובין המקורות. קשר שאינו ודאי מסומן בקו חיוור ובסימן שאלה. התרשים כולל כ־216 חכמים מרכזיים ולא את כל מאות החכמים הנזכרים בתלמוד.</p>
+    <button class="primary" value="close">סגירה</button>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="map-geo.js"></script>
+<script src="empires.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
